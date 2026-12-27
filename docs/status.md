@@ -40,4 +40,7 @@ Read the story bible and continuity file first. Finish and publish each day befo
 
 ### To ask the player
 - On 1 January, will they replay day one or go straight to day two? Replaying resets the story but keeps words, minutes and Soir mode
-- Le journal and the weekly check-up were planned for stage 5, but days start counting on 1 January. Suggest building Le journal by then and the check-up before day seven
+
+### Agreed timing
+- Build Le journal (calendar and hours tracker) by 1 January 2027, when days start counting. The player said yes
+- Suggested, not yet confirmed: the weekly check-up ready before day seven
