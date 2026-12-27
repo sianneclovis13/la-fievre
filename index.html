@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1d1730">
+<title>La fièvre</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="title">
+  <h1 lang="fr">La fièvre</h1>
+  <p>You are about to wake up as the villainess.</p>
+  <button id="play" class="main" type="button" disabled>Loading…</button>
+  <p id="title-msg" role="status"></p>
+</main>
+<main id="game" hidden>
+  <header><span lang="fr">Jour 1</span><button id="mute" class="soft" type="button" aria-label="Mute">🔊</button><button id="menu-btn" class="soft" type="button">Menu</button></header>
+  <div id="stage"><canvas id="room" aria-label="The bedroom"></canvas><img id="portrait" alt="" hidden></div>
+  <section>
+    <div id="novoice" class="warn" hidden><p><b>No French voice found.</b> You can still play by reading. On Android: Settings, search for “text-to-speech”, choose Speech Recognition &amp; Synthesis from Google, install voice data, French (France). Then reopen this page in Chrome.</p><button id="novoice-close" class="soft" type="button">OK</button></div>
+    <div id="nosave" class="warn" hidden><p><b>This browser isn't saving your progress.</b> Leave private browsing or free some space, and save a backup file from the menu before you close the page.</p></div>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+</main>
+<div id="toasts" role="status"></div>
+<dialog id="gloss"><div id="gloss-body"></div><form method="dialog"><button class="main">Close</button></form></dialog>
+<dialog id="ask"><p id="ask-text"></p><form method="dialog" class="row"><button class="soft" value="no">Cancel</button><button class="main" id="ask-yes" value="yes">Yes</button></form></dialog>
+<dialog id="menu">
+  <h2>Menu</h2><div id="stats"></div>
+  <label>Voice speed <select id="rate"><option value="0.6">Very slow</option><option value="0.75">Slow</option><option value="0.9">Nearly normal</option><option value="1">Normal</option></select></label>
+  <p>The game saves by itself on this device. Clearing Chrome's data erases it, so keep a backup file too.</p>
+  <div class="row"><button id="export" class="soft" type="button">Save a backup file</button><label class="soft file">Load a backup<input id="import" type="file" accept=".json,application/json"></label></div>
+  <p id="io" role="status"></p>
+  <form method="dialog"><button class="main">Back to the game</button></form>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

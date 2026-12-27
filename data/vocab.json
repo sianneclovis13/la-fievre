@@ -1,0 +1,560 @@
+{
+ "à": {
+  "lemma": "à",
+  "en": "to, at, in",
+  "info": "",
+  "rank": 12
+ },
+ "a": {
+  "lemma": "avoir",
+  "en": "has (il a, elle a)",
+  "info": "verb",
+  "rank": 15
+ },
+ "aïe": {
+  "lemma": "aïe",
+  "en": "ow!",
+  "info": "",
+  "rank": 3786
+ },
+ "adrien": {
+  "lemma": "Adrien",
+  "en": "a man's name",
+  "info": "name",
+  "rank": 20672
+ },
+ "ah": {
+  "lemma": "ah",
+  "en": "ah",
+  "info": "",
+  "rank": 223
+ },
+ "anglaise": {
+  "lemma": "anglais",
+  "en": "English (a woman)",
+  "info": "adjective, feminine",
+  "rank": 5923
+ },
+ "armoire": {
+  "lemma": "armoire",
+  "en": "wardrobe",
+  "info": "feminine: une armoire",
+  "rank": 6928
+ },
+ "arrivé": {
+  "lemma": "arriver",
+  "en": "arrived (est arrivé: he arrived)",
+  "info": "past form",
+  "rank": 333
+ },
+ "attend": {
+  "lemma": "attendre",
+  "en": "waits, is waiting",
+  "info": "verb",
+  "rank": 564
+ },
+ "au": {
+  "lemma": "à",
+  "en": "to the, at the (à + le)",
+  "info": "",
+  "rank": 50
+ },
+ "avec": {
+  "lemma": "avec",
+  "en": "with",
+  "info": "",
+  "rank": 44
+ },
+ "avez": {
+  "lemma": "avoir",
+  "en": "have (vous avez)",
+  "info": "verb",
+  "rank": 85
+ },
+ "b": {
+  "lemma": "bonjour",
+  "en": "she's stammering",
+  "info": "",
+  "rank": 2421
+ },
+ "bien": {
+  "lemma": "bien",
+  "en": "good, well",
+  "info": "",
+  "rank": 37
+ },
+ "blessée": {
+  "lemma": "blessé",
+  "en": "hurt, injured (a woman)",
+  "info": "adjective, feminine",
+  "rank": 3038
+ },
+ "bonjour": {
+  "lemma": "bonjour",
+  "en": "hello, good morning",
+  "info": "",
+  "rank": 206
+ },
+ "bureau": {
+  "lemma": "bureau",
+  "en": "desk, office",
+  "info": "masculine: un bureau",
+  "rank": 419
+ },
+ "c": {
+  "lemma": "ce",
+  "en": "it, that (c'est: it is)",
+  "info": "",
+  "rank": 1115
+ },
+ "ce": {
+  "lemma": "ce",
+  "en": "this, it",
+  "info": "",
+  "rank": 25
+ },
+ "champignon": {
+  "lemma": "champignon",
+  "en": "mushroom",
+  "info": "masculine: un champignon",
+  "rank": 12017
+ },
+ "chambre": {
+  "lemma": "chambre",
+  "en": "bedroom",
+  "info": "feminine: une chambre",
+  "rank": 394
+ },
+ "chut": {
+  "lemma": "chut",
+  "en": "shh!",
+  "info": "",
+  "rank": 2368
+ },
+ "comprends": {
+  "lemma": "comprendre",
+  "en": "understand (je comprends)",
+  "info": "verb",
+  "rank": 293
+ },
+ "comprenez": {
+  "lemma": "comprendre",
+  "en": "understand (vous comprenez)",
+  "info": "verb",
+  "rank": 1247
+ },
+ "dangereux": {
+  "lemma": "dangereux",
+  "en": "dangerous",
+  "info": "adjective, masculine",
+  "rank": 941
+ },
+ "dans": {
+  "lemma": "dans",
+  "en": "in",
+  "info": "",
+  "rank": 33
+ },
+ "désolée": {
+  "lemma": "désolé",
+  "en": "sorry (a woman)",
+  "info": "adjective, feminine",
+  "rank": 302
+ },
+ "dormi": {
+  "lemma": "dormir",
+  "en": "slept (vous avez dormi: you slept)",
+  "info": "past form",
+  "rank": 2032
+ },
+ "en": {
+  "lemma": "en",
+  "en": "in",
+  "info": "",
+  "rank": 20
+ },
+ "es": {
+  "lemma": "être",
+  "en": "are (tu es)",
+  "info": "verb",
+  "rank": 74
+ },
+ "est": {
+  "lemma": "être",
+  "en": "is (il est, elle est)",
+  "info": "verb",
+  "rank": 3
+ },
+ "et": {
+  "lemma": "et",
+  "en": "and",
+  "info": "",
+  "rank": 13
+ },
+ "êtes": {
+  "lemma": "être",
+  "en": "are (vous êtes)",
+  "info": "verb",
+  "rank": 112
+ },
+ "eu": {
+  "lemma": "avoir",
+  "en": "had (a eu peur: was frightened)",
+  "info": "past form",
+  "rank": 154
+ },
+ "fenêtre": {
+  "lemma": "fenêtre",
+  "en": "window",
+  "info": "feminine: une fenêtre",
+  "rank": 1279
+ },
+ "feu": {
+  "lemma": "feu",
+  "en": "fire",
+  "info": "masculine: un feu",
+  "rank": 444
+ },
+ "fièvre": {
+  "lemma": "fièvre",
+  "en": "fever",
+  "info": "feminine: la fièvre",
+  "rank": 3199
+ },
+ "furieux": {
+  "lemma": "furieux",
+  "en": "furious",
+  "info": "adjective, masculine",
+  "rank": 3436
+ },
+ "grave": {
+  "lemma": "grave",
+  "en": "serious",
+  "info": "adjective",
+  "rank": 703
+ },
+ "habite": {
+  "lemma": "habiter",
+  "en": "live (j'habite)",
+  "info": "verb",
+  "rank": 1899
+ },
+ "il": {
+  "lemma": "il",
+  "en": "he, it",
+  "info": "",
+  "rank": 14
+ },
+ "j": {
+  "lemma": "je",
+  "en": "I (je, before a vowel)",
+  "info": "",
+  "rank": 1809
+ },
+ "jardin": {
+  "lemma": "jardin",
+  "en": "garden",
+  "info": "masculine: un jardin",
+  "rank": 1812
+ },
+ "je": {
+  "lemma": "je",
+  "en": "I",
+  "info": "",
+  "rank": 2
+ },
+ "jours": {
+  "lemma": "jour",
+  "en": "days",
+  "info": "masculine: un jour",
+  "rank": 269
+ },
+ "l": {
+  "lemma": "le / la",
+  "en": "the (le or la, before a vowel)",
+  "info": "",
+  "rank": 1044
+ },
+ "la": {
+  "lemma": "le / la",
+  "en": "the",
+  "info": "with feminine nouns",
+  "rank": 7
+ },
+ "là": {
+  "lemma": "là",
+  "en": "there, here",
+  "info": "",
+  "rank": 77
+ },
+ "le": {
+  "lemma": "le / la",
+  "en": "the",
+  "info": "with masculine nouns",
+  "rank": 5
+ },
+ "lentement": {
+  "lemma": "lentement",
+  "en": "slowly",
+  "info": "",
+  "rank": 2943
+ },
+ "lit": {
+  "lemma": "lit",
+  "en": "bed",
+  "info": "masculine: un lit",
+  "rank": 551
+ },
+ "mademoiselle": {
+  "lemma": "mademoiselle",
+  "en": "Miss",
+  "info": "",
+  "rank": 1397
+ },
+ "mais": {
+  "lemma": "mais",
+  "en": "but",
+  "info": "",
+  "rank": 32
+ },
+ "malade": {
+  "lemma": "malade",
+  "en": "ill",
+  "info": "adjective",
+  "rank": 638
+ },
+ "maladroite": {
+  "lemma": "maladroit",
+  "en": "clumsy (a woman)",
+  "info": "adjective, feminine",
+  "rank": 15419
+ },
+ "margot": {
+  "lemma": "Margot",
+  "en": "your maid's name",
+  "info": "name",
+  "rank": 12304
+ },
+ "matin": {
+  "lemma": "matin",
+  "en": "morning",
+  "info": "masculine: un matin",
+  "rank": 378
+ },
+ "médecin": {
+  "lemma": "médecin",
+  "en": "doctor",
+  "info": "masculine: un médecin",
+  "rank": 828
+ },
+ "miroir": {
+  "lemma": "miroir",
+  "en": "mirror",
+  "info": "masculine: un miroir",
+  "rank": 3028
+ },
+ "moi": {
+  "lemma": "moi",
+  "en": "me",
+  "info": "",
+  "rank": 52
+ },
+ "monde": {
+  "lemma": "monde",
+  "en": "world, people (tout le monde: everyone)",
+  "info": "masculine: le monde",
+  "rank": 136
+ },
+ "monsieur": {
+  "lemma": "monsieur",
+  "en": "sir, Mr",
+  "info": "masculine",
+  "rank": 198
+ },
+ "n": {
+  "lemma": "ne… pas",
+  "en": "not, part 1 (ne, before a vowel)",
+  "info": "",
+  "rank": 1090
+ },
+ "ne": {
+  "lemma": "ne… pas",
+  "en": "not, part 1 (goes before the verb)",
+  "info": "",
+  "rank": 17
+ },
+ "non": {
+  "lemma": "non",
+  "en": "no",
+  "info": "",
+  "rank": 42
+ },
+ "oh": {
+  "lemma": "oh",
+  "en": "oh (oh là là: oh dear)",
+  "info": "",
+  "rank": 106
+ },
+ "ou": {
+  "lemma": "ou",
+  "en": "or",
+  "info": "",
+  "rank": 91
+ },
+ "où": {
+  "lemma": "où",
+  "en": "where",
+  "info": "",
+  "rank": 76
+ },
+ "oui": {
+  "lemma": "oui",
+  "en": "yes",
+  "info": "",
+  "rank": 54
+ },
+ "parce": {
+  "lemma": "parce que",
+  "en": "because (parce que)",
+  "info": "",
+  "rank": 138
+ },
+ "pardon": {
+  "lemma": "pardon",
+  "en": "sorry, excuse me",
+  "info": "",
+  "rank": 380
+ },
+ "pas": {
+  "lemma": "ne… pas",
+  "en": "not (goes after the verb)",
+  "info": "",
+  "rank": 4
+ },
+ "petit": {
+  "lemma": "petit",
+  "en": "small",
+  "info": "adjective, masculine",
+  "rank": 188
+ },
+ "peur": {
+  "lemma": "peur",
+  "en": "fear (avoir peur: to be frightened)",
+  "info": "feminine: la peur",
+  "rank": 224
+ },
+ "porte": {
+  "lemma": "porte",
+  "en": "door",
+  "info": "feminine: une porte",
+  "rank": 287
+ },
+ "pourquoi": {
+  "lemma": "pourquoi",
+  "en": "why",
+  "info": "",
+  "rank": 75
+ },
+ "prête": {
+  "lemma": "prêt",
+  "en": "ready (a woman)",
+  "info": "adjective, feminine",
+  "rank": 784
+ },
+ "que": {
+  "lemma": "que",
+  "en": "that (parce que: because)",
+  "info": "",
+  "rank": 6
+ },
+ "revoir": {
+  "lemma": "au revoir",
+  "en": "see again (au revoir: goodbye)",
+  "info": "",
+  "rank": 343
+ },
+ "robe": {
+  "lemma": "robe",
+  "en": "dress",
+  "info": "feminine: une robe",
+  "rank": 1131
+ },
+ "secours": {
+  "lemma": "secours",
+  "en": "help (au secours !: help!)",
+  "info": "masculine",
+  "rank": 1159
+ },
+ "séverine": {
+  "lemma": "Séverine",
+  "en": "you, apparently",
+  "info": "name",
+  "rank": null
+ },
+ "suis": {
+  "lemma": "être",
+  "en": "am (je suis)",
+  "info": "verb",
+  "rank": 41
+ },
+ "tasse": {
+  "lemma": "tasse",
+  "en": "cup",
+  "info": "feminine: une tasse",
+  "rank": 2992
+ },
+ "tout": {
+  "lemma": "tout",
+  "en": "all, everything",
+  "info": "",
+  "rank": 45
+ },
+ "très": {
+  "lemma": "très",
+  "en": "very",
+  "info": "",
+  "rank": 97
+ },
+ "trois": {
+  "lemma": "trois",
+  "en": "three",
+  "info": "",
+  "rank": 234
+ },
+ "tu": {
+  "lemma": "tu",
+  "en": "you (to one person you're close to)",
+  "info": "",
+  "rank": 9
+ },
+ "un": {
+  "lemma": "un / une",
+  "en": "a, one",
+  "info": "with masculine nouns",
+  "rank": 10
+ },
+ "va": {
+  "lemma": "aller",
+  "en": "goes (tout va bien: all is well)",
+  "info": "verb",
+  "rank": 55
+ },
+ "venu": {
+  "lemma": "venir",
+  "en": "came (est venu: he came)",
+  "info": "past form",
+  "rank": 379
+ },
+ "vivante": {
+  "lemma": "vivant",
+  "en": "alive (a woman)",
+  "info": "adjective, feminine",
+  "rank": 2423
+ },
+ "vous": {
+  "lemma": "vous",
+  "en": "you (polite, or several people)",
+  "info": "",
+  "rank": 8
+ }
+}
