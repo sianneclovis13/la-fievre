@@ -11,5 +11,6 @@ Run it locally with `python3 -m http.server` and open http://localhost:8000.
 - `js/soir.js`: Soir mode, which never touches the story
 - `tests/check-french.mjs`: good sentences, beginner mistakes and unclear ones, plus every line in the story
 - After changing any file in `js/` or `css/`, raise the `?v=` number in `index.html` so phones fetch the new version
+- `tests/all.mjs`: runs every check
 - `tests/play.mjs`: plays the game in a phone-sized browser (needs Playwright)
 - `CREDITS.md`: sources and licences

@@ -43,6 +43,9 @@ export function sfx(name) {
     ctx ??= new AudioContext(); ctx.resume();
     if (name === 'knock') { [0, .28, .56].forEach(d => thud(ctx.currentTime + d)); return; }
     if (name === 'purr') { const o = ctx.createOscillator(), m = ctx.createOscillator(), a = ctx.createGain(), mg = ctx.createGain(), s = ctx.currentTime; o.type = 'triangle'; o.frequency.value = 52; m.frequency.value = 23; mg.gain.value = .05; a.gain.setValueAtTime(.001, s); a.gain.linearRampToValueAtTime(.1, s + .3); a.gain.linearRampToValueAtTime(.001, s + 2.2); m.connect(mg).connect(a.gain); o.connect(a).connect(ctx.destination); o.start(s); m.start(s); o.stop(s + 2.3); m.stop(s + 2.3); return; }
+    if (name === 'slam') { [0, .22, .4, .75, 1.1].forEach(d => thud(ctx.currentTime + d)); return; }
+    if (name === 'bell') { const s = ctx.currentTime; for (let k = 0; k < 3; k++) [220, 441, 527, 663].forEach((hz, i) => { const o = ctx.createOscillator(), a = ctx.createGain(), t = s + k * .9; o.frequency.value = hz; a.gain.setValueAtTime(.16 / (i + 1), t); a.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(a).connect(ctx.destination); o.start(t); o.stop(t + 1.7); }); return; }
+    if (name === 'fall') { const len = 2.2, b = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) { const t = i / ctx.sampleRate; d[i] = (Math.random() * 2 - 1) * Math.min(1, t * 6) * Math.exp(-t * 1.8); } const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = b; f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = .9; n.connect(f).connect(g).connect(ctx.destination); n.start(); return; }
     if (name !== 'crash') return;
     const t = ctx.currentTime, len = .7, buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ctx.sampleRate * 9);

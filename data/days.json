@@ -1,0 +1,51 @@
+[
+ {
+  "day": 1,
+  "start": "n1",
+  "end": "fin",
+  "scenes": [
+   "scene-chambre",
+   "scene-jardin",
+   "scene-nuit"
+  ],
+  "world": {
+   "place": "chambre",
+   "time": "morning",
+   "inBed": true,
+   "player": [
+    3,
+    5
+   ],
+   "margot": null,
+   "cup": false
+  }
+ },
+ {
+  "day": 2,
+  "start": "2n1",
+  "end": "2fin",
+  "scenes": [
+   "scene-reponse",
+   "scene-village"
+  ],
+  "world": {
+   "place": "chambre",
+   "time": "night",
+   "inBed": false,
+   "player": [
+    8,
+    9
+   ],
+   "margot": null,
+   "adrien": [
+    9,
+    9
+   ],
+   "chat": [
+    7,
+    9
+   ],
+   "cup": false
+  }
+ }
+]

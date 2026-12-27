@@ -30,6 +30,33 @@
    "fr": "une lettre",
    "en": "a letter",
    "doc": "z9"
+  },
+  "brioche": {
+   "fr": "une brioche",
+   "en": "a brioche (a small, soft, buttery loaf)"
+  },
+  "carte": {
+   "fr": "une carte",
+   "en": "a card (a playing card)",
+   "doc": "2t_doc"
+  },
+  "page2": {
+   "fr": "la page deux",
+   "en": "page two",
+   "doc": "2p_doc"
+  },
+  "mot": {
+   "fr": "un petit papier",
+   "en": "a small piece of paper",
+   "doc": "2k_doc"
+  },
+  "reste": {
+   "fr": "un morceau de chapeau",
+   "en": "a piece of hat"
+  },
+  "chapeau": {
+   "fr": "un chapeau bleu",
+   "en": "a blue hat"
   }
  },
  "questions": {
@@ -44,12 +71,39 @@
   "q_main": {
    "fr": "C'est mon écriture ?",
    "en": "Is this my handwriting?"
+  },
+  "q_chapeau": {
+   "fr": "Pourquoi vous avez un chapeau pour moi ?",
+   "en": "Why do you have a hat for me?"
+  },
+  "q_pie": {
+   "fr": "Qui écrit La Pie ?",
+   "en": "Who writes The Magpie?"
+  },
+  "q_gentil": {
+   "fr": "Séverine est gentille ?",
+   "en": "Is Séverine kind?"
+  },
+  "q_part": {
+   "fr": "Séverine part ?",
+   "en": "Is Séverine leaving?"
+  },
+  "q_gateau": {
+   "fr": "Il est de qui, ce gâteau ?",
+   "en": "Who is this cake from?"
   }
  },
  "links": {
   "journal+ruban": "q_mort",
   "morceau+page": "q_tasse",
-  "page+plume": "q_main"
+  "page+plume": "q_main",
+  "chapeau+reste": "q_chapeau",
+  "journal+page2": "q_pie",
+  "lettre+mot": "q_gentil",
+  "mot+page": "q_part",
+  "carte+ruban": "q_gateau",
+  "brioche+carte": "q_gateau",
+  "brioche+mot": "q_gentil"
  },
  "show": [
   {
@@ -115,6 +169,151 @@
     "ask": "r_m_page",
     "accuse": "r_m_page_acc"
    }
+  },
+  "boulangere": {
+   "ruban": {
+    "ask": "2k_ruban",
+    "accuse": "2k_ruban"
+   },
+   "morceau": {
+    "ask": "2k_morceau",
+    "accuse": "2k_morceau"
+   },
+   "journal": {
+    "ask": "2k_journal",
+    "accuse": "2k_journal"
+   },
+   "carte": {
+    "ask": "2k_carte",
+    "accuse": "2k_carte"
+   },
+   "page2": {
+    "ask": "2k_page2",
+    "accuse": "2k_page2"
+   },
+   "chapeau": {
+    "ask": "2k_chapeau",
+    "accuse": "2k_chapeau"
+   },
+   "brioche": {
+    "ask": "2k_brioche",
+    "accuse": "2k_brioche"
+   }
+  },
+  "colin": {
+   "morceau": {
+    "ask": "2o_morceau",
+    "accuse": "2o_morceau"
+   },
+   "carte": {
+    "ask": "2o_carte",
+    "accuse": "2o_carte"
+   },
+   "journal": {
+    "ask": "2o_lire",
+    "accuse": "2o_lire"
+   },
+   "page": {
+    "ask": "2o_lire",
+    "accuse": "2o_lire"
+   },
+   "page2": {
+    "ask": "2o_lire",
+    "accuse": "2o_lire"
+   },
+   "mot": {
+    "ask": "2o_lire",
+    "accuse": "2o_lire"
+   },
+   "chapeau": {
+    "ask": "2o_chapeau",
+    "accuse": "2o_chapeau"
+   }
+  },
+  "isaure": {
+   "morceau": {
+    "ask": "2i_morceau",
+    "accuse": "2i_morceau"
+   },
+   "ruban": {
+    "ask": "2i_ruban",
+    "accuse": "2i_ruban"
+   },
+   "journal": {
+    "ask": "2i_journal",
+    "accuse": "2i_journal"
+   },
+   "page2": {
+    "ask": "2i_journal",
+    "accuse": "2i_journal"
+   },
+   "plume": {
+    "ask": "2i_plume",
+    "accuse": "2i_plume"
+   },
+   "cle": {
+    "ask": "2i_cle",
+    "accuse": "2i_cle"
+   },
+   "page": {
+    "ask": "2i_page",
+    "accuse": "2i_page"
+   },
+   "carte": {
+    "ask": "2i_carte",
+    "accuse": "2i_carte"
+   },
+   "mot": {
+    "ask": "2i_mot",
+    "accuse": "2i_mot"
+   },
+   "chapeau": {
+    "ask": "2i_chapeau",
+    "accuse": "2i_chapeau"
+   },
+   "reste": {
+    "ask": "2i_reste",
+    "accuse": "2i_reste"
+   },
+   "brioche": {
+    "ask": "2i_brioche",
+    "accuse": "2i_brioche"
+   }
+  },
+  "bouc": {},
+  "adrien2": {
+   "ruban": {
+    "ask": "2a_ruban",
+    "accuse": "2a_ruban"
+   },
+   "morceau": {
+    "ask": "2a_morceau",
+    "accuse": "2a_morceau"
+   },
+   "carte": {
+    "ask": "2a_carte",
+    "accuse": "2a_carte"
+   },
+   "mot": {
+    "ask": "2a_mot",
+    "accuse": "2a_mot"
+   },
+   "page2": {
+    "ask": "2a_page2",
+    "accuse": "2a_page2x"
+   },
+   "chapeau": {
+    "ask": "2a_chapeau",
+    "accuse": "2a_chapeau"
+   },
+   "reste": {
+    "ask": "2a_reste",
+    "accuse": "2a_reste"
+   },
+   "brioche": {
+    "ask": "2a_brioche",
+    "accuse": "2a_brioche"
+   }
   }
  },
  "ask": {
@@ -127,10 +326,57 @@
    "q_mort": "q_m_mort",
    "q_tasse": "q_m_tasse",
    "q_main": "q_m_main"
+  },
+  "boulangere": {
+   "q_mort": "2k_qmort",
+   "q_pie": "2k_qpie",
+   "q_gentil": "2k_qgentil",
+   "q_part": "2k_qpart",
+   "q_gateau": "2k_qgateau"
+  },
+  "colin": {
+   "q_mort": "2o_qmort",
+   "q_gentil": "2o_qgentil",
+   "q_gateau": "2o_carte"
+  },
+  "isaure": {
+   "q_mort": "2i_qmort",
+   "q_tasse": "2i_qtasse",
+   "q_main": "2i_qmain",
+   "q_chapeau": "2i_qchapeau",
+   "q_pie": "2i_qpie",
+   "q_gentil": "2i_qgentil",
+   "q_part": "2i_qpart",
+   "q_gateau": "2i_qgateau"
+  },
+  "bouc": {
+   "q_mort": "2g_meh",
+   "q_tasse": "2g_meh",
+   "q_main": "2g_meh",
+   "q_chapeau": "2g_meh",
+   "q_pie": "2g_meh",
+   "q_gentil": "2g_meh",
+   "q_part": "2g_meh",
+   "q_gateau": "2g_meh"
+  },
+  "adrien2": {
+   "q_mort": "2a_qmort",
+   "q_tasse": "2a_qtasse",
+   "q_main": "2a_qmain",
+   "q_chapeau": "2a_qchapeau",
+   "q_pie": "2a_qpie",
+   "q_gentil": "2a_qgentil",
+   "q_part": "2a_qpart",
+   "q_gateau": "2a_qgateau"
   }
  },
  "nothing": {
   "adrien": "nothing_a",
-  "margot": "nothing_m"
+  "margot": "nothing_m",
+  "boulangere": "nothing_k",
+  "colin": "nothing_o",
+  "isaure": "nothing_i",
+  "bouc": "nothing_b",
+  "adrien2": "nothing_a"
  }
 }

@@ -3,6 +3,25 @@
   "lit": [
    {
     "when": {
+     "day": 2,
+     "time": "morning",
+     "noclue": "morceau",
+     "who": "margot"
+    },
+    "fr": "Il y a quelque chose sous le lit.",
+    "en": "There's something under the bed.",
+    "go": "morceau_1"
+   },
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Le lit est chaud. Moi, j'ai du travail.",
+    "en": "The bed is warm. I have work to do."
+   },
+   {
+    "when": {
      "time": "dusk",
      "noclue": "morceau"
     },
@@ -26,6 +45,14 @@
   "miroir": [
    {
     "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Bonjour, Séverine. Tu as des yeux rouges.",
+    "en": "Hello, Séverine. You have red eyes."
+   },
+   {
+    "when": {
      "time": "dusk"
     },
     "fr": "Bonjour, Séverine. Tu es fatiguée ?",
@@ -37,6 +64,14 @@
    }
   ],
   "fenetre": [
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Il y a de la neige. Il y a des fleurs mortes. Il n'y a pas d'Adrien.",
+    "en": "There's snow. There are dead flowers. There's no Adrien."
+   },
    {
     "when": {
      "time": "dusk"
@@ -52,6 +87,14 @@
   "feu": [
    {
     "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Le feu a faim. Moi aussi.",
+    "en": "The fire is hungry. So am I."
+   },
+   {
+    "when": {
      "time": "dusk",
      "cold": true
     },
@@ -64,6 +107,14 @@
    }
   ],
   "porte": [
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "La porte. Il me faut un chapeau, d'abord.",
+    "en": "The door. I need a hat first."
+   },
    {
     "when": {
      "time": "dusk"
@@ -116,17 +167,41 @@
     "en": "The drawer is open. There's a dead moth."
    },
    {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Le tiroir est fermé. Il y a du thé. Il est froid maintenant.",
+    "en": "The drawer is locked. There's some tea. It's cold now."
+   },
+   {
     "fr": "Le tiroir est fermé. Où est la clé ?",
     "en": "The drawer is locked. Where is the key?"
    }
   ],
   "bougie": [
    {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "La bougie est petite. Elle a sommeil.",
+    "en": "The candle is small. It's sleepy."
+   },
+   {
     "fr": "La bougie est petite et jaune.",
     "en": "The candle is small and yellow."
    }
   ],
   "tableau": [
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "C'est la vieille dame. Elle a un très beau chapeau.",
+    "en": "It's the old lady. She has a very fine hat."
+   },
    {
     "when": {
      "time": "dusk"
@@ -142,6 +217,14 @@
   "livre": [
    {
     "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Page onze ! Quelqu'un a lu mon livre.",
+    "en": "Page eleven! Somebody has read my book."
+   },
+   {
+    "when": {
      "time": "dusk"
     },
     "fr": "Le livre est ouvert. Page dix. Toujours page dix.",
@@ -153,6 +236,14 @@
    }
   ],
   "panier": [
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "De la laine, et un peu de chat.",
+    "en": "Wool, and a bit of cat."
+   },
    {
     "when": {
      "time": "dusk",
@@ -167,6 +258,14 @@
    }
   ],
   "chat": [
+   {
+    "when": {
+     "day": 2,
+     "time": "morning"
+    },
+    "fr": "Le chat a mon pain. Le chat n'a pas honte.",
+    "en": "The cat has my bread. The cat is not ashamed."
+   },
    {
     "fr": "Le chat dort. Il est très occupé.",
     "en": "The cat is asleep. He's very busy."
@@ -282,6 +381,160 @@
    {
     "fr": "La maison est chaude. Mais Adrien m'attend.",
     "en": "The house is warm. But Adrien is waiting for me."
+   }
+  ],
+  "adrien": [
+   {
+    "fr": "Adrien.",
+    "en": "Adrien."
+   }
+  ]
+ },
+ "village": {
+  "boulangerie": [
+   {
+    "when": {
+     "noflag": "k_knock"
+    },
+    "fr": "C'est une boulangerie. Le volet est fermé. J'ai faim.",
+    "en": "It's a bakery. The shutter is closed. I'm hungry.",
+    "go": "2k1"
+   },
+   {
+    "when": {
+     "flag": "k_open"
+    },
+    "fr": "La boulangerie est ouverte ! Pour moi !",
+    "en": "The bakery is open! For me!",
+    "go": "2kh"
+   }
+  ],
+  "maison": [
+   {
+    "when": {
+     "noflag": "o_open"
+    },
+    "fr": "Une petite maison. Un volet bleu. Il y a un œil.",
+    "en": "A little house. A blue shutter. There's an eye.",
+    "go": "2o1"
+   },
+   {
+    "fr": "Voilà Colin. Il a une épée.",
+    "en": "There's Colin. He has a sword.",
+    "go": "2oh"
+   }
+  ],
+  "eglise": [
+   {
+    "fr": "L'église a une horloge et beaucoup de neige. Il est onze heures.",
+    "en": "The church has a clock and a lot of snow. It's eleven o'clock."
+   }
+  ],
+  "trou": [
+   {
+    "when": {
+     "who": "isaure"
+    },
+    "fr": "Un grand trou. Il est pour moi. Il est toujours là. Moi aussi.",
+    "en": "A big hole. It's for me. It's still here. So am I."
+   },
+   {
+    "fr": "Un grand trou. Oh. C'est pour moi.",
+    "en": "A big hole. Oh. It's for me."
+   }
+  ],
+  "table": [
+   {
+    "when": {
+     "noclue": "carte"
+    },
+    "fr": "Un grand gâteau. Il y a une carte dans le gâteau.",
+    "en": "A big cake. There's a card in the cake.",
+    "go": "2t1c"
+   },
+   {
+    "when": {
+     "flag": [
+      "have_cake",
+      "ate_cake"
+     ]
+    },
+    "fr": "J'ai du gâteau dans ma poche. C'est assez.",
+    "en": "I have cake in my pocket. That's enough."
+   },
+   {
+    "fr": "Le gâteau est très beau. La mort, un peu moins.",
+    "en": "The cake is lovely. The death, a bit less.",
+    "go": "2tc"
+   }
+  ],
+  "tonneau": [
+   {
+    "when": {
+     "noflag": "read_speech"
+    },
+    "fr": "Un tonneau. Il y a un papier dessus.",
+    "en": "A barrel. There's a piece of paper on it.",
+    "go": "2d_doc"
+   },
+   {
+    "fr": "« De beaux cheveux. » C'est vrai, j'ai de beaux cheveux.",
+    "en": "« Beautiful hair. » It's true, I do have beautiful hair."
+   }
+  ],
+  "affiche": [
+   {
+    "when": {
+     "noclue": "page2"
+    },
+    "fr": "Il y a un journal. C'est La Pie, page deux.",
+    "en": "There's a newspaper. It's The Magpie, page two.",
+    "go": "2p_doc"
+   },
+   {
+    "fr": "« J'ai perdu une vache. » « J'ai une vache. Elle est à qui ? »",
+    "en": "« I've lost a cow. » « I've got a cow. Whose is it? »"
+   }
+  ],
+  "puits": [
+   {
+    "fr": "Je dis « bonjour ». Le puits dit « jour… jour… ».",
+    "en": "I say « bonjour ». The well says « jour… jour… »."
+   }
+  ],
+  "banc": [
+   {
+    "when": {
+     "flag": "know_two"
+    },
+    "fr": "Un banc. Deux places. Une pour moi, et une pour…",
+    "en": "A bench. Two places. One for me, and one for…"
+   },
+   {
+    "when": {
+     "noflag": "know_two"
+    },
+    "fr": "Un banc. Il y a deux places, et un peu de brioche dans la neige.",
+    "en": "A bench. There are two places, and a bit of brioche in the snow.",
+    "go": "2banc"
+   }
+  ],
+  "route": [
+   {
+    "fr": "La route. La maison est loin. Midi, non.",
+    "en": "The road. The house is a long way. Noon isn't."
+   }
+  ],
+  "bouc": [
+   {
+    "fr": "Monsieur Biscuit.",
+    "en": "Monsieur Biscuit."
+   }
+  ],
+  "isaure": [
+   {
+    "fr": "Isaure.",
+    "en": "Isaure."
    }
   ],
   "adrien": [

@@ -2182,5 +2182,995 @@
   "en": "are called (tu t'appelles)",
   "info": "verb",
   "rank": 1644
+ },
+ "abord": {
+  "lemma": "d'abord",
+  "en": "first (d'abord)",
+  "info": "",
+  "rank": 530
+ },
+ "adieu": {
+  "lemma": "adieu",
+  "en": "farewell",
+  "info": "",
+  "rank": 1624
+ },
+ "âge": {
+  "lemma": "âge",
+  "en": "age",
+  "info": "masculine: un âge",
+  "rank": 744
+ },
+ "aimez": {
+  "lemma": "aimer",
+  "en": "love, like (vous aimez)",
+  "info": "verb",
+  "rank": 1298
+ },
+ "aller": {
+  "lemma": "aller",
+  "en": "to go",
+  "info": "verb",
+  "rank": 131
+ },
+ "ami": {
+  "lemma": "ami",
+  "en": "friend (a man)",
+  "info": "masculine: un ami",
+  "rank": 273
+ },
+ "amis": {
+  "lemma": "ami",
+  "en": "friends",
+  "info": "masculine: un ami",
+  "rank": 306
+ },
+ "an": {
+  "lemma": "an",
+  "en": "year",
+  "info": "masculine: un an",
+  "rank": 708
+ },
+ "ans": {
+  "lemma": "an",
+  "en": "years (j'ai sept ans: I'm seven)",
+  "info": "masculine: un an",
+  "rank": 164
+ },
+ "anniversaire": {
+  "lemma": "anniversaire",
+  "en": "birthday",
+  "info": "masculine: un anniversaire",
+  "rank": 796
+ },
+ "argent": {
+  "lemma": "argent",
+  "en": "money",
+  "info": "masculine: l'argent",
+  "rank": 205
+ },
+ "arrive": {
+  "lemma": "arriver",
+  "en": "arrives (j'arrive: I'm coming)",
+  "info": "verb",
+  "rank": 210
+ },
+ "arrivée": {
+  "lemma": "arriver",
+  "en": "arrived (elle est arrivée)",
+  "info": "past form",
+  "rank": 918
+ },
+ "attention": {
+  "lemma": "attention",
+  "en": "careful!",
+  "info": "feminine",
+  "rank": 350
+ },
+ "autre": {
+  "lemma": "autre",
+  "en": "other",
+  "info": "adjective",
+  "rank": 115
+ },
+ "beaux": {
+  "lemma": "beau",
+  "en": "beautiful",
+  "info": "adjective, masculine plural",
+  "rank": 1887
+ },
+ "bellamy": {
+  "lemma": "Bellamy",
+  "en": "Isaure's surname",
+  "info": "name",
+  "rank": 17575
+ },
+ "bête": {
+  "lemma": "bête",
+  "en": "stupid, silly",
+  "info": "adjective",
+  "rank": 1179
+ },
+ "beurre": {
+  "lemma": "beurre",
+  "en": "butter",
+  "info": "masculine: le beurre",
+  "rank": 3257
+ },
+ "biscuit": {
+  "lemma": "biscuit",
+  "en": "biscuit, or somebody's name",
+  "info": "masculine: un biscuit",
+  "rank": 8573
+ },
+ "bleue": {
+  "lemma": "bleu",
+  "en": "blue",
+  "info": "adjective, feminine",
+  "rank": 3090
+ },
+ "bois": {
+  "lemma": "boire",
+  "en": "drink (je bois)",
+  "info": "verb",
+  "rank": 680
+ },
+ "boit": {
+  "lemma": "boire",
+  "en": "drinks",
+  "info": "verb",
+  "rank": 3400
+ },
+ "boîte": {
+  "lemma": "boîte",
+  "en": "box",
+  "info": "feminine: une boîte",
+  "rank": 961
+ },
+ "bonnes": {
+  "lemma": "bon",
+  "en": "good",
+  "info": "adjective, feminine plural",
+  "rank": 946
+ },
+ "bouc": {
+  "lemma": "bouc",
+  "en": "billy goat",
+  "info": "masculine: un bouc",
+  "rank": 9383
+ },
+ "bouge": {
+  "lemma": "bouger",
+  "en": "move (je bouge)",
+  "info": "verb",
+  "rank": 804
+ },
+ "bouh": {
+  "lemma": "bouh",
+  "en": "boo!",
+  "info": "",
+  "rank": 23779
+ },
+ "boulangerie": {
+  "lemma": "boulangerie",
+  "en": "bakery",
+  "info": "feminine: une boulangerie",
+  "rank": 12751
+ },
+ "bravo": {
+  "lemma": "bravo",
+  "en": "well done!",
+  "info": "",
+  "rank": 1181
+ },
+ "brioche": {
+  "lemma": "brioche",
+  "en": "a small, soft, buttery loaf",
+  "info": "feminine: une brioche",
+  "rank": 20879
+ },
+ "brioches": {
+  "lemma": "brioche",
+  "en": "small, soft, buttery loaves",
+  "info": "feminine: une brioche",
+  "rank": 25484
+ },
+ "buvez": {
+  "lemma": "boire",
+  "en": "drink (vous buvez)",
+  "info": "verb",
+  "rank": 3702
+ },
+ "carte": {
+  "lemma": "carte",
+  "en": "card, map",
+  "info": "feminine: une carte",
+  "rank": 713
+ },
+ "cent": {
+  "lemma": "cent",
+  "en": "a hundred",
+  "info": "",
+  "rank": 1886
+ },
+ "chance": {
+  "lemma": "chance",
+  "en": "luck (avoir de la chance: to be lucky)",
+  "info": "feminine: la chance",
+  "rank": 264
+ },
+ "chaussette": {
+  "lemma": "chaussette",
+  "en": "sock",
+  "info": "feminine: une chaussette",
+  "rank": 11305
+ },
+ "cher": {
+  "lemma": "cher",
+  "en": "dear, expensive",
+  "info": "adjective, masculine",
+  "rank": 727
+ },
+ "cheveux": {
+  "lemma": "cheveu",
+  "en": "hair (always plural: les cheveux)",
+  "info": "masculine plural",
+  "rank": 749
+ },
+ "chèvre": {
+  "lemma": "chèvre",
+  "en": "goat (a she-goat)",
+  "info": "feminine: une chèvre",
+  "rank": 6379
+ },
+ "colin": {
+  "lemma": "Colin",
+  "en": "a boy's name",
+  "info": "name",
+  "rank": 5242
+ },
+ "comprend": {
+  "lemma": "comprendre",
+  "en": "understands",
+  "info": "verb",
+  "rank": 1739
+ },
+ "condoléances": {
+  "lemma": "condoléances",
+  "en": "sympathy, after a death",
+  "info": "feminine plural",
+  "rank": 4790
+ },
+ "connaissez": {
+  "lemma": "connaître",
+  "en": "know (vous connaissez)",
+  "info": "verb",
+  "rank": 780
+ },
+ "court": {
+  "lemma": "court",
+  "en": "short",
+  "info": "adjective, masculine",
+  "rank": 1373
+ },
+ "crois": {
+  "lemma": "croire",
+  "en": "think, believe (je crois)",
+  "info": "verb",
+  "rank": 147
+ },
+ "croit": {
+  "lemma": "croire",
+  "en": "believes",
+  "info": "verb",
+  "rank": 1232
+ },
+ "déjà": {
+  "lemma": "déjà",
+  "en": "already",
+  "info": "",
+  "rank": 168
+ },
+ "dessus": {
+  "lemma": "dessus",
+  "en": "on it, on top",
+  "info": "",
+  "rank": 453
+ },
+ "doigt": {
+  "lemma": "doigt",
+  "en": "finger",
+  "info": "masculine: un doigt",
+  "rank": 1932
+ },
+ "donne": {
+  "lemma": "donner",
+  "en": "give! (tu)",
+  "info": "verb",
+  "rank": 408
+ },
+ "dragon": {
+  "lemma": "dragon",
+  "en": "dragon",
+  "info": "masculine: un dragon",
+  "rank": 3171
+ },
+ "écoute": {
+  "lemma": "écouter",
+  "en": "listen (j'écoute)",
+  "info": "verb",
+  "rank": 362
+ },
+ "écrit": {
+  "lemma": "écrire",
+  "en": "writes",
+  "info": "verb",
+  "rank": 667
+ },
+ "église": {
+  "lemma": "église",
+  "en": "church",
+  "info": "feminine: une église",
+  "rank": 1234
+ },
+ "enfin": {
+  "lemma": "enfin",
+  "en": "at last, or well…",
+  "info": "",
+  "rank": 389
+ },
+ "épée": {
+  "lemma": "épée",
+  "en": "sword",
+  "info": "feminine: une épée",
+  "rank": 2228
+ },
+ "espions": {
+  "lemma": "espion",
+  "en": "spies",
+  "info": "masculine: un espion",
+  "rank": 6290
+ },
+ "euh": {
+  "lemma": "euh",
+  "en": "er…",
+  "info": "",
+  "rank": 429
+ },
+ "faites": {
+  "lemma": "faire",
+  "en": "do, make (vous faites)",
+  "info": "verb",
+  "rank": 251
+ },
+ "famille": {
+  "lemma": "famille",
+  "en": "family",
+  "info": "feminine: une famille",
+  "rank": 236
+ },
+ "fantôme": {
+  "lemma": "fantôme",
+  "en": "ghost",
+  "info": "masculine: un fantôme",
+  "rank": 1871
+ },
+ "fantômes": {
+  "lemma": "fantôme",
+  "en": "ghosts",
+  "info": "masculine: un fantôme",
+  "rank": 3160
+ },
+ "faut": {
+  "lemma": "falloir",
+  "en": "is needed (il me faut: I need)",
+  "info": "verb",
+  "rank": 127
+ },
+ "fermés": {
+  "lemma": "fermé",
+  "en": "closed",
+  "info": "adjective, masculine plural",
+  "rank": 5447
+ },
+ "fête": {
+  "lemma": "fête",
+  "en": "party",
+  "info": "feminine: une fête",
+  "rank": 491
+ },
+ "folle": {
+  "lemma": "fou",
+  "en": "mad (a woman)",
+  "info": "adjective, feminine",
+  "rank": 942
+ },
+ "forêt": {
+  "lemma": "forêt",
+  "en": "forest",
+  "info": "feminine: une forêt",
+  "rank": 2214
+ },
+ "fournier": {
+  "lemma": "Fournier",
+  "en": "the baker's surname",
+  "info": "name",
+  "rank": 43093
+ },
+ "fruits": {
+  "lemma": "fruit",
+  "en": "fruit",
+  "info": "masculine: un fruit",
+  "rank": 3007
+ },
+ "garde": {
+  "lemma": "garder",
+  "en": "keep (je garde)",
+  "info": "verb",
+  "rank": 495
+ },
+ "gâteau": {
+  "lemma": "gâteau",
+  "en": "cake",
+  "info": "masculine: un gâteau",
+  "rank": 1674
+ },
+ "gentille": {
+  "lemma": "gentil",
+  "en": "kind, nice (a woman)",
+  "info": "adjective, feminine",
+  "rank": 1707
+ },
+ "hi": {
+  "lemma": "hi hi",
+  "en": "hee hee",
+  "info": "",
+  "rank": 8326
+ },
+ "homme": {
+  "lemma": "homme",
+  "en": "man",
+  "info": "masculine: un homme",
+  "rank": 157
+ },
+ "honte": {
+  "lemma": "honte",
+  "en": "shame (avoir honte: to be ashamed)",
+  "info": "feminine: la honte",
+  "rank": 1048
+ },
+ "horloge": {
+  "lemma": "horloge",
+  "en": "clock",
+  "info": "feminine: une horloge",
+  "rank": 5167
+ },
+ "idiot": {
+  "lemma": "idiot",
+  "en": "idiot",
+  "info": "masculine: un idiot",
+  "rank": 809
+ },
+ "ils": {
+  "lemma": "ils",
+  "en": "they",
+  "info": "",
+  "rank": 59
+ },
+ "important": {
+  "lemma": "important",
+  "en": "important",
+  "info": "adjective, masculine",
+  "rank": 470
+ },
+ "isaure": {
+  "lemma": "Isaure",
+  "en": "a woman's name",
+  "info": "name",
+  "rank": null
+ },
+ "jeudi": {
+  "lemma": "jeudi",
+  "en": "Thursday",
+  "info": "masculine",
+  "rank": 2848
+ },
+ "jeudis": {
+  "lemma": "jeudi",
+  "en": "Thursdays",
+  "info": "masculine",
+  "rank": 21214
+ },
+ "jour": {
+  "lemma": "jour",
+  "en": "day",
+  "info": "masculine: un jour",
+  "rank": 197
+ },
+ "jusqu": {
+  "lemma": "jusqu'à",
+  "en": "until (jusqu'à)",
+  "info": "",
+  "rank": 18069
+ },
+ "lâchez": {
+  "lemma": "lâcher",
+  "en": "let go (vous)",
+  "info": "verb",
+  "rank": 3616
+ },
+ "liste": {
+  "lemma": "liste",
+  "en": "list",
+  "info": "feminine: une liste",
+  "rank": 787
+ },
+ "loin": {
+  "lemma": "loin",
+  "en": "far",
+  "info": "",
+  "rank": 405
+ },
+ "long": {
+  "lemma": "long",
+  "en": "long",
+  "info": "adjective, masculine",
+  "rank": 745
+ },
+ "lu": {
+  "lemma": "lire",
+  "en": "read (il a lu)",
+  "info": "past form",
+  "rank": 974
+ },
+ "madame": {
+  "lemma": "madame",
+  "en": "Madam, Mrs",
+  "info": "feminine",
+  "rank": 446
+ },
+ "mal": {
+  "lemma": "mal",
+  "en": "pain (avoir mal: to hurt)",
+  "info": "masculine",
+  "rank": 166
+ },
+ "maman": {
+  "lemma": "maman",
+  "en": "Mum",
+  "info": "feminine",
+  "rank": 211
+ },
+ "mangez": {
+  "lemma": "manger",
+  "en": "eat (vous mangez)",
+  "info": "verb",
+  "rank": 3953
+ },
+ "mardi": {
+  "lemma": "mardi",
+  "en": "Tuesday",
+  "info": "masculine",
+  "rank": 2697
+ },
+ "même": {
+  "lemma": "même",
+  "en": "same",
+  "info": "adjective",
+  "rank": 104
+ },
+ "mercredi": {
+  "lemma": "mercredi",
+  "en": "Wednesday",
+  "info": "masculine",
+  "rank": 3521
+ },
+ "mère": {
+  "lemma": "mère",
+  "en": "mother",
+  "info": "feminine: une mère",
+  "rank": 176
+ },
+ "mêêê": {
+  "lemma": "mêêê",
+  "en": "maaa (what goats say)",
+  "info": "",
+  "rank": null
+ },
+ "midi": {
+  "lemma": "midi",
+  "en": "noon",
+  "info": "masculine",
+  "rank": 2298
+ },
+ "mieux": {
+  "lemma": "mieux",
+  "en": "better",
+  "info": "",
+  "rank": 174
+ },
+ "moins": {
+  "lemma": "moins",
+  "en": "less",
+  "info": "",
+  "rank": 209
+ },
+ "moitié": {
+  "lemma": "moitié",
+  "en": "half",
+  "info": "feminine: une moitié",
+  "rank": 897
+ },
+ "morts": {
+  "lemma": "mort",
+  "en": "dead people",
+  "info": "masculine plural",
+  "rank": 675
+ },
+ "mouche": {
+  "lemma": "mouche",
+  "en": "fly",
+  "info": "feminine: une mouche",
+  "rank": 5418
+ },
+ "noms": {
+  "lemma": "nom",
+  "en": "names",
+  "info": "masculine: un nom",
+  "rank": 1457
+ },
+ "normale": {
+  "lemma": "normal",
+  "en": "normal",
+  "info": "adjective, feminine",
+  "rank": 2233
+ },
+ "nouveau": {
+  "lemma": "nouveau",
+  "en": "new",
+  "info": "adjective, masculine",
+  "rank": 298
+ },
+ "œil": {
+  "lemma": "œil",
+  "en": "eye",
+  "info": "masculine: un œil, des yeux",
+  "rank": 1178
+ },
+ "ont": {
+  "lemma": "avoir",
+  "en": "have (ils ont)",
+  "info": "verb",
+  "rank": 94
+ },
+ "oreilles": {
+  "lemma": "oreille",
+  "en": "ears",
+  "info": "feminine: une oreille",
+  "rank": 2025
+ },
+ "ouverte": {
+  "lemma": "ouvert",
+  "en": "open",
+  "info": "adjective, feminine",
+  "rank": 1889
+ },
+ "ouvre": {
+  "lemma": "ouvrir",
+  "en": "open! (tu), or I open",
+  "info": "verb",
+  "rank": 867
+ },
+ "pain": {
+  "lemma": "pain",
+  "en": "bread, loaf",
+  "info": "masculine: un pain",
+  "rank": 1741
+ },
+ "partez": {
+  "lemma": "partir",
+  "en": "leave (vous partez)",
+  "info": "verb",
+  "rank": 1204
+ },
+ "partout": {
+  "lemma": "partout",
+  "en": "everywhere",
+  "info": "",
+  "rank": 655
+ },
+ "pauvre": {
+  "lemma": "pauvre",
+  "en": "poor",
+  "info": "adjective",
+  "rank": 691
+ },
+ "piège": {
+  "lemma": "piège",
+  "en": "trap",
+  "info": "masculine: un piège",
+  "rank": 1857
+ },
+ "pique": {
+  "lemma": "pique",
+  "en": "spades (in a pack of cards)",
+  "info": "masculine",
+  "rank": 5125
+ },
+ "places": {
+  "lemma": "place",
+  "en": "seats, places",
+  "info": "feminine: une place",
+  "rank": 3493
+ },
+ "plan": {
+  "lemma": "plan",
+  "en": "plan",
+  "info": "masculine: un plan",
+  "rank": 512
+ },
+ "pleut": {
+  "lemma": "pleuvoir",
+  "en": "is raining (il pleut)",
+  "info": "verb",
+  "rank": 5344
+ },
+ "presque": {
+  "lemma": "presque",
+  "en": "almost",
+  "info": "",
+  "rank": 475
+ },
+ "puits": {
+  "lemma": "puits",
+  "en": "well (for water)",
+  "info": "masculine: un puits",
+  "rank": 4633
+ },
+ "qu": {
+  "lemma": "que",
+  "en": "that (que, before a vowel)",
+  "info": "",
+  "rank": 2047
+ },
+ "quand": {
+  "lemma": "quand",
+  "en": "when",
+  "info": "",
+  "rank": 81
+ },
+ "question": {
+  "lemma": "question",
+  "en": "question",
+  "info": "feminine: une question",
+  "rank": 311
+ },
+ "questions": {
+  "lemma": "question",
+  "en": "questions",
+  "info": "feminine: une question",
+  "rank": 623
+ },
+ "raisins": {
+  "lemma": "raisin",
+  "en": "grapes, or here raisins (raisins secs)",
+  "info": "masculine: un raisin",
+  "rank": 11869
+ },
+ "rentre": {
+  "lemma": "rentrer",
+  "en": "go home (je rentre)",
+  "info": "verb",
+  "rank": 686
+ },
+ "reste": {
+  "lemma": "rester",
+  "en": "stay, stays",
+  "info": "verb",
+  "rank": 212
+ },
+ "reviens": {
+  "lemma": "revenir",
+  "en": "come back (je reviens)",
+  "info": "verb",
+  "rank": 593
+ },
+ "ronde": {
+  "lemma": "rond",
+  "en": "round",
+  "info": "adjective, feminine",
+  "rank": 5955
+ },
+ "rouges": {
+  "lemma": "rouge",
+  "en": "red",
+  "info": "adjective, plural",
+  "rank": 3224
+ },
+ "route": {
+  "lemma": "route",
+  "en": "road",
+  "info": "feminine: une route",
+  "rank": 557
+ },
+ "sang": {
+  "lemma": "sang",
+  "en": "blood",
+  "info": "masculine: le sang",
+  "rank": 301
+ },
+ "sans": {
+  "lemma": "sans",
+  "en": "without",
+  "info": "",
+  "rank": 135
+ },
+ "secret": {
+  "lemma": "secret",
+  "en": "secret",
+  "info": "masculine: un secret",
+  "rank": 725
+ },
+ "secrets": {
+  "lemma": "secret",
+  "en": "secrets",
+  "info": "masculine: un secret",
+  "rank": 1502
+ },
+ "sept": {
+  "lemma": "sept",
+  "en": "seven",
+  "info": "",
+  "rank": 1118
+ },
+ "seul": {
+  "lemma": "seul",
+  "en": "only, alone",
+  "info": "adjective, masculine",
+  "rank": 215
+ },
+ "sommeil": {
+  "lemma": "sommeil",
+  "en": "sleep (avoir sommeil: to be sleepy)",
+  "info": "masculine: le sommeil",
+  "rank": 2152
+ },
+ "son": {
+  "lemma": "son",
+  "en": "his, her",
+  "info": "with masculine nouns",
+  "rank": 84
+ },
+ "suite": {
+  "lemma": "suite",
+  "en": "(tout de suite: straight away)",
+  "info": "feminine",
+  "rank": 382
+ },
+ "tambour": {
+  "lemma": "tambour",
+  "en": "drum",
+  "info": "masculine: un tambour",
+  "rank": 10553
+ },
+ "tarte": {
+  "lemma": "tarte",
+  "en": "tart",
+  "info": "feminine: une tarte",
+  "rank": 3549
+ },
+ "te": {
+  "lemma": "te",
+  "en": "you, yourself (goes with tu)",
+  "info": "",
+  "rank": 49
+ },
+ "ton": {
+  "lemma": "ton",
+  "en": "your (goes with tu)",
+  "info": "with masculine nouns",
+  "rank": 88
+ },
+ "tonneau": {
+  "lemma": "tonneau",
+  "en": "barrel",
+  "info": "masculine: un tonneau",
+  "rank": 13522
+ },
+ "tous": {
+  "lemma": "tout",
+  "en": "all (tous les jeudis: every Thursday)",
+  "info": "masculine plural",
+  "rank": 108
+ },
+ "toute": {
+  "lemma": "tout",
+  "en": "all (toute seule: all alone)",
+  "info": "feminine",
+  "rank": 193
+ },
+ "toutes": {
+  "lemma": "tout",
+  "en": "all",
+  "info": "feminine plural",
+  "rank": 239
+ },
+ "travail": {
+  "lemma": "travail",
+  "en": "work",
+  "info": "masculine: le travail",
+  "rank": 242
+ },
+ "trop": {
+  "lemma": "trop",
+  "en": "too, too much",
+  "info": "",
+  "rank": 141
+ },
+ "trou": {
+  "lemma": "trou",
+  "en": "hole",
+  "info": "masculine: un trou",
+  "rank": 1078
+ },
+ "vache": {
+  "lemma": "vache",
+  "en": "cow",
+  "info": "feminine: une vache",
+  "rank": 2279
+ },
+ "vieux": {
+  "lemma": "vieux",
+  "en": "old",
+  "info": "adjective, masculine",
+  "rank": 377
+ },
+ "voir": {
+  "lemma": "voir",
+  "en": "to see",
+  "info": "verb",
+  "rank": 103
+ },
+ "voiture": {
+  "lemma": "voiture",
+  "en": "carriage (car, these days)",
+  "info": "feminine: une voiture",
+  "rank": 257
+ },
+ "volet": {
+  "lemma": "volet",
+  "en": "shutter",
+  "info": "masculine: un volet",
+  "rank": 21961
+ },
+ "volets": {
+  "lemma": "volet",
+  "en": "shutters",
+  "info": "masculine: un volet",
+  "rank": 14526
+ },
+ "voudrait": {
+  "lemma": "vouloir",
+  "en": "would like (il voudrait)",
+  "info": "verb",
+  "rank": 1520
+ },
+ "voudriez": {
+  "lemma": "vouloir",
+  "en": "would like (vous voudriez)",
+  "info": "verb",
+  "rank": 4855
+ },
+ "voulez": {
+  "lemma": "vouloir",
+  "en": "want (vous voulez)",
+  "info": "verb",
+  "rank": 226
+ },
+ "voyez": {
+  "lemma": "voir",
+  "en": "see (vous voyez)",
+  "info": "verb",
+  "rank": 531
  }
 }

@@ -26,7 +26,7 @@ const THINK = W('penser croire savoir dire espérer trouver vouloir');
 const COPULA = W('être devenir rester sembler paraître');
 const MODAL = W('pouvoir vouloir devoir savoir aimer adorer détester préférer espérer aller falloir laisser venir faire oser penser croire');
 const ETREK = W('aller venir arriver partir entrer sortir monter descendre naître mourir rester tomber retourner revenir devenir rentrer');
-const HASPIRE = W('hibou huit haut haute hauts hautes honte haine hasard hache haricot haricots héros hors hâte onze oui ouais');
+const HASPIRE = W('hibou huit haut haute hauts hautes honte haine hasard hache haricot haricots héros hors hâte onze oui ouais haie haies');
 
 const NOTNOUN = W('la le si ma mi sol ut pas plus tout moi soi est ton son car or point ne ni il elle on mais ou et a des les un une en y se ce que qui quoi sur sous avant après contre pour ici là très trop dû été dis dit fait être avoir pouvoir devoir savoir manger parler');
 let ready = false;
@@ -41,15 +41,15 @@ export function init(data) {
   for (const [f, ls] of Object.entries(data.other)) for (const x of ls) { const [l, t] = x.split(':'); add(f, { pos: 'v', l, t: t[0], p: t.slice(1) }); }
   for (const [f, t] of Object.entries(data.nouns)) if (!NOTNOUN.includes(f)) for (const a of t.split(',')) add(f, { pos: 'n', a: a.includes('m') && a.includes('f') ? a.replace(/[mf]/g, '') : a });
   for (const s of data.adjs) { const q = s.split(','), l = q[0]; adjs[l] = q; q.forEach((f, i) => add(f, { pos: 'a', l, a: ['ms', 'fs', 'mp', 'fp'][i] })); }
-  [['désolé', 'désolée', 'désolés', 'désolées'], ['anglais', 'anglaise', 'anglais', 'anglaises']].forEach(q => { if (!adjs[q[0]]) { adjs[q[0]] = q; q.forEach((f, i) => add(f, { pos: 'a', l: q[0], a: ['ms', 'fs', 'mp', 'fp'][i] })); } });
+  [['désolé', 'désolée', 'désolés', 'désolées'], ['anglais', 'anglaise', 'anglais', 'anglaises'], ['vieux', 'vieille', 'vieux', 'vieilles']].forEach(q => { if (!adjs[q[0]]) { adjs[q[0]] = q; q.forEach((f, i) => add(f, { pos: 'a', l: q[0], a: ['ms', 'fs', 'mp', 'fp'][i] })); } });
   data.advs.forEach(f => add(f, { pos: 'adv' }));
   data.rare.split(' ').forEach(f => rare.add(strip(f)));
   const fn = (list, pos) => list.forEach(f => add(f, { pos }));
   fn(INTERJ, 'int'); fn(NAMES, 'name'); fn(PREP, 'prep'); fn(ADV, 'adv'); fn(Object.keys(DET), 'det'); fn(NUM, 'num'); fn(Object.keys(SUBJ), 'subj'); fn(CLIT, 'clit'); fn(TONIC, 'ton'); fn(WH, 'wh'); fn(CONJ, 'conj');
-  fn(["ne", "n'"], 'ne'); fn(W('pas jamais plus rien personne guère').concat('pas encore', 'pas du tout'), 'neg'); fn(["d'"], 'prep'); fn(["que", "qu'"], 'que'); fn(['est-ce que', "est-ce qu'"], 'eq'); fn(["qu'est-ce que", "qu'est-ce qu'"], 'qeq'); fn(["qu'est-ce que c'est"], 'int');
+  fn(["ne", "n'"], 'ne'); fn(W('pas jamais plus rien personne guère').concat('pas encore', 'pas du tout'), 'neg'); fn(["d'", "jusqu'"], 'prep'); fn(["que", "qu'"], 'que'); fn(['est-ce que', "est-ce qu'"], 'eq'); fn(["qu'est-ce que", "qu'est-ce qu'"], 'qeq'); fn(["qu'est-ce que c'est"], 'int');
   fn(['tout le monde', 'quelque chose', "quelqu'un", 'ça', 'cela', 'ceci', 'personne', 'rien', 'tout', 'dieu'], 'pn');
   // A few nouns the story needs, whatever the frequency list says.
-  for (const [f, a] of Object.entries({ champignon: 'ms', chausson: 'ms', haie: 'fs', panier: 'ms', rosier: 'ms', portail: 'ms', grenouille: 'fs', tiroir: 'ms', bougie: 'fs', laine: 'fs', morceau: 'ms', ruban: 'ms', plume: 'fs', clé: 'fs', tisane: 'fs', écriture: 'fs', fiancé: 'ms', matin: 'ms', soir: 'ms' })) if (!(lex.get(strip(f)) || []).some(e => e.pos === 'n')) add(f, { pos: 'n', a });
+  for (const [f, a] of Object.entries({ champignon: 'ms', chausson: 'ms', haie: 'fs', panier: 'ms', rosier: 'ms', portail: 'ms', grenouille: 'fs', tiroir: 'ms', bougie: 'fs', laine: 'fs', morceau: 'ms', ruban: 'ms', plume: 'fs', clé: 'fs', tisane: 'fs', écriture: 'fs', fiancé: 'ms', matin: 'ms', soir: 'ms', brioche: 'fs', brioches: 'fp', volet: 'ms', volets: 'mp', bouc: 'ms', chèvre: 'fs', raisin: 'ms', raisins: 'mp', baguette: 'fs', baguettes: 'fp', croissant: 'ms', croissants: 'mp', tarte: 'fs', tartes: 'fp', pain: 'ms', pains: 'mp', gâteau: 'ms', gâteaux: 'mp', boulangerie: 'fs', puits: 'ms', tonneau: 'ms', horloge: 'fs' })) if (!(lex.get(strip(f)) || []).some(e => e.pos === 'n')) add(f, { pos: 'n', a });
 }
 
 // ---------- reading ----------
@@ -132,6 +132,7 @@ class Parser {
   *noun(i, a, r, o = {}) {
     const PRE = ['petit', 'grand', 'bon', 'mauvais', 'beau', 'joli', 'gros', 'vieux', 'vieil', 'bel', 'nouvel', 'méchant', 'jeune', 'nouveau', 'autre', 'premier', 'dernier', 'même', 'pauvre', 'cher', 'long', 'seul', 'vrai'];
     for (const e of this.at(i, 'a', e => PRE.includes(e.l) && fits(e.a, a))) yield* this.noun(i + 1, (/[mf]/.test(e.a) ? e.a[0] : '') + (/[sp]$/.test(a) ? a.at(-1) : e.a.at(-1)), [r, i, e.f], o);
+    const deg = this.is(i, 'très', 'trop', 'si', 'plus', 'moins'); if (deg && !o.deg && this.at(i + 1, 'a', e => PRE.includes(e.l)).length) yield* this.noun(i + 1, a, [r, i, deg.f], { ...o, deg: true });
     for (const e of this.at(i, 'n', e => fits(e.a, a))) {
       const g = /[mf]/.test(e.a) ? e.a : (/[mf]/.exec(a)?.[0] || '') + e.a, q = [r, i, e.f], pl = (/p$/.test(e.a) || /p$/.test(a)) ? '3p' : '3s'; yield [i + 1, q, g, pl];
       for (const x of this.adjcore(i + 1, g, q)) { yield [x[0], x[1], g, pl]; if (this.is(x[0], 'de', "d'", 'du', 'des')) yield* this.ofnp(x[0], x[1], g, pl); }
@@ -149,11 +150,13 @@ class Parser {
   *pp(i, r) {
     for (const d of this.at(i, 'det', e => e.f === 'au' || e.f === 'aux' || e.f === 'du')) yield* this.noun(i + 1, DET[d.f], [r, i, d.f]);
     for (const p of this.at(i, 'prep')) {
+      if (p.f === "jusqu'") { if (this.is(i + 1, 'à', 'au', 'aux', 'en')) yield* this.pp(i + 1, [r, i, p.f]); const w = this.is(i + 1, 'ici', 'où', 'demain'); if (w) yield [i + 2, [[r, i, p.f], i + 1, w.f]]; continue; }
       const q = [r, i, p.f], de = p.f === 'à' || p.f === 'de' || p.f === "d'";
       yield* this.np(i + 1, q, { noContract: de, noDu: de });
       if (['en', 'sans', 'avec', 'de', "d'", 'à', 'pour', 'par', 'comme', 'sous'].includes(p.f)) yield* this.noun(i + 1, '', q);
       if (['pour', 'sans', 'de', "d'", 'à', 'avant', 'par'].includes(p.f)) { const k = p.f === 'avant' && this.is(i + 1, 'de', "d'"); yield* this.inf(k ? i + 2 : i + 1, k ? [q, i + 1, k.f] : q); }
       for (const w of this.at(i + 1, 'wh')) yield [i + 2, [q, i + 1, w.f]];
+      if (p.f === 'par') for (const x of this.at(i + 1, 'adv', e => ['ici', 'là'].includes(e.f))) yield [i + 2, [q, i + 1, x.f]];
       if (['chez', 'devant', 'derrière', 'avant', 'après', 'depuis'].includes(p.f)) for (const x of this.at(i + 1, 'adv')) yield [i + 2, [q, i + 1, x.f]];
     }
     const near = this.is(i, 'à côté', 'près', 'loin', 'en face'); if (near) yield* this.ofpp(i + 1, [r, i, near.f]);
@@ -191,7 +194,7 @@ class Parser {
       const ex = this.is(i, 'très', 'trop', 'si', 'un peu', 'assez'); if (ex) for (const n of this.at(i + 1, 'n', e => STATE.includes(e.f))) yield [i + 2, [[r, i, ex.f], i + 1, n.f]];
       for (const x of this.np(i, r, { tonic: false, neg: o.neg })) { if (o.neg && ['un', 'une', 'des'].includes(this.formAt(x[1], i))) continue; yield x; }
       if (!o.k) for (const k of this.at(i, 'v', e => e.t === 'K' && (e.a === 'ms' || o.c) && !ETREK.includes(e.l))) yield* this.core(i + 1, k.l, pers, a, [r, i, k.f], { ...o, k: true });
-      const to = this.is(i, 'à'); if (to) yield* this.inf(i + 1, [r, i, 'à']); if (o.c || o.wh) yield [i, r];
+      const to = this.is(i, 'à'); if (to) yield* this.inf(i + 1, [r, i, 'à']); if (o.c || o.wh || o.none) yield [i, r];
       const air = this.is(i, "l'") && this.is(i + 1, 'air'); if (air) yield* this.adjp(i + 2, '', [[r, i, "l'"], i + 1, 'air']);
       return;
     }
@@ -220,7 +223,8 @@ class Parser {
     for (const [k, q2, c] of this.clitics(j, q)) for (const v of this.at(k, 'v', e => !'WKGY'.includes(e.t) && e.p === pers)) {
       if (o.ce && v.l !== 'être') continue; if (v.l === 'suivre' && v.f === 'suis' && !c) continue;
       const q3 = [q2, k, v.f], neg = this.at(k + 1, 'neg'), oo = { ...o, c };
-      if (n) { for (const m of neg) yield* this.comp(k + 2, v.l, pers, a, [q3, k + 1, m.f], { ...oo, neg: true });
+      if (n && o.nobody) yield* this.comp(k + 1, v.l, pers, a, q3, { ...oo, neg: true });
+      if (n) { for (const m of neg) yield* this.comp(k + 2, v.l, pers, a, [q3, k + 1, m.f], { ...oo, neg: true, none: m.f === 'rien' });
         if (!neg.length) for (const x of this.np(k + 1, q3, { tonic: false })) { const m = this.is(x[0], 'que', "qu'"); if (m) yield* this.np(x[0] + 1, [x[1], x[0], m.f]); }
         const m = this.is(k + 1, 'que', "qu'"); if (m) yield* this.comp(k + 2, v.l, pers, a, [q3, k + 1, m.f], oo);
       } else {
@@ -235,7 +239,7 @@ class Parser {
       const ce = s.f === 'ce' || s.f === "c'";
       for (const x of this.vp(i + 1, SUBJ[s.f], ce ? 'ms' : this.gen(s.f), [r, i, s.f], { ...o, ce, ca: s.f === 'ça' })) yield x;
     }
-    for (const x of this.np(i, r, { tonic: false })) for (const y of this.vp(x[0], x[3], x[2], x[1], o)) yield y;
+    for (const x of this.np(i, r, { tonic: false })) for (const y of this.vp(x[0], x[3], x[2], x[1], { ...o, nobody: x[0] === i + 1 && !!this.is(i, 'personne', 'rien') })) yield y;
     const p = this.is(i, 'moi', 'toi', 'vous', 'nous'); if (p && this.at(i + 1, 'subj').length && !o.dbl) yield* this.clause(i + 1, [r, i, p.f], { ...o, dbl: true });
   }
   *inverted(i, r, o = {}) {
@@ -262,7 +266,7 @@ class Parser {
       q = [r, i, w.f]; j++; yield [j, q]; yield* this.clause(j, q, { wh: true });
       for (const v of this.at(j, 'v', e => !'WKGY'.includes(e.t) && /^3/.test(e.p))) for (const x of this.np(j + 1, [q, j, v.f], { tonic: false, wh: false })) if (x[3] === v.p) yield* this.extras(x[0], x[1]);
       if (w.f === 'qui') yield* this.vp(j, '3s', 'ms', q);
-      yield* this.inf(j, q); yield* this.np(j, q, { tonic: false }); yield* this.adjp(j, '', q);
+      yield* this.inf(j, q); yield* this.np(j, q, { tonic: false }); yield* this.adjp(j, '', q); for (const n of this.at(j, 'num')) yield [j + 1, [q, j, n.f]];
     }
     for (const que of this.at(i, 'que')) yield* this.inverted(i + 1, [r, i, que.f], { wh: true });
     if (qu) { const v = this.is(i + 1, 'est', 'sont'); if (v) yield* this.np(i + 2, [[r, i, qu.f], i + 1, v.f], { tonic: false }); for (const x of this.noun(i + 1, DET[qu.f], [r, i, qu.f])) { yield* this.clause(x[0], x[1], { wh: true }); yield* this.inverted(x[0], x[1], { wh: true }); yield x; } }
@@ -271,6 +275,7 @@ class Parser {
     if (!w) for (const x of this.at(i, 'qeq')) yield* this.clause(i + 1, [r, i, x.f], { wh: true });
   }
   *fragment(i, r) {
+    const one = this.is(i, 'un', 'une') || this.at(i, 'num')[0]; if (one) { const q = [r, i, one.f]; yield [i + 1, q]; yield* this.pp(i + 1, q); yield* this.adjcore(i + 1, '', q); }
     const p = this.is(i, 'pas', 'non', 'toujours', 'jamais', 'plus'); if (p) yield* this.fragment(i + 1, [r, i, p.f]);
     for (const x of this.np(i, r, { neg: true, au: true })) { yield x; const m = this.is(x[0], 'aussi', 'non plus'); if (m) yield [x[0] + 1, [x[1], x[0], m.f]]; } yield* this.adjp(i, '', r); for (const x of this.noun(i, '', r)) yield x; yield* this.pp(i, r); yield* this.inf(i, r);
     for (const x of this.adv(i, r)) { yield x; yield* this.fragment(x[0], x[1]); }

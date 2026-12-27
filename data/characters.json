@@ -35,5 +35,92 @@
    "flustered",
    "scared"
   ]
+ },
+ "isaure": {
+  "name": "Isaure",
+  "portraits": "art/portraits/isaure/",
+  "ext": "svg",
+  "pitch": 1.25,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ },
+ "inconnue": {
+  "name": "???",
+  "portraits": "art/portraits/isaure/",
+  "ext": "svg",
+  "pitch": 1.25,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ },
+ "boulangere": {
+  "name": "Madame Fournier",
+  "portraits": "art/portraits/boulangere/",
+  "ext": "svg",
+  "pitch": 0.85,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ },
+ "colin": {
+  "name": "Colin",
+  "portraits": "art/portraits/colin/",
+  "ext": "svg",
+  "pitch": 1.6,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ },
+ "bouc": {
+  "name": "Monsieur Biscuit",
+  "portraits": "art/portraits/bouc/",
+  "ext": "svg",
+  "pitch": 0.5,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry"
+  ]
+ },
+ "volet": {
+  "name": "Derrière le volet",
+  "portraits": "art/portraits/volet/",
+  "ext": "svg",
+  "pitch": 1.05,
+  "faces": [
+   "closed",
+   "eyes"
+  ]
+ },
+ "foule": {
+  "name": "Le village",
+  "portraits": "art/portraits/foule/",
+  "ext": "svg",
+  "pitch": 1,
+  "faces": [
+   "happy",
+   "scared"
+  ]
  }
 }

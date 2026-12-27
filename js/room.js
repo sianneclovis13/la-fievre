@@ -17,6 +17,13 @@ const PLACES = {
       banc: [2, 116, 34, 22, [1, 9], 'u'], rosier: [146, 104, 28, 32, [9, 9], 'u'], lys: [38, 122, 26, 18, [3, 9], 'u'], porte: [72, 160, 34, 16, [5, 9], 'd']
     },
     blocked: box([0, 0, 10, 2], [0, 10, 10, 10], [0, 3, 1, 3], [4, 4, 6, 6], [0, 7, 1, 8], [9, 7, 10, 8], [2, 8, 3, 8]), draw: garden
+  },
+  village: {
+    hit: {
+      boulangerie: [4, 12, 52, 50, [1, 4], 'u'], maison: [62, 20, 40, 42, [5, 4], 'u'], eglise: [108, 6, 64, 56, [8, 4], 'u'], trou: [142, 82, 32, 18, [9, 6], 'u'], table: [78, 86, 36, 26, [5, 7], 'u'],
+      puits: [32, 86, 32, 40, [2, 8], 'u'], affiche: [2, 104, 26, 38, [1, 9], 'u'], tonneau: [60, 62, 20, 20, [4, 5], 'u'], banc: [124, 124, 38, 20, [8, 9], 'u'], route: [72, 160, 34, 16, [5, 9], 'd']
+    },
+    blocked: box([0, 0, 10, 3], [0, 10, 10, 10], [9, 5, 10, 5], [5, 6, 6, 6], [2, 6, 3, 7], [0, 7, 1, 8], [4, 4, 4, 4], [8, 8, 9, 8]), draw: village
   }
 };
 export class Room {
@@ -33,12 +40,12 @@ export class Room {
     this.world = w; this.placed = w.place; this.place = PLACES[w.place || 'chambre'];
     if (w.player && !this.path.length) { this.pos = [...w.player]; this.px = this.pos.map(v => v * T); }
   }
-  people() { return ['margot', 'adrien', 'chat'].filter(p => this.world[p]).map(p => [p, this.world[p]]); }
+  people() { return ['margot', 'adrien', 'isaure', 'bouc', 'chat'].filter(p => this.world[p]).map(p => [p, this.world[p]]); }
   hits() {
     const h = { ...this.place.hit }, near = ([x, y]) => [[x - 1, y], [x + 1, y], [x, y + 1], [x, y - 1]].find(p => this.free(...p)) || this.pos;
     if (this.world.cup) h.tasse = [66, 98, 16, 14, [4, 7], 'u'];
     for (const t of this.world.things || []) h[t.id] = [t.at[0] - 4, t.at[1] - 4, 18, 16, [Math.floor(t.at[0] / T), Math.floor(t.at[1] / T)], null];
-    for (const [p, [x, y]] of this.people()) h[p] = [x * T, y * T - (p === 'chat' ? 0 : 10), 16, p === 'chat' ? 16 : 26, near([x, y]), null];
+    for (const [p, [x, y]] of this.people()) { const low = p === 'chat' || p === 'bouc'; h[p] = [x * T, y * T - (low ? 0 : 10), 16, low ? 16 : 26, near([x, y]), null]; }
     return h;
   }
   free(x, y) {
@@ -97,7 +104,7 @@ export class Room {
     this.place.draw(R, g, t, w);
     for (const x of w.things || []) thing(R, x);
     const who = []; if (!w.inBed) who.push([this.px[1], () => this.person(this.px[0], this.px[1], this.face, this.path.length && t, 'sev')]);
-    for (const [p, m] of this.people()) who.push([m[1] * T, () => p === 'chat' ? cat(R, m[0] * T, m[1] * T, t) : this.person(m[0] * T, m[1] * T, p === 'adrien' && w.place === 'jardin' ? 'u' : w.inBed ? 'l' : 'd', 0, p === 'margot' ? 'mar' : 'adr')]);
+    for (const [p, m] of this.people()) who.push([m[1] * T, () => p === 'chat' ? cat(R, m[0] * T, m[1] * T, t) : p === 'bouc' ? goat(R, m[0] * T, m[1] * T, t, w.boucHat) : this.person(m[0] * T, m[1] * T, p === 'adrien' && w.place === 'jardin' ? 'u' : w.inBed ? 'l' : 'd', 0, p === 'margot' ? 'mar' : p === 'isaure' ? 'isa' : 'adr')]);
     who.sort((a, b) => a[0] - b[0]).forEach(x => x[1]());
     const tint = { dusk: ['#3a1a4a', .3], night: ['#0a1238', .5], soir: ['#1a1440', .28] }[w.time];
     if (tint) { g.globalAlpha = tint[1]; R(tint[0], 0, 0, 176, 176); g.globalAlpha = 1; g.globalCompositeOperation = 'lighter'; const f = Math.floor(t / 180) % 2; g.globalAlpha = .1 + f * .02; R('#ff9a3a', 100, 30, 76, 60); R('#ff9a3a', 116, 20, 52, 50); if (w.time !== 'dusk') R('#ffb860', 118, 96, 32, 28); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
@@ -108,8 +115,8 @@ export class Room {
   }
   person(x, y, face, moving, who) {
     const g = this.g, R = (c, a, b, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x) + a, Math.round(y) - 9 + b, w, h); };
-    const bob = moving ? Math.floor(moving / 130) % 2 : 0, mar = who === 'mar';
-    const adr = who === 'adr', soft = this.world.time === 'morning' && this.world.place === 'jardin' ? '#4a3f63' : '#efe6f0', hair = mar ? '#b5562f' : adr ? '#4a3328' : '#26202f', skin = '#fbe0d2', dress = mar ? '#3a3550' : adr ? '#23314a' : soft, eye = mar ? '#3f6b48' : adr ? '#3f5f82' : '#a3303f';
+    const bob = moving ? Math.floor(moving / 130) % 2 : 0, mar = who === 'mar', isa = who === 'isa';
+    const adr = who === 'adr', soft = this.world.time === 'morning' && this.world.place !== 'chambre' ? '#4a3f63' : '#efe6f0', hair = isa ? '#e3b565' : mar ? '#b5562f' : adr ? '#4a3328' : '#26202f', skin = '#fbe0d2', dress = isa ? '#4a78b8' : mar ? '#3a3550' : adr ? '#23314a' : soft, eye = isa ? '#8a5a2a' : mar ? '#3f6b48' : adr ? '#3f5f82' : '#a3303f';
     g.globalAlpha = .25; R('#000', 2, 22, 12, 3); g.globalAlpha = 1;
     R(dress, 4, 13 - bob, 8, 5); R(dress, 3, 17 - bob, 10, 6); R(skin, 5 + bob, 23 - bob, 2, 1); R(skin, 9 - bob, 23, 2, 1);
     if (mar) { R('#fbf7ef', 6, 14 - bob, 4, 9); } else R('#d8cbdc', 3, 22 - bob, 10, 1);
@@ -123,6 +130,7 @@ export class Room {
       R(dress, 5, 13 - bob, 6, 2);
     }
     if (mar) { R('#fff', 3, 1 - bob, 10, 3); R('#d8d0c4', 3, 3 - bob, 10, 1); }
+    const hat = who === 'sev' && this.world.place === 'village' && this.world.hat; if (hat) wear((c, a, b, w, h) => R(c, a, b - bob, w, h), 0, 0, hat);
   }
 }
 
@@ -194,4 +202,47 @@ function thing(R, { id, at: [x, y] }) {
   if (id === 'laine') { R('#e59bb0', x, y, 8, 8); R('#c4748c', x + 1, y + 2, 6, 1); R('#c4748c', x + 1, y + 5, 6, 1); R('#e59bb0', x + 8, y + 7, 6, 1); }
   if (id === 'livre2') { R('#2f5d62', x, y + 2, 11, 6); R('#efe6dc', x + 1, y + 1, 9, 2); }
   if (id === 'robe') { R('#2d2836', x, y, 14, 9); R('#403a4c', x + 3, y + 1, 3, 7); R('#403a4c', x + 9, y + 2, 2, 6); }
+}
+
+function wear(R, x, y, hat) { // hats, for people and others
+  const c = { noir: '#17131d', oiseau: '#4c6b45', fruits: '#8a5f35', bleu: '#3f6aa8' }[hat]; R(c, x - 1, y + 3, 18, 2); R(c, x + 3, y - 2, 10, 5); R('#ffffff30', x + 3, y + 1, 10, 1);
+  if (hat === 'oiseau') { R('#b5562f', x + 5, y - 6, 6, 4); R('#e6bf4f', x + 11, y - 5, 2, 1); } if (hat === 'fruits') { R('#7d5a9e', x + 3, y - 4, 3, 3); R('#a8b84a', x + 6, y - 5, 3, 4); R('#e6bf4f', x + 10, y - 6, 3, 5); R('#4f7a4c', x + 10, y - 8, 3, 2); } if (hat === 'noir') R('#17131d', x - 3, y + 3, 22, 2);
+}
+function goat(R, x, y, t, hat) {
+  const chew = Math.floor(t / 260) % 2, tail = Math.floor(t / 700) % 2; R('#00000030', x + 1, y + 14, 14, 2);
+  R('#e9e2d4', x + 5, y + 4, 10, 7); R('#cfc6b4', x + 5, y + 9, 10, 2); R('#cfc6b4', x + 6, y + 11, 2, 4); R('#cfc6b4', x + 12, y + 11, 2, 4); R('#4a4038', x + 6, y + 14, 2, 1); R('#4a4038', x + 12, y + 14, 2, 1); R('#e9e2d4', x + 14, y + 3 - tail, 2, 3);
+  R('#f4eee2', x, y + 1, 7, 6); R('#d9c9b4', x, y + 5 + chew, 4, 2); R('#8f8473', x + 1, y - 3, 2, 4); R('#8f8473', x + 5, y - 3, 2, 4); R('#e6bf4f', x + 2, y + 2, 2, 2); R('#1d1824', x + 2, y + 3, 2, 1); R('#cfc6b4', x + 1, y + 7 + chew, 2, 3);
+  if (hat) { const c = { noir: '#17131d', oiseau: '#4c6b45', fruits: '#8a5f35' }[hat]; R(c, x - 3, y + 6 + chew, 5, 2); }
+}
+function village(R, g, t, w) {
+  R('#b9c6d3', 0, 0, 176, 64); R('#cbd5de', 0, 0, 176, 14); R('#8b7f8e', 0, 26, 176, 14); R('#7d7a86', 30, 22, 70, 8);
+  // snow on the square, with trodden paths
+  R('#e4eaee', 0, 58, 176, 118); for (let i = 0; i < 70; i++) R(i % 3 ? '#d3dce3' : '#f4f7f9', (i * 37) % 172, 62 + (i * 53) % 98, 5, 1); R('#c9c3ba', 4, 64, 168, 14); R('#c9c3ba', 72, 64, 30, 100); R('#c9c3ba', 14, 144, 150, 12); for (let i = 0; i < 46; i++) R('#b8b1a6', 6 + (i * 29) % 160, i % 2 ? 66 + (i * 7) % 11 : 145 + (i * 5) % 10, 5, 1); for (let i = 0; i < 18; i++) R('#b8b1a6', 74 + (i * 11) % 24, 82 + i * 4, 5, 1);
+  // bakery
+  R('#c79a6b', 4, 22, 52, 42); R('#b0855a', 4, 60, 52, 4); R('#6e3b2c', 0, 14, 60, 10); R('#f4f7f9', 0, 10, 60, 6); R('#8d6a4a', 40, 0, 9, 12); R('#f4f7f9', 39, 0, 11, 2); const puff = Math.floor(t / 300) % 4; R('#ffffff70', 43 + puff, 0, 5, 3);
+  R('#4c2d1e', 8, 32, 30, 22); if (w.bakery) { R('#ffd98a', 10, 34, 26, 18); R('#fbe0d2', 18, 37, 9, 8); R('#fff', 16, 33, 13, 5); R('#efe6dc', 14, 45, 17, 7); R('#2b1a16', 20, 40, 1, 2); R('#2b1a16', 24, 40, 1, 2); R('#a5603a', 10, 50, 26, 3); R('#d99a4e', 11, 48, 4, 3); R('#d99a4e', 31, 48, 4, 3); R('#8e3350', 4, 32, 5, 22); R('#8e3350', 37, 32, 5, 22); } else { R('#8e3350', 10, 34, 13, 18); R('#a84563', 24, 34, 12, 18); for (let y = 36; y < 52; y += 3) R('#6e2440', 10, y, 26, 1); R('#1d1518', 17, 41, 12, 3); if (Math.floor(t / 200) % 15) { R('#fff', 19, 42, 2, 1); R('#fff', 25, 42, 2, 1); } }
+  R('#5e3626', 44, 38, 10, 26); R('#d6ad5c', 51, 51, 1, 2); R('#e6bf4f', 45, 26, 10, 7); R('#a5603a', 47, 28, 6, 3);
+  // the little house
+  R('#dcd3c4', 62, 30, 40, 34); R('#7a4a3a', 58, 22, 48, 9); R('#f4f7f9', 58, 18, 48, 6); R('#4c2d1e', 66, 38, 16, 15); if (w.blue) { R('#ffd98a', 67, 39, 14, 13); R('#fbe0d2', 70, 42, 7, 7); R('#6b4a2e', 69, 40, 9, 3); R('#2b1a16', 72, 45, 1, 2); R('#2b1a16', 75, 45, 1, 2); R('#a87a48', 79, 40, 1, 10); R('#4a78b8', 62, 38, 5, 15); R('#4a78b8', 82, 38, 5, 15); } else { R('#4a78b8', 67, 39, 7, 13); R('#5d8bc9', 75, 39, 6, 13); R('#1d1518', 74, 46, 1, 5); if (Math.floor(t / 250) % 11) R('#fff', 74, 48, 1, 1); } R('#5e3626', 88, 40, 10, 24); R('#d6ad5c', 95, 52, 1, 2);
+  // church
+  R('#a5a3aa', 112, 26, 56, 38); R('#8d8b92', 112, 60, 56, 4); R('#5d5768', 108, 16, 64, 12); if (!w.fallen) { R('#f4f7f9', 106, 8, 68, 13); R('#dfe6ec', 106, 19, 68, 3); for (let x = 108; x < 172; x += 9) R('#eaf2f6', x, 22, 2, 4 + x % 3); } else for (let x = 110; x < 170; x += 8) R('#4a4552', x, 18, 5, 2);
+  R('#b9b7bf', 130, 0, 20, 34); R('#5d5768', 128, 0, 24, 2); R('#f3ece0', 134, 6, 12, 12); R('#2b2233', 139, 8, 1, 5); R('#2b2233', w.adrien ? 139 : 136, w.adrien ? 9 : 12, w.adrien ? 1 : 4, w.adrien ? 4 : 1); R('#4c2d1e', 133, 42, 14, 22); R('#74452f', 135, 44, 10, 20); R('#d6ad5c', 143, 54, 1, 2); R('#6f9ab0', 118, 36, 8, 14); R('#a83a5c', 120, 38, 4, 5); R('#6f9ab0', 155, 36, 8, 14); R('#e6bf4f', 157, 38, 4, 5);
+  // paper flags
+  const line = (x0, y0, x1, y1) => { for (let i = 0; i <= 12; i++) { const x = x0 + (x1 - x0) * i / 12, y = y0 + (y1 - y0) * i / 12 + Math.sin(i / 12 * Math.PI) * 9; R('#4a4552', x, y, 8, 1); R(['#b3384b', '#e6bf4f', '#4a78b8', '#5c8f58'][i % 4], x, y + 1, 5, 3 + (Math.floor(t / 400) + i) % 2); } }; line(56, 26, 112, 28);
+  // well
+  R('#8d8b92', 34, 104, 28, 20); R('#a5a3aa', 32, 100, 32, 7); R('#1d2230', 38, 101, 20, 4); R('#5e3626', 34, 86, 3, 16); R('#5e3626', 59, 86, 3, 16); R('#7a4a3a', 30, 82, 36, 6); R('#f4f7f9', 30, 79, 36, 5); R('#d6ad5c', 47, 88, 1, 12);
+  // table and cake
+  R('#fff', 78, 96, 36, 8); R('#d9cfd6', 78, 104, 36, 7); R('#4c2d1e', 80, 111, 3, 4); R('#4c2d1e', 109, 111, 3, 4); R('#f6d5dd', 85, 88, 16, 10); R('#fff', 85, 86, 16, 4); R('#b3384b', 91, 90, 4, 3); R('#f6d5dd', 88, 81, 10, 6); R('#fff', 88, 80, 10, 2); R('#e6bf4f', 92, 76, 1, 4); if (Math.floor(t / 200) % 7) R('#ffe08a', 92, 75, 1, 1); R('#8b8f99', 105, 98, 6, 2);
+  // hole
+  R('#6b5540', 140, 84, 34, 14); R('#1d1518', 143, 87, 28, 9); R('#5d4a37', 148, 79, 20, 6); R('#8f8794', 168, 70, 2, 16); R('#5e3626', 166, 68, 6, 3);
+  // notice board
+  R('#5e3626', 4, 126, 3, 16); R('#5e3626', 22, 126, 3, 16); R('#74452f', 2, 108, 25, 20); R('#f4f7f9', 1, 105, 27, 4); if (!w.noPage2) { R('#efe6dc', 6, 112, 9, 12); R('#2a2330', 7, 114, 7, 2); R('#8a8478', 7, 118, 6, 1); R('#8a8478', 7, 120, 6, 1); } R('#e6dfd0', 17, 113, 7, 6);
+  // barrel
+  R('#00000030', 62, 79, 17, 2); R('#7b4b33', 62, 64, 16, 14); R('#935c40', 64, 62, 12, 18); R('#8b8f99', 62, 67, 16, 1); R('#8b8f99', 62, 75, 16, 1); R('#f4f7f9', 64, 61, 12, 2);
+  // bench
+  R('#5e3626', 126, 126, 34, 5); R('#74452f', 126, 133, 34, 5); R('#4c2d1e', 128, 138, 3, 6); R('#4c2d1e', 155, 138, 3, 6); R('#f4f7f9', 143, 124, 17, 3);
+  // road out
+  R('#c9c3ba', 72, 156, 34, 20); R('#8d8b92', 66, 160, 6, 16); R('#8d8b92', 106, 160, 6, 16); R('#f4f7f9', 0, 162, 66, 14); R('#f4f7f9', 112, 162, 64, 14); R('#d3dce3', 0, 162, 66, 2); R('#d3dce3', 112, 162, 64, 2);
+  if (w.fallen) { R('#a9b8c6', 104, 80, 71, 5); R('#c4d0da', 105, 62, 69, 20); R('#dfe6ec', 108, 56, 63, 22); R('#f4f7f9', 113, 50, 51, 20); R('#fff', 122, 45, 32, 12); for (const [x, y] of [[111, 66], [118, 74], [127, 60], [134, 78], [142, 68], [149, 55], [156, 74], [163, 63], [168, 77], [122, 52]]) { R('#4a4552', x, y, 6, 3); R('#6f6878', x, y, 6, 1); } }
+  for (let i = 0; i < 14; i++) R('#fff', (i * 41 + Math.floor(t / 60)) % 176, (i * 29 + Math.floor(t / 80)) % 176, 1, 1);
 }

@@ -1,0 +1,1930 @@
+{
+ "app": "la-fievre",
+ "version": 2,
+ "created": "2026-12-27T22:46:29.201Z",
+ "saved": "2026-12-27T23:13:48.146Z",
+ "scene": {
+  "id": "jour2",
+  "day": 2,
+  "node": "2fin",
+  "world": {
+   "place": "village",
+   "time": "morning",
+   "inBed": false,
+   "player": [
+    5,
+    8
+   ],
+   "margot": null,
+   "adrien": [
+    7,
+    6
+   ],
+   "chat": null,
+   "cup": false,
+   "noRibbon": true,
+   "noPaper": true,
+   "noPage2": false,
+   "hat": "bleu",
+   "isaure": [
+    4,
+    8
+   ],
+   "bouc": [
+    2,
+    9
+   ],
+   "bakery": true,
+   "blue": true,
+   "boucHat": "fruits",
+   "fallen": true
+  },
+  "tries": {
+   "2t1": 1,
+   "2k6": 3,
+   "2g13": 1
+  },
+  "notes": [],
+  "back": "2mh",
+  "walk": "2w3"
+ },
+ "done": [
+  "end",
+  "end2",
+  "end3",
+  "2r1",
+  "2r2",
+  "2end"
+ ],
+ "flags": {
+  "said_yes": true,
+  "cup_ask": true,
+  "chat_met": true,
+  "not_sorry": true,
+  "wait": true,
+  "saw_ruban": true,
+  "took_ruban": true,
+  "took_journal": true,
+  "left_cle": true,
+  "left_plume": true,
+  "left_morceau": true,
+  "margot_told": true,
+  "confirmed": true,
+  "left_hand": true,
+  "claim_you": true,
+  "asked_spies": true,
+  "told_fear_margot": true,
+  "margot_pour": true,
+  "quiet_pour": true,
+  "hat_fruits": true,
+  "margot_warned": true,
+  "v_quiet": true,
+  "k_knock": true,
+  "k_open": true,
+  "o_knock": true,
+  "ghost": true,
+  "o_open": true,
+  "cent_ans": true,
+  "heard_pas_encore": true,
+  "my_goat": true,
+  "held_isaure": true,
+  "took_hat": true,
+  "asked_hat": true,
+  "gave_nothing": true,
+  "dodged_raisins": true
+ },
+ "suspicion": {
+  "score": 1,
+  "reasons": [
+   {
+    "n": 1,
+    "why": "You didn't know about Thursdays"
+   }
+  ]
+ },
+ "opinion": {
+  "adrien": {
+   "score": 1,
+   "reasons": [
+    {
+     "n": 1,
+     "why": "You said good morning. He's still checking it for traps"
+    },
+    {
+     "n": -2,
+     "why": "You told him you weren't sorry"
+    },
+    {
+     "n": 1,
+     "why": "You said it twice"
+    },
+    {
+     "n": 1,
+     "why": "You admitted it"
+    }
+   ]
+  },
+  "colin": {
+   "score": 2,
+   "reasons": [
+    {
+     "n": 2,
+     "why": "You were an excellent ghost"
+    }
+   ]
+  },
+  "bouc": {
+   "score": 2,
+   "reasons": [
+    {
+     "n": 2,
+     "why": "You told the whole village he was yours"
+    }
+   ]
+  },
+  "isaure": {
+   "score": 1,
+   "reasons": [
+    {
+     "n": 1,
+     "why": "You let her finish"
+    }
+   ]
+  }
+ },
+ "words": {
+  "bonjour": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pardon": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mademoiselle": {
+   "seen": 20,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vous": {
+   "seen": 54,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "être": {
+   "seen": 66,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vivant": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ce": {
+   "seen": 25,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bien": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "très": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "avoir": {
+   "seen": 39,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dormir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "trois": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jour": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tout": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "le / la": {
+   "seen": 35,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "monde": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "peur": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "médecin": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "venir": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "et": {
+   "seen": 12,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "monsieur": {
+   "seen": 10,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Adrien": {
+   "seen": 7,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "arriver": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "matin": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "je": {
+   "seen": 39,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ne… pas": {
+   "seen": 19,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "comprendre": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ah": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lentement": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Margot": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "malade": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fièvre": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Séverine": {
+   "seen": 7,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "miroir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "oui": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "quoi": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dans": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "votre": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "poche": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mon": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rien": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "aïe": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "blessé": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "où": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "là": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "il": {
+   "seen": 15,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jardin": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "oh": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "furieux": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "prêt": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "un / une": {
+   "seen": 30,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "champignon": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "robe": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "désolé": {
+   "seen": 7,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "aller": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "non": {
+   "seen": 12,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "parce que": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "que": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "en": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "retard": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dire": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jamais": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "on": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "me": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "elle": {
+   "seen": 16,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mort": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "à": {
+   "seen": 16,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fenêtre": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ici": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jeu": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "avec": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "toujours": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "alors": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "expliquer": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bal": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "devant": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bague": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rire": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "de": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "moi": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pourquoi": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "sûr": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "finir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "au revoir": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "attendre": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "comme": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "faire": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "froid": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "des": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fleur": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "blanc": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ruban": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "noir": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "y": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "papier": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "haie": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pie": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "méchant": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "demoiselle": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lundi": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "réponse": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "voilà": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "feu": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bougie": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "se / si": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "plaire": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "sur": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bureau": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "partir": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "savoir": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "onze": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rouge": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "plume": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "gauche": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tiroir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fermé": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "clé": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "quelque chose": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "chose": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "sous": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lit": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bon": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "nuit": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tard": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vrai": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "écrire": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "nom": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "main": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fatigué": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "personne": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "connaître": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lettre": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mot": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fois": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "seul": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "qui": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "demain": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jeudi": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "secret": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "espion": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "œil": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "village": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "même": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "midi": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "église": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vouloir": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "voir": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "faim": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "du": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "thé": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mal": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "croire": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ils": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "gâteau": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "chapeau": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "grand": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "chaud": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "travail": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tu": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "manger": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "adieu": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "boulangerie": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "volet": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "regarder": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pain": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ouvrir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "madame": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Fournier": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dix": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "an": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "petit": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "maison": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bleu": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fantôme": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bouh": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "encore": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Colin": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "sept": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "cent": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "puits": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "horloge": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "beaucoup": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "neige": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "heure": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mêêê": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "secours": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bouc": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "biscuit": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "son": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pour": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "déjà": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "merci": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rester": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jusqu'à": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Bellamy": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "nouveau": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "deux": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "brioche": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "depuis": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "quand": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "aussi": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mais": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  }
+ },
+ "days": {
+  "2026-12-27": {
+   "seconds": 60,
+   "encounters": 6,
+   "words": [
+    "miroir",
+    "jardin",
+    "froid",
+    "bougie",
+    "bureau",
+    "désolé"
+   ],
+   "seen": [
+    "bonjour",
+    "pardon",
+    "mademoiselle",
+    "vous",
+    "être",
+    "vivant",
+    "ce",
+    "bien",
+    "très",
+    "avoir",
+    "dormir",
+    "trois",
+    "jour",
+    "tout",
+    "le / la",
+    "monde",
+    "peur",
+    "médecin",
+    "venir",
+    "et",
+    "monsieur",
+    "Adrien",
+    "arriver",
+    "matin",
+    "je",
+    "ne… pas",
+    "comprendre",
+    "ah",
+    "lentement",
+    "Margot",
+    "malade",
+    "fièvre",
+    "Séverine",
+    "miroir",
+    "oui",
+    "quoi",
+    "dans",
+    "votre",
+    "poche",
+    "mon",
+    "rien",
+    "aïe",
+    "blessé",
+    "où",
+    "là",
+    "il",
+    "jardin",
+    "oh",
+    "furieux",
+    "prêt",
+    "un / une",
+    "champignon",
+    "robe",
+    "désolé",
+    "aller",
+    "non",
+    "parce que",
+    "que",
+    "en",
+    "retard",
+    "dire",
+    "jamais",
+    "on",
+    "me",
+    "elle",
+    "mort",
+    "à",
+    "fenêtre",
+    "ici",
+    "jeu",
+    "avec",
+    "toujours",
+    "alors",
+    "expliquer",
+    "bal",
+    "devant",
+    "bague",
+    "rire",
+    "de",
+    "moi",
+    "pourquoi",
+    "sûr",
+    "finir",
+    "au revoir",
+    "attendre",
+    "comme",
+    "faire",
+    "froid",
+    "des",
+    "fleur",
+    "blanc",
+    "ruban",
+    "noir",
+    "y",
+    "papier",
+    "haie",
+    "pie",
+    "méchant",
+    "demoiselle",
+    "lundi",
+    "réponse",
+    "voilà",
+    "feu",
+    "bougie",
+    "se / si",
+    "plaire",
+    "sur",
+    "bureau",
+    "partir",
+    "savoir",
+    "onze",
+    "rouge",
+    "plume",
+    "gauche",
+    "tiroir",
+    "fermé",
+    "clé",
+    "quelque chose",
+    "chose",
+    "sous",
+    "lit",
+    "bon",
+    "nuit",
+    "tard",
+    "vrai",
+    "écrire",
+    "nom",
+    "main",
+    "fatigué",
+    "personne",
+    "connaître",
+    "lettre",
+    "mot",
+    "fois",
+    "seul",
+    "qui",
+    "demain",
+    "jeudi",
+    "secret",
+    "espion",
+    "œil",
+    "village",
+    "même",
+    "midi",
+    "église",
+    "vouloir",
+    "voir",
+    "faim",
+    "du",
+    "thé",
+    "mal",
+    "croire",
+    "ils",
+    "gâteau",
+    "chapeau",
+    "grand",
+    "chaud",
+    "travail",
+    "tu",
+    "manger",
+    "adieu",
+    "boulangerie",
+    "volet",
+    "regarder",
+    "pain",
+    "ouvrir",
+    "madame",
+    "Fournier",
+    "dix",
+    "an",
+    "petit",
+    "maison",
+    "bleu",
+    "fantôme",
+    "bouh",
+    "encore",
+    "Colin",
+    "sept",
+    "cent",
+    "puits",
+    "horloge",
+    "beaucoup",
+    "neige",
+    "heure",
+    "mêêê",
+    "secours",
+    "bouc",
+    "biscuit",
+    "son",
+    "pour",
+    "déjà",
+    "merci",
+    "rester",
+    "jusqu'à",
+    "Bellamy",
+    "nouveau",
+    "deux",
+    "brioche",
+    "depuis",
+    "quand",
+    "aussi",
+    "mais"
+   ]
+  }
+ },
+ "clues": {
+  "ruban": {
+   "found": "2026-12-27"
+  },
+  "journal": {
+   "found": "2026-12-27"
+  },
+  "cle": {
+   "found": "2026-12-27"
+  },
+  "plume": {
+   "found": "2026-12-27"
+  },
+  "morceau": {
+   "found": "2026-12-27"
+  },
+  "lettre": {
+   "found": "2026-12-27"
+  },
+  "reste": {
+   "found": "2026-12-27"
+  },
+  "chapeau": {
+   "found": "2026-12-27"
+  }
+ },
+ "questions": [],
+ "once": {
+  "a3:Bonjour, Monsieur.": 1,
+  "y2:y2_notsorry": 1,
+  "t4:t4_yes": 1,
+  "2o3:Oui. Bouh !": 1,
+  "2g13:2g14b": 1,
+  "2i8:Je ne bouge pas.": 1,
+  "2m10:Non. Je n'ai rien.": 1
+ },
+ "ended": {
+  "1": "2020-01-01",
+  "2": "2026-12-27"
+ },
+ "start": {
+  "day": 2,
+  "state": {
+   "flags": {
+    "said_yes": true,
+    "cup_ask": true,
+    "chat_met": true,
+    "not_sorry": true,
+    "wait": true,
+    "saw_ruban": true,
+    "took_ruban": true,
+    "took_journal": true,
+    "left_cle": true,
+    "left_plume": true,
+    "left_morceau": true,
+    "margot_told": true,
+    "confirmed": true,
+    "left_hand": true
+   },
+   "opinion": {
+    "adrien": {
+     "score": 0,
+     "reasons": [
+      {
+       "n": 1,
+       "why": "You said good morning. He's still checking it for traps"
+      },
+      {
+       "n": -2,
+       "why": "You told him you weren't sorry"
+      },
+      {
+       "n": 1,
+       "why": "You said it twice"
+      }
+     ]
+    }
+   },
+   "suspicion": {
+    "score": 0,
+    "reasons": []
+   },
+   "done": [
+    "end",
+    "end2",
+    "end3"
+   ],
+   "clues": {
+    "ruban": {
+     "found": "2026-12-27"
+    },
+    "journal": {
+     "found": "2026-12-27"
+    },
+    "cle": {
+     "found": "2026-12-27"
+    },
+    "plume": {
+     "found": "2026-12-27"
+    },
+    "morceau": {
+     "found": "2026-12-27"
+    },
+    "lettre": {
+     "found": "2026-12-27"
+    }
+   },
+   "questions": [],
+   "once": {
+    "a3:Bonjour, Monsieur.": 1,
+    "y2:y2_notsorry": 1,
+    "t4:t4_yes": 1
+   }
+  }
+ },
+ "tests": {},
+ "soir": {
+  "cat": "2026-12-27",
+  "catName": "",
+  "diary": [],
+  "rows": [],
+  "tidied": "",
+  "stories": 0,
+  "card": 0
+ },
+ "settings": {
+  "mute": false,
+  "rate": 0.75
+ }
+}

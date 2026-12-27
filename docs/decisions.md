@@ -13,6 +13,8 @@ No spoilers here. Later messages from the player override the brief.
 - **Approved:** stage 2 (one scene) and stage 3 (all of day one).
 
 ## Made while building
+- A finished day shows a button that opens the next one early, marked "for testing", so the player can test before the real date. "Play day N again" goes back to that morning.
+- Pushing to `main` was confirmed again for day two, as long as every check passes.
 - Plain HTML, CSS and JavaScript modules. No build step, server or dependencies.
 - The story follows what the player meant (the repaired sentence). The notes after each part come from the checker.
 - An evening lasts until 4 am, so a row crocheted after midnight belongs to the same evening.

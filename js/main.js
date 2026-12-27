@@ -2,30 +2,37 @@ import * as S from './save.js';
 import * as V from './voice.js';
 import * as Carnet from './carnet.js';
 import * as Soir from './soir.js';
-import { judge } from './judge.js';
+import { judge, plain } from './judge.js';
 import { init as initFrench, check, feedback } from './french.js';
 import { Room } from './room.js';
 import { $, el, btn, row, D, french, fresh, current, panel, toast, face, overlay, line, option, voiceWarning, ask, seen, nb } from './ui.js';
 
 const get = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
-const START = 'n1', PLACE = { chambre: 'la chambre', jardin: 'le jardin' };
+const PLACE = { chambre: 'la chambre', jardin: 'le jardin', village: 'le village' }, NUMBER = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 let room, mode = 'title', lastTouch = Date.now();
 const st = () => S.save.scene;
 
 // ---------- story state ----------
-function begin() {
-  S.save.scene = { id: 'jour1', node: START, world: { place: 'chambre', time: 'morning', inBed: true, player: [3, 5], margot: null, cup: false }, tries: {}, notes: [], back: null, walk: null }; S.persist();
+const dayNow = () => st()?.day || 1, dayInfo = n => D.days.find(d => d.day === n), over = () => !!st() && !!D.nodes[st().node].end;
+const following = () => dayInfo(dayNow() + 1), opens = () => !!following() && S.today() > (S.save.ended[dayNow()] || ''); // a new day opens on the next real date
+const KEPT = ['flags', 'opinion', 'suspicion', 'done', 'clues', 'questions', 'once'];
+function begin(n = 1) {
+  const d = dayInfo(n); S.save.start = { day: n, state: structuredClone(Object.fromEntries(KEPT.map(k => [k, S.save[k]]))) }; // lets a day be replayed for testing
+  for (const k of Object.keys(S.save.ended)) if (+k >= n) delete S.save.ended[k];
+  S.save.scene = { id: 'jour' + n, day: n, node: d.start, world: structuredClone(d.world), tries: {}, notes: [], back: null, walk: null }; S.persist();
 }
+const each = x => x === undefined ? [] : [].concat(x);
 function cond(c) {
   if (!c) return true; if (typeof c === 'string') return !!S.save.flags[c];
-  const w = mode === 'soir' ? Soir.world() : st()?.world || {}, op = who => S.save.opinion[who]?.score ?? 0;
-  return (!c.flag || !!S.save.flags[c.flag]) && (!c.noflag || !S.save.flags[c.noflag]) && (!c.clue || !!S.save.clues[c.clue]) && (!c.noclue || !S.save.clues[c.noclue]) && (!c.time || w.time === c.time)
+  const w = mode === 'soir' ? Soir.world() : st()?.world || {}, op = who => S.save.opinion[who]?.score ?? 0, has = f => !!S.save.flags[f];
+  return each(c.flag).every(has) && !each(c.noflag).some(has) && (!c.any || c.any.some(has)) && (!c.day || mode !== 'soir' && dayNow() === c.day) && (!c.clue || !!S.save.clues[c.clue]) && (!c.noclue || !S.save.clues[c.noclue]) && (!c.time || w.time === c.time)
     && (!c.who || !!w[c.who]) && (!c.noone || !w[c.noone]) && (!c.cold || op('margot') < 0) && (!c.cat || !!S.save.soir.cat) && (!c.op || (c.ge ? op(c.op[0]) >= c.op[1] : op(c.op[0]) <= c.op[1]));
 }
-function effects(o, key) { // each choice or moment only counts once
-  if (S.save.once[key]) return; let used = false;
-  if (o.flag) { S.save.flags[o.flag] = true; if (o.flag === 'chat_met') S.save.soir.cat ||= S.today(); }
+function effects(o, key) { // flags always follow what happened; each choice or moment only scores once
+  for (const f of each(o.unflag)) delete S.save.flags[f];
+  for (const f of each(o.flag)) { S.save.flags[f] = true; if (f === 'chat_met') S.save.soir.cat ||= S.today(); }
   if (o.clue) Carnet.find(o.clue);
+  if (S.save.once[key]) return; let used = false;
   for (const [who, n] of Object.entries(o.opinion || {})) if (n) { used = true; const p = S.save.opinion[who] ??= { score: 0, reasons: [] }; p.score += n; p.reasons.push({ n, why: o.why }); toast(`${D.people[who].name} ${n > 0 ? '+' : ''}${n}: ${o.why}`); }
   if (o.suspicion) { used = true; const why = o.swhy || o.why; S.save.suspicion.score = Math.max(0, S.save.suspicion.score + o.suspicion); S.save.suspicion.reasons.push({ n: o.suspicion, why }); toast(`Suspicion ${o.suspicion > 0 ? '+' : ''}${o.suspicion}: ${why}`); }
   (o.prod || []).forEach(w => S.word(w, 'prod'));
@@ -37,16 +44,17 @@ function go(next) {
   s.node = next === '@back' ? s.back : next === '@walk' ? s.walk : next;
   const n = D.nodes[s.node];
   if (n.set) Object.assign(s.world, structuredClone(n.set));
-  s.world.noRibbon = !!S.save.flags.took_ruban; s.world.noPaper = !!S.save.flags.took_journal;
+  s.world.noRibbon = !!S.save.flags.took_ruban; s.world.noPaper = !!S.save.flags.took_journal; s.world.noPage2 = !!S.save.flags.took_page2;
   if (n.walk) s.walk = s.back = s.node; if (n.hub) s.back = s.node;
   if (n.recap && !S.save.done.includes(s.node)) { S.save.done.push(s.node); S.day().encounters++; }
+  if (n.last || n.end) S.save.ended[dayNow()] ??= S.today();
   if (!S.persist()) $('#nosave').hidden = false;
   show();
 }
 function show() {
   const s = st(), id = s.node, n = D.nodes[id]; fresh();
   if (n.if) return go(cond(n.if) ? n.then : n.else);
-  room.setWorld(s.world); room.walking = !!n.walk; $('#stage').classList.toggle('walk', !!n.walk); $('#where').textContent = `Jour 1 · ${PLACE[s.world.place || 'chambre']}`;
+  room.setWorld(s.world); room.walking = !!n.walk; $('#stage').classList.toggle('walk', !!n.walk); $('#where').textContent = `Jour ${dayNow()} · ${PLACE[s.world.place || 'chambre']}`;
   if (n.letter) { overlay(Carnet.paper(n)); return panel(...line(n, null, () => go(n.next))); }
   if (n.narr) return narrate(n);
   if (n.say) { face(n.say, n.face); return panel(...line(n, n.say, () => go(n.next))); }
@@ -59,7 +67,7 @@ function show() {
   if (n.end) return finished();
 }
 function narrate(n) {
-  if (n.sfx) { V.sfx(n.sfx); if (n.sfx === 'crash') { const g = $('#stage'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
+  if (n.sfx) { V.sfx(n.sfx); if (n.sfx !== 'knock' && n.sfx !== 'bell') { const g = $('#stage'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
   if (n.say) face(n.say, n.face); else face();
   const p = el('p', { className: 'narr' }); n.narr.split('*').forEach((t, i) => p.append(i % 2 ? el('em', {}, t) : t)); // *word* is emphasis
   panel(p, row(btn('Next', 'main', () => go(n.next))));
@@ -71,12 +79,12 @@ const options = (n, id) => n.choice.filter(o => cond(o.when) && !(o.hide && S.sa
 function choose(n, id) { const acts = n.choice.some(o => o.act); panel(el('p', { className: 'ask' }, n.prompt || (acts ? 'What do you do?' : 'What do you say?')), ...options(n, id)); }
 function hub(n, id) {
   face(n.hub, n.face); const clues = Object.keys(S.save.clues), qs = S.save.questions;
-  const back = () => { fresh(); hub(n, id); };
+  const back = () => { fresh(); hub(n, id); }, find = (kind, key) => (n.react && D.clues[kind][n.react]?.[key]) || D.clues[kind][n.hub]?.[key];
   panel(el('p', { className: 'ask' }, n.prompt), ...options(n, id),
     clues.length || qs.length ? el('div', { className: 'bank' }, clues.length ? btn('📓 Show something', 'soft', () => { fresh();
       panel(el('p', { className: 'ask' }, 'What do you show?'), el('div', { className: 'clues' }, ...clues.map(c => el('button', { type: 'button', className: 'clue', onclick: () => how(c) }, Carnet.picture(c), el('span', { lang: 'fr' }, D.clues.clues[c].fr)))), row(btn('Back', 'soft', back))); }) : null,
-      qs.length ? btn('❓ Ask a question', 'soft', () => { fresh(); panel(el('p', { className: 'ask' }, 'What do you ask?'), ...qs.map(q => option(D.clues.questions[q], () => { seen(D.clues.questions[q].fr); go(D.clues.ask[n.hub][q]); })), row(btn('Back', 'soft', back))); }) : null) : null);
-  const how = c => { fresh(); panel(el('div', { className: 'held' }, Carnet.picture(c), el('p', { className: 'ask' }, 'You hold it out. What do you say?')), ...D.clues.show.map(o => option(o, () => { seen(o.fr); go(D.clues.react[n.hub][c]?.[o.how] || D.clues.nothing[n.hub]); })), row(btn('Back', 'soft', back))); };
+      qs.length ? btn('❓ Ask a question', 'soft', () => { fresh(); panel(el('p', { className: 'ask' }, 'What do you ask?'), ...qs.map(q => option(D.clues.questions[q], () => { seen(D.clues.questions[q].fr); go(find('ask', q) || D.clues.nothing[n.hub]); })), row(btn('Back', 'soft', back))); }) : null) : null);
+  const how = c => { fresh(); panel(el('div', { className: 'held' }, Carnet.picture(c), el('p', { className: 'ask' }, 'You hold it out. What do you say?')), ...D.clues.show.map(o => option(o, () => { seen(o.fr); go(find('react', c)?.[o.how] || D.clues.nothing[n.hub]); })), row(btn('Back', 'soft', back))); };
 }
 
 // ---------- your own French ----------
@@ -85,7 +93,8 @@ function said(n, id, text, isTyped) {
   const r = check(text, { you: n.you || 'f' }), meant = r.status === 'fix' ? r.fixed : text, rule = judge(n.rules, isTyped ? meant : meant.replace(/[.!?]/g, '').replace(/^./, c => c.toLowerCase()), isTyped);
   const tries = st().tries[id] = (st().tries[id] || 0) + 1;
   st().notes.push({ said: text, typed: true, you: n.you || 'f', means: rule.means });
-  effects(r.status === 'good' ? rule : { ...rule, prod: [] }, id + ':' + rule.next); seen(meant);
+  const well = o => r.status === 'good' ? o : { ...o, prod: [] }; effects(well(rule), id + ':' + rule.next); seen(meant);
+  (n.also || []).forEach((a, i) => { if (new RegExp(a.match, 'u').test(plain(meant))) effects(well(a), `${id}:also${i}`); });
   go(rule.retry && tries >= 3 ? n.giveup : rule.next);
 }
 function tiles(n, id) {
@@ -115,8 +124,9 @@ function recap(n) {
     row(btn(n.last ? 'End the day' : 'Carry on', 'main', () => go(n.next))));
 }
 function finished() {
-  face(); panel(el('h2', { lang: 'fr' }, 'Fin du jour 1'), el('p', {}, 'The first day is over. The story picks up on day two.'), el('p', { className: 'dim' }, 'Not ready for sleep? Soir mode is quiet, and nothing bad can happen there.'),
-    row(btn('🌙 Soir mode', 'soft', openSoir), btn('Title page', 'main', title)));
+  face(); panel(el('h2', { lang: 'fr' }, `Fin du jour ${dayNow()}`), el('p', {}, !following() ? `Day ${NUMBER[dayNow()]} is over. Day ${NUMBER[dayNow() + 1]} is still being written.` : opens() ? `Day ${NUMBER[dayNow() + 1]} is ready when you are.` : `Day ${NUMBER[dayNow()]} is over. Day ${NUMBER[dayNow() + 1]} opens tomorrow, and it will wait for you.`), el('p', { className: 'dim' }, 'Not ready for sleep? Soir mode is quiet, and nothing bad can happen there.'),
+    following() && !opens() ? btn(`Open day ${NUMBER[dayNow() + 1]} now (for testing)`, 'soft', nextDay) : null,
+    row(btn('🌙 Soir mode', 'soft', openSoir), opens() ? btn('Title page', 'soft', title) : null, opens() ? btn(`Begin day ${NUMBER[dayNow() + 1]}`, 'main', nextDay) : btn('Title page', 'main', title)));
 }
 
 // ---------- walking about ----------
@@ -131,8 +141,8 @@ function walk(n) {
   room.onInteract = id => {
     if (id === n.target) { if (first) (n.recog || []).forEach(w => S.word(w, 'recog')); return go(n.next); }
     first = false; room.walking = false; const t = n.talk?.[id];
-    if (t) { fresh(); face('margot', t.face); return panel(...line(t, 'margot', goal, 'Carry on')); }
-    if (id === 'margot' && n.free) return go('hub_m');
+    if (t) { fresh(); face(t.who || 'margot', t.face); return panel(...line(t, t.who || 'margot', goal, 'Carry on')); }
+    if (id === 'margot' && n.free) return go('hub_m'); if (n.people?.[id]) return go(n.people[id]);
     look(id, s.world.place || 'chambre', goal);
   };
 }
@@ -175,40 +185,51 @@ function medecin() {
 
 // ---------- screens ----------
 function enter(label) { $('#title').hidden = true; $('#game').hidden = false; $('#where').textContent = label; $('#carnet-btn').hidden = mode !== 'story'; room.path = []; room.want = null; }
-function openStory() { navigator.storage?.persist?.(); mode = 'story'; if (!st()) begin(); enter('Jour 1'); show(); }
+function openStory() { navigator.storage?.persist?.(); mode = 'story'; if (!st()) begin(); else if (over() && opens()) begin(dayNow() + 1); enter(`Jour ${dayNow()}`); show(); }
+function nextDay() { mode = 'story'; begin(dayNow() + 1); $('#menu').close(); enter(`Jour ${dayNow()}`); show(); }
 function openSoir() { mode = 'soir'; enter('Soir'); Soir.open(room, { exit: title, look }); }
 function title() {
   fresh(); V.crackle(false); mode = 'title'; $('#game').hidden = true; $('#title').hidden = false; room.walking = false;
-  const s = st(), over = s && D.nodes[s.node].end; $('#play').textContent = !s ? 'Begin the story' : over ? 'Day one is finished' : 'Continue the story'; $('#med-btn').hidden = !!S.save.tests.baseline;
+  $('#play').textContent = !st() ? 'Begin the story' : !over() ? 'Continue the story' : opens() ? `Begin day ${NUMBER[dayNow() + 1]}` : `Day ${NUMBER[dayNow()]} is finished`; $('#med-btn').hidden = !!S.save.tests.baseline;
 }
 function mute(on) { S.save.settings.mute = on; if (on) { V.hush(); V.crackle(false); } $('#mute').textContent = on ? '🔇' : '🔊'; $('#mute').setAttribute('aria-label', on ? 'Turn sound on' : 'Mute'); $('#novoice').hidden = true; S.persist(); }
 function menu() {
   const s = S.save, days = Object.values(s.days), ws = Object.values(s.words), sum = days.reduce((a, d) => a + d.seconds, 0), t = S.day();
   const why = o => o?.reasons.length ? el('ul', { className: 'dim' }, ...o.reasons.map(r => el('li', {}, `${r.n > 0 ? '+' : ''}${r.n} ${r.why}`))) : el('p', { className: 'dim' }, 'No reasons yet');
-  $('#stats').replaceChildren(...['margot', 'adrien'].filter(w => w === 'margot' || s.opinion[w]).flatMap(w => [el('p', {}, `${D.people[w].name}'s opinion: ${s.opinion[w]?.score ?? 0}`), why(s.opinion[w])]), el('p', {}, `Suspicion: ${s.suspicion.score}`), why(s.suspicion),
+  $('#stats').replaceChildren(...[...new Set(['margot', ...Object.keys(s.opinion)])].flatMap(w => [el('p', {}, `${D.people[w].name}'s opinion: ${s.opinion[w]?.score ?? 0}`), why(s.opinion[w])]), el('p', {}, `Suspicion: ${s.suspicion.score}`), why(s.suspicion),
     el('p', {}, `Active minutes: ${Math.round(sum / 60)} (${Math.round(t.seconds / 60)} today). Today ${S.counts(t) ? 'counts' : 'doesn\'t count yet'}.`),
     el('p', {}, `Words recognised: ${ws.filter(w => w.recog.length).length}. Words produced: ${ws.filter(w => w.prod.length).length}. Known: ${ws.filter(S.known).length}`), el('p', { className: 'dim' }, 'A word is known once you\'ve produced it on 3 different days.'));
-  $('#rate').value = s.settings.rate; $('#io').textContent = ''; $('#menu').showModal();
+  $('#again').hidden = !(s.start?.day > 1 && s.start.day === dayNow()); $('#again').textContent = `Play day ${NUMBER[dayNow()]} again (for testing)`;
+  $('#early').hidden = !(over() && following() && !opens()); $('#early').textContent = `Open day ${NUMBER[dayNow() + 1]} now (for testing)`; $('#rate').value = s.settings.rate; $('#io').textContent = ''; $('#menu').showModal();
 }
 async function importFile(e) {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; let d;
   try { d = JSON.parse(await f.text()); } catch { return $('#io').textContent = 'That file couldn\'t be read, so nothing was changed.'; }
   try { d = S.check(d); if (d.scene && !D.nodes[d.scene.node]) throw new Error('That backup doesn\'t match this version of the game, so nothing was changed.'); } catch (err) { return $('#io').textContent = err.message; }
   if (!await ask(`Load the backup from ${d.saved ? new Date(d.saved).toLocaleString('en-GB') : 'an unknown date'}? It replaces the progress on this device.`, 'Load it')) return;
-  if (!S.replaceWith(d)) $('#nosave').hidden = false; $('#menu').close(); mute(S.save.settings.mute); title();
+  if (!S.replaceWith(d)) $('#nosave').hidden = false; tidyScene(); $('#menu').close(); mute(S.save.settings.mute); title();
 }
 async function restart() {
   if (!await ask('Play day one again from the start? Your story choices, clues and opinions reset. Your words, minutes and everything in Soir mode stay.', 'Start again')) return;
-  Object.assign(S.save, { flags: {}, opinion: {}, suspicion: { score: 0, reasons: [] }, done: [], clues: {}, questions: [], once: {} }); begin(); $('#menu').close(); openStory();
+  Object.assign(S.save, { flags: {}, opinion: {}, suspicion: { score: 0, reasons: [] }, done: [], clues: {}, questions: [], once: {}, ended: {} }); begin(); $('#menu').close(); openStory();
+}
+async function again() {
+  const { day, state } = S.save.start; if (!await ask(`Play day ${NUMBER[day]} again from the start? Everything from the days before stays, and so do your words, minutes and Soir mode.`, 'Start again')) return;
+  Object.assign(S.save, structuredClone(state)); begin(day); $('#menu').close(); openStory();
+}
+function tidyScene() { // bring an older save up to date
+  const s = st(); if (!s) return; s.day ||= 1; s.world.place ||= 'chambre'; s.world.time ||= 'morning'; s.back ||= s.walk ||= D.nodes[s.node].walk ? s.node : null;
+  if (D.nodes[s.node].end || D.nodes[s.node].last) S.save.ended[s.day] ??= Object.keys(S.save.days).filter(k => S.save.days[k].encounters).sort().at(-1) || S.today();
 }
 async function boot() {
-  S.load(); const [chambre, jardin, nuit, clues, places, soir, med, vocab, people, lexicon] = await Promise.all(['scene-chambre', 'scene-jardin', 'scene-nuit', 'clues', 'places', 'soir', 'medecin', 'vocab', 'characters', 'lexicon'].map(f => get(`data/${f}.json`)));
-  Object.assign(D, { nodes: { ...chambre.nodes, ...jardin.nodes, ...nuit.nodes }, clues, places, soir, medecin: med, vocab, people }); initFrench(lexicon); room = new Room($('#room'));
-  if (st() && !D.nodes[st().node]) S.save.scene = null;
-  if (st()) { st().world.place ||= 'chambre'; st().world.time ||= 'morning'; st().back ||= st().walk ||= D.nodes[st().node].walk ? st().node : null; }
+  S.load(); const [days, clues, places, soir, med, vocab, people, lexicon] = await Promise.all(['days', 'clues', 'places', 'soir', 'medecin', 'vocab', 'characters', 'lexicon'].map(f => get(`data/${f}.json`)));
+  const scenes = await Promise.all(days.flatMap(d => d.scenes).map(f => get(`data/${f}.json`)));
+  Object.assign(D, { days, nodes: Object.assign({}, ...scenes.map(x => x.nodes)), clues, places, soir, medecin: med, vocab, people }); initFrench(lexicon); room = new Room($('#room'));
+  if (st() && !D.nodes[st().node]) { S.keepCopy(); S.save.scene = null; }
+  tidyScene();
   for (const p of Object.values(people)) for (const f of p.faces) new Image().src = p.portraits + f + '.' + p.ext;
   title(); $('#play').disabled = $('#soir-btn').disabled = $('#med-btn').disabled = false;
-  $('#play').onclick = openStory; $('#soir-btn').onclick = openSoir; $('#med-btn').onclick = medecin; $('#home').onclick = title; $('#carnet-btn').onclick = Carnet.open; $('#restart').onclick = restart;
+  $('#play').onclick = openStory; $('#soir-btn').onclick = openSoir; $('#med-btn').onclick = medecin; $('#home').onclick = title; $('#carnet-btn').onclick = Carnet.open; $('#restart').onclick = restart; $('#again').onclick = again; $('#early').onclick = nextDay;
   $('#mute').onclick = () => mute(!S.save.settings.mute); $('#menu-btn').onclick = $('#menu-title').onclick = menu;
   $('#export').onclick = () => { S.persist(); S.exportFile(); $('#io').textContent = 'Backup saved to your downloads.'; }; $('#import').onchange = importFile;
   $('#rate').onchange = e => { S.save.settings.rate = +e.target.value; S.persist(); V.speak('Bonjour, Mademoiselle.', { rate: +e.target.value }); };

@@ -366,6 +366,171 @@ tranquille|tranquille|quiet, at peace|adjective
 comment|comment|how, what|
 t|te|yourself, you (te, before a vowel)|
 appelles|s'appeler|are called (tu t'appelles)|verb
+abord|d'abord|first (d'abord)|
+adieu|adieu|farewell|
+âge|âge|age|masculine: un âge
+aimez|aimer|love, like (vous aimez)|verb
+aller|aller|to go|verb
+ami|ami|friend (a man)|masculine: un ami
+amis|ami|friends|masculine: un ami
+an|an|year|masculine: un an
+ans|an|years (j'ai sept ans: I'm seven)|masculine: un an
+anniversaire|anniversaire|birthday|masculine: un anniversaire
+argent|argent|money|masculine: l'argent
+arrive|arriver|arrives (j'arrive: I'm coming)|verb
+arrivée|arriver|arrived (elle est arrivée)|past form
+attention|attention|careful!|feminine
+autre|autre|other|adjective
+beaux|beau|beautiful|adjective, masculine plural
+bellamy|Bellamy|Isaure's surname|name
+bête|bête|stupid, silly|adjective
+beurre|beurre|butter|masculine: le beurre
+biscuit|biscuit|biscuit, or somebody's name|masculine: un biscuit
+bleue|bleu|blue|adjective, feminine
+bois|boire|drink (je bois)|verb
+boit|boire|drinks|verb
+boîte|boîte|box|feminine: une boîte
+bonnes|bon|good|adjective, feminine plural
+bouc|bouc|billy goat|masculine: un bouc
+bouge|bouger|move (je bouge)|verb
+bouh|bouh|boo!|
+boulangerie|boulangerie|bakery|feminine: une boulangerie
+bravo|bravo|well done!|
+brioche|brioche|a small, soft, buttery loaf|feminine: une brioche
+brioches|brioche|small, soft, buttery loaves|feminine: une brioche
+buvez|boire|drink (vous buvez)|verb
+carte|carte|card, map|feminine: une carte
+cent|cent|a hundred|
+chance|chance|luck (avoir de la chance: to be lucky)|feminine: la chance
+chaussette|chaussette|sock|feminine: une chaussette
+cher|cher|dear, expensive|adjective, masculine
+cheveux|cheveu|hair (always plural: les cheveux)|masculine plural
+chèvre|chèvre|goat (a she-goat)|feminine: une chèvre
+colin|Colin|a boy's name|name
+comprend|comprendre|understands|verb
+condoléances|condoléances|sympathy, after a death|feminine plural
+connaissez|connaître|know (vous connaissez)|verb
+court|court|short|adjective, masculine
+crois|croire|think, believe (je crois)|verb
+croit|croire|believes|verb
+déjà|déjà|already|
+dessus|dessus|on it, on top|
+doigt|doigt|finger|masculine: un doigt
+donne|donner|give! (tu)|verb
+dragon|dragon|dragon|masculine: un dragon
+écoute|écouter|listen (j'écoute)|verb
+écrit|écrire|writes|verb
+église|église|church|feminine: une église
+enfin|enfin|at last, or well…|
+épée|épée|sword|feminine: une épée
+espions|espion|spies|masculine: un espion
+euh|euh|er…|
+faites|faire|do, make (vous faites)|verb
+famille|famille|family|feminine: une famille
+fantôme|fantôme|ghost|masculine: un fantôme
+fantômes|fantôme|ghosts|masculine: un fantôme
+faut|falloir|is needed (il me faut: I need)|verb
+fermés|fermé|closed|adjective, masculine plural
+fête|fête|party|feminine: une fête
+folle|fou|mad (a woman)|adjective, feminine
+forêt|forêt|forest|feminine: une forêt
+fournier|Fournier|the baker's surname|name
+fruits|fruit|fruit|masculine: un fruit
+garde|garder|keep (je garde)|verb
+gâteau|gâteau|cake|masculine: un gâteau
+gentille|gentil|kind, nice (a woman)|adjective, feminine
+hi|hi hi|hee hee|
+homme|homme|man|masculine: un homme
+honte|honte|shame (avoir honte: to be ashamed)|feminine: la honte
+horloge|horloge|clock|feminine: une horloge
+idiot|idiot|idiot|masculine: un idiot
+ils|ils|they|
+important|important|important|adjective, masculine
+isaure|Isaure|a woman's name|name
+jeudi|jeudi|Thursday|masculine
+jeudis|jeudi|Thursdays|masculine
+jour|jour|day|masculine: un jour
+jusqu|jusqu'à|until (jusqu'à)|
+lâchez|lâcher|let go (vous)|verb
+liste|liste|list|feminine: une liste
+loin|loin|far|
+long|long|long|adjective, masculine
+lu|lire|read (il a lu)|past form
+madame|madame|Madam, Mrs|feminine
+mal|mal|pain (avoir mal: to hurt)|masculine
+maman|maman|Mum|feminine
+mangez|manger|eat (vous mangez)|verb
+mardi|mardi|Tuesday|masculine
+même|même|same|adjective
+mercredi|mercredi|Wednesday|masculine
+mère|mère|mother|feminine: une mère
+mêêê|mêêê|maaa (what goats say)|
+midi|midi|noon|masculine
+mieux|mieux|better|
+moins|moins|less|
+moitié|moitié|half|feminine: une moitié
+morts|mort|dead people|masculine plural
+mouche|mouche|fly|feminine: une mouche
+noms|nom|names|masculine: un nom
+normale|normal|normal|adjective, feminine
+nouveau|nouveau|new|adjective, masculine
+œil|œil|eye|masculine: un œil, des yeux
+ont|avoir|have (ils ont)|verb
+oreilles|oreille|ears|feminine: une oreille
+ouverte|ouvert|open|adjective, feminine
+ouvre|ouvrir|open! (tu), or I open|verb
+pain|pain|bread, loaf|masculine: un pain
+partez|partir|leave (vous partez)|verb
+partout|partout|everywhere|
+pauvre|pauvre|poor|adjective
+piège|piège|trap|masculine: un piège
+pique|pique|spades (in a pack of cards)|masculine
+places|place|seats, places|feminine: une place
+plan|plan|plan|masculine: un plan
+pleut|pleuvoir|is raining (il pleut)|verb
+presque|presque|almost|
+puits|puits|well (for water)|masculine: un puits
+qu|que|that (que, before a vowel)|
+quand|quand|when|
+question|question|question|feminine: une question
+questions|question|questions|feminine: une question
+raisins|raisin|grapes, or here raisins (raisins secs)|masculine: un raisin
+rentre|rentrer|go home (je rentre)|verb
+reste|rester|stay, stays|verb
+reviens|revenir|come back (je reviens)|verb
+ronde|rond|round|adjective, feminine
+rouges|rouge|red|adjective, plural
+route|route|road|feminine: une route
+sang|sang|blood|masculine: le sang
+sans|sans|without|
+secret|secret|secret|masculine: un secret
+secrets|secret|secrets|masculine: un secret
+sept|sept|seven|
+seul|seul|only, alone|adjective, masculine
+sommeil|sommeil|sleep (avoir sommeil: to be sleepy)|masculine: le sommeil
+son|son|his, her|with masculine nouns
+suite|suite|(tout de suite: straight away)|feminine
+tambour|tambour|drum|masculine: un tambour
+tarte|tarte|tart|feminine: une tarte
+te|te|you, yourself (goes with tu)|
+ton|ton|your (goes with tu)|with masculine nouns
+tonneau|tonneau|barrel|masculine: un tonneau
+tous|tout|all (tous les jeudis: every Thursday)|masculine plural
+toute|tout|all (toute seule: all alone)|feminine
+toutes|tout|all|feminine plural
+travail|travail|work|masculine: le travail
+trop|trop|too, too much|
+trou|trou|hole|masculine: un trou
+vache|vache|cow|feminine: une vache
+vieux|vieux|old|adjective, masculine
+voir|voir|to see|verb
+voiture|voiture|carriage (car, these days)|feminine: une voiture
+volet|volet|shutter|masculine: un volet
+volets|volet|shutters|masculine: un volet
+voudrait|vouloir|would like (il voudrait)|verb
+voudriez|vouloir|would like (vous voudriez)|verb
+voulez|vouloir|want (vous voulez)|verb
+voyez|voir|see (vous voyez)|verb
 """
 rank = {}
 for i, l in enumerate(open(sys.argv[1], encoding="utf-8"), 1):

@@ -1,0 +1,785 @@
+{
+ "id": "reponse",
+ "nodes": {
+  "2n1": {
+   "narr": "Nobody has moved. Adrien is still holding the letter, with his thumb over the bottom line. The question is still hanging there too, dripping slightly, like his coat.",
+   "next": "2n2"
+  },
+  "2n2": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Qui êtes-vous ?",
+   "en": "Who are you?",
+   "next": "2n3"
+  },
+  "2n3": {
+   "narr": "You could tell him the truth. You have a flat, a railcard and a meeting at nine. You could also jump out of the window.",
+   "next": "2n4"
+  },
+  "2n4": {
+   "choice": [
+    {
+     "fr": "Je suis Séverine.",
+     "en": "I am Séverine.",
+     "next": "2n5a",
+     "flag": "claim_sev"
+    },
+    {
+     "fr": "Je ne sais pas.",
+     "en": "I don't know.",
+     "next": "2n5b",
+     "flag": "claim_dunno",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said you didn't know. He believed that, at least",
+     "suspicion": 1,
+     "swhy": "You told your fiancé you don't know who you are"
+    },
+    {
+     "fr": "Et vous ?",
+     "en": "And you?",
+     "next": "2n5c",
+     "flag": "claim_you"
+    }
+   ]
+  },
+  "2n5a": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Séverine ne dit jamais ça. Elle dit : « Vous savez qui je suis. »",
+   "en": "Séverine never says that. She says: « You know who I am. »",
+   "next": "2n5a2"
+  },
+  "2n5a2": {
+   "narr": "Damn. That *is* better.",
+   "next": "2n6"
+  },
+  "2n5b": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Moi non plus.",
+   "en": "Neither do I.",
+   "next": "2n5b2"
+  },
+  "2n5b2": {
+   "narr": "It's the first thing the two of you have agreed on.",
+   "next": "2n6"
+  },
+  "2n5c": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Moi ? Je suis… fatigué.",
+   "en": "Me? I'm… tired.",
+   "next": "2n5c2"
+  },
+  "2n5c2": {
+   "narr": "He seems surprised to hear it. By the look of him, he's been tired for about a year.",
+   "next": "2n6"
+  },
+  "2n6": {
+   "if": "denied",
+   "then": "2n6d",
+   "else": "2n6b"
+  },
+  "2n6d": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Et vous n'êtes pas désolée. Vous voyez ? J'écoute.",
+   "en": "And you are not sorry. You see? I listen.",
+   "next": "2n6b"
+  },
+  "2n6b": {
+   "if": "right_hand",
+   "then": "2n6r",
+   "else": "2n6c"
+  },
+  "2n6c": {
+   "if": "left_hand",
+   "then": "2n6l",
+   "else": "2n6o"
+  },
+  "2n6r": {
+   "narr": "He picks up the sheet with your name on it, folds it in four and puts it inside his coat, next to the letter. You'd thought it was rather neat.",
+   "next": "2n7"
+  },
+  "2n6l": {
+   "narr": "He picks up the sheet with the dead spider on it, folds it in four and puts it inside his coat, next to the letter. As if it were worth keeping.",
+   "next": "2n7"
+  },
+  "2n6o": {
+   "narr": "He picks up the sheet you wouldn't write on, folds it in four and puts it inside his coat, next to the letter. Apparently a blank page is an answer too.",
+   "next": "2n7"
+  },
+  "2n7": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Demain, c'est jeudi.",
+   "en": "Tomorrow is Thursday.",
+   "next": "2n8"
+  },
+  "2n8": {
+   "narr": "He says it the way other people say « checkmate ».",
+   "next": "2n9"
+  },
+  "2n9": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Le jeudi, vous avez un secret.",
+   "en": "On Thursdays, you have a secret.",
+   "next": "2n10"
+  },
+  "2n10": {
+   "choice": [
+    {
+     "fr": "Moi ? Un secret ?",
+     "en": "Me? A secret?",
+     "next": "2n11a"
+    },
+    {
+     "fr": "J'ai beaucoup de secrets.",
+     "en": "I have lots of secrets.",
+     "next": "2n11b",
+     "suspicion": -1,
+     "swhy": "« J'ai beaucoup de secrets. » That sounded like her"
+    },
+    {
+     "fr": "Vous avez des espions ?",
+     "en": "Do you have spies?",
+     "next": "2n11c",
+     "flag": "asked_spies"
+    }
+   ]
+  },
+  "2n11a": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Oui. Vous. Un petit secret.",
+   "en": "Yes. You. A small secret.",
+   "next": "2n12"
+  },
+  "2n11b": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Oui. Mais le jeudi, vous avez un petit secret.",
+   "en": "Yes. But on Thursdays you have a small secret.",
+   "next": "2n12"
+  },
+  "2n11c": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Non. J'ai… des yeux.",
+   "en": "No. I have… eyes.",
+   "next": "2n11c2"
+  },
+  "2n11c2": {
+   "narr": "He's gone pink. You file it under *suspicious*.",
+   "next": "2n12"
+  },
+  "2n12": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous allez au village. Et vous avez toujours la même chose dans la main.",
+   "en": "You go to the village. And you always have the same thing in your hand.",
+   "next": "2n13"
+  },
+  "2n13": {
+   "narr": "He cups his own hand to show you. Something small. Something round. Something warm, from the way he holds it.",
+   "next": "2n14"
+  },
+  "2n14": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Demain, à midi, devant l'église. Je voudrais voir cette chose.",
+   "en": "Tomorrow, at noon, in front of the church. I would like to see that thing.",
+   "next": "2n15"
+  },
+  "2n15": {
+   "narr": "So that's the game. If you're Séverine, you know what it is. If you aren't, you have until noon to find out.",
+   "next": "2n16"
+  },
+  "2n16": {
+   "if": {
+    "any": [
+     "adrien_saw_cup",
+     "adrien_wonders_cup"
+    ]
+   },
+   "then": "2n17w",
+   "else": "2n17"
+  },
+  "2n17w": {
+   "narr": "On his way out he stops at your bedside table. He picks up your glass of water, sniffs it, opens the window and empties it into the storm.",
+   "next": "2n17w2"
+  },
+  "2n17w2": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Elle est froide.",
+   "en": "It's cold.",
+   "next": "2n17w3"
+  },
+  "2n17w3": {
+   "narr": "It was water. It was meant to be cold. He shuts the door very quietly behind him.",
+   "next": "2n18"
+  },
+  "2n17": {
+   "narr": "On his way out he stops at your bedside table. There's nothing on it. He looks at the nothing for some time. Then he shuts the door very quietly behind him.",
+   "next": "2n18"
+  },
+  "2n18": {
+   "narr": "You lie awake making a list. A small thing. A round thing. A stone. An egg. Somebody's eye.",
+   "next": "2b1",
+   "set": {
+    "adrien": null,
+    "inBed": true
+   }
+  },
+  "2b1": {
+   "narr": "Morning. There's a tray on the desk with a teapot, a cup and a small, sad triangle of bread. Margot is standing as far away from it as the room allows.",
+   "next": "2b2",
+   "set": {
+    "time": "morning",
+    "inBed": false,
+    "player": [
+     8,
+     6
+    ],
+    "margot": [
+     4,
+     8
+    ],
+    "chat": [
+     6,
+     5
+    ],
+    "adrien": null
+   }
+  },
+  "2b2": {
+   "if": {
+    "op": [
+     "margot",
+     2
+    ],
+    "ge": true
+   },
+   "then": "2b2w",
+   "else": "2b2b"
+  },
+  "2b2b": {
+   "if": {
+    "op": [
+     "margot",
+     -1
+    ]
+   },
+   "then": "2b2c",
+   "else": "2b2m"
+  },
+  "2b2w": {
+   "say": "margot",
+   "face": "happy",
+   "fr": "Bonjour, Mademoiselle ! Vous avez faim ? J'ai du pain.",
+   "en": "Good morning, Miss! Are you hungry? I have some bread.",
+   "next": "2b3"
+  },
+  "2b2c": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Le thé. Le pain. Vous avez faim ?",
+   "en": "The tea. The bread. Are you hungry?",
+   "next": "2b3"
+  },
+  "2b2m": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Bonjour, Mademoiselle. Vous avez faim ?",
+   "en": "Good morning, Miss. Are you hungry?",
+   "next": "2b3"
+  },
+  "2b3": {
+   "choice": [
+    {
+     "fr": "Oui, j'ai faim.",
+     "en": "Yes, I'm hungry.",
+     "next": "2b4a"
+    },
+    {
+     "fr": "Non. J'ai sommeil.",
+     "en": "No. I'm sleepy.",
+     "next": "2b4b"
+    },
+    {
+     "fr": "J'ai peur.",
+     "en": "I'm frightened.",
+     "next": "2b4c",
+     "flag": "told_fear_margot"
+    }
+   ]
+  },
+  "2b4a": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Voilà. C'est mon pain. Il est bon.",
+   "en": "Here. It's my bread. It's good.",
+   "next": "2b4a2"
+  },
+  "2b4a2": {
+   "narr": "*Her* bread. She's given you half her own breakfast, and she watches you until you've finished it.",
+   "next": "2b5"
+  },
+  "2b4b": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Oui. Moi aussi. J'ai toujours sommeil.",
+   "en": "Yes. Me too. I'm always sleepy.",
+   "next": "2b4b2"
+  },
+  "2b4b2": {
+   "narr": "Now that you look, there are shadows under her eyes you could keep a tea set in.",
+   "next": "2b5"
+  },
+  "2b4c": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Peur ? De… de qui ?",
+   "en": "Frightened? Of… of who?",
+   "next": "2b4c2"
+  },
+  "2b4c2": {
+   "narr": "*Qui*. Who. You'd been thinking mainly of the stairs.",
+   "next": "2b5"
+  },
+  "2b5": {
+   "narr": "You look at the teapot. You look at Margot. In the game, somebody always pours.",
+   "next": "2b6"
+  },
+  "2b6": {
+   "choice": [
+    {
+     "fr": "Du thé, s'il vous plaît.",
+     "en": "Some tea, please.",
+     "next": "2b7"
+    },
+    {
+     "fr": "Margot. Le thé.",
+     "en": "Margot. The tea.",
+     "next": "2b7",
+     "suspicion": -1,
+     "swhy": "« Margot. Le thé. » Séverine to the life"
+    },
+    {
+     "fr": "Je prends le thé.",
+     "en": "I take the tea.",
+     "next": "2b7c",
+     "act": true
+    }
+   ]
+  },
+  "2b7": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Non ! Non… Vous, Mademoiselle. J'ai mal à la main.",
+   "en": "No! No… You do it, Miss. My hand hurts.",
+   "next": "2b8",
+   "flag": "margot_pour"
+  },
+  "2b8": {
+   "narr": "She holds up a hand to prove it. Yesterday she cut her finger. This is the other hand.",
+   "next": "2b9"
+  },
+  "2b7c": {
+   "narr": "You pour it yourself. Margot watches the tea go into the cup the way people watch a dog they don't know.",
+   "next": "2b9",
+   "flag": "margot_pour"
+  },
+  "2b9": {
+   "choice": [
+    {
+     "fr": "Pourquoi, Margot ?",
+     "en": "Why, Margot?",
+     "next": "2b9a",
+     "flag": "asked_pour"
+    },
+    {
+     "fr": "Merci, Margot.",
+     "en": "Thank you, Margot.",
+     "next": "2b9b",
+     "opinion": {
+      "margot": 1
+     },
+     "why": "You poured your own tea and still said thank you"
+    },
+    {
+     "fr": "Je bois et je ne dis rien.",
+     "en": "I drink and say nothing.",
+     "next": "2b10",
+     "act": true,
+     "flag": "quiet_pour"
+    }
+   ]
+  },
+  "2b9a": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Parce que… c'est votre thé. Vous êtes grande.",
+   "en": "Because… it's your tea. You're a big girl.",
+   "next": "2b10"
+  },
+  "2b9b": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Non. Ne dites pas ça.",
+   "en": "No. Don't say that.",
+   "next": "2b10"
+  },
+  "2b10": {
+   "narr": "You drink. She watches you swallow, and goes on watching. It's about a minute before she remembers to breathe.",
+   "next": "2bh"
+  },
+  "2bh": {
+   "hub": "margot",
+   "face": "neutral",
+   "prompt": "Margot is dusting a candlestick for the third time. You need to know about Thursdays, and you need to get to that village.",
+   "choice": [
+    {
+     "fr": "J'ai un secret, le jeudi ?",
+     "en": "Do I have a secret on Thursdays?",
+     "next": "2bj",
+     "hide": "2bj",
+     "flag": "2bj"
+    },
+    {
+     "fr": "Vous avez une famille, Margot ?",
+     "en": "Do you have a family, Margot?",
+     "next": "2bf",
+     "hide": "margot_family",
+     "flag": "margot_family",
+     "opinion": {
+      "margot": 1
+     },
+     "why": "You asked about her family"
+    },
+    {
+     "fr": "Je voudrais aller au village.",
+     "en": "I would like to go to the village.",
+     "next": "2c1"
+    }
+   ]
+  },
+  "2bj": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Le jeudi, vous êtes toute seule. Et après, vous avez les yeux rouges.",
+   "en": "On Thursdays you're all alone. And afterwards you have red eyes.",
+   "next": "2bj2"
+  },
+  "2bj2": {
+   "narr": "You check the mirror. You always have red eyes. They came with the face. Not her best clue.",
+   "next": "@back"
+  },
+  "2bf": {
+   "say": "margot",
+   "face": "happy",
+   "fr": "Oui ! J'ai une mère, et j'ai un…",
+   "en": "Yes! I have a mother, and I have a…",
+   "next": "2bf2"
+  },
+  "2bf2": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "J'ai une mère.",
+   "en": "I have a mother.",
+   "next": "2bf3"
+  },
+  "2bf3": {
+   "narr": "It sounded like the start of a longer list.",
+   "next": "@back"
+  },
+  "2c1": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Au village ? Non ! Au village, vous êtes morte !",
+   "en": "To the village? No! In the village, you're dead!",
+   "next": "2c2"
+  },
+  "2c2": {
+   "if": "mushroom",
+   "then": "2c2m",
+   "else": "2c2n"
+  },
+  "2c2m": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Moi, je dis : « Elle est vivante ! Elle a une maison dans un champignon ! » Personne ne me croit.",
+   "en": "I say: « She's alive! She has a house in a mushroom! » Nobody believes me.",
+   "next": "2c2m2"
+  },
+  "2c2m2": {
+   "narr": "You can sort of see their point.",
+   "next": "2c3"
+  },
+  "2c2n": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Moi, je dis : « Elle est vivante ! » Personne ne me croit.",
+   "en": "I say: « She's alive! » Nobody believes me.",
+   "next": "2c3"
+  },
+  "2c3": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Et… ils ont un gâteau.",
+   "en": "And… they have a cake.",
+   "next": "2c4"
+  },
+  "2c4": {
+   "narr": "You nod wisely. You assume you've misunderstood that last part.",
+   "next": "2c5"
+  },
+  "2c5": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Vous avez un chapeau ? Un grand chapeau ?",
+   "en": "Do you have a hat? A big hat?",
+   "next": "2w1"
+  },
+  "2w1": {
+   "walk": true,
+   "target": "armoire",
+   "next": "2c6",
+   "goal": "« Un grand chapeau ? » Margot is pulling something invisible down over her eyes. Find it, or have a look round first.",
+   "recog": [
+    "chapeau"
+   ],
+   "talk": {
+    "margot": {
+     "fr": "Un chapeau ! Dans l'armoire !",
+     "en": "A hat! In the wardrobe!",
+     "face": "neutral"
+    }
+   }
+  },
+  "2c6": {
+   "choice": [
+    {
+     "fr": "Je voudrais le grand chapeau noir.",
+     "en": "I'd like the big black hat.",
+     "next": "2c7a",
+     "act": true,
+     "flag": "hat_noir"
+    },
+    {
+     "fr": "Je voudrais le chapeau avec un oiseau.",
+     "en": "I'd like the hat with a bird.",
+     "next": "2c7b",
+     "act": true,
+     "flag": "hat_oiseau"
+    },
+    {
+     "fr": "Je voudrais le chapeau avec des fruits.",
+     "en": "I'd like the hat with fruit.",
+     "next": "2c7c",
+     "act": true,
+     "flag": "hat_fruits"
+    },
+    {
+     "fr": "Je regarde la robe rouge.",
+     "en": "I look at the red dress.",
+     "next": "cle_2",
+     "act": true,
+     "when": {
+      "noflag": [
+       "took_cle"
+      ],
+      "noclue": "cle"
+     }
+    }
+   ],
+   "prompt": "Eleven black dresses, one red dress and three hats. Which hat?"
+  },
+  "2c7a": {
+   "narr": "It's roughly the size of a cartwheel. Séverine must have gone through doors sideways.",
+   "next": "2c8",
+   "set": {
+    "hat": "noir"
+   }
+  },
+  "2c7b": {
+   "narr": "The bird is stuffed. Its expression says that it was the last to know.",
+   "next": "2c8",
+   "set": {
+    "hat": "oiseau"
+   }
+  },
+  "2c7c": {
+   "narr": "Two pears, some grapes and a small pineapple. You very much hope they're made of wax.",
+   "next": "2c8",
+   "set": {
+    "hat": "fruits"
+   }
+  },
+  "2c8": {
+   "narr": "But it's on the top shelf, and Margot has got to it first. She holds it against her chest and waits. Séverine would click her fingers.",
+   "next": "2t1"
+  },
+  "2t1": {
+   "tiles": [
+    "Je",
+    "voudrais",
+    "veux",
+    "Donne",
+    "le",
+    "la",
+    "chapeau",
+    "s'il vous plaît"
+   ],
+   "en": [
+    "I",
+    "would like",
+    "want",
+    "give! (tu)",
+    "the (masculine)",
+    "the (feminine)",
+    "hat",
+    "please"
+   ],
+   "prompt": "Ask her for the hat. In your own way.",
+   "rules": [
+    {
+     "match": "donne.*s'il vous plaît|s'il vous plaît.*donne",
+     "next": "2t1x",
+     "means": "« Donne » is the « tu » form and « s'il vous plaît » is the « vous » form. Together: half rude, half charming. « Je voudrais… » is safer."
+    },
+    {
+     "match": "donne",
+     "next": "2t1r",
+     "flag": "donne",
+     "opinion": {
+      "margot": -1
+     },
+     "why": "« Donne ! »",
+     "suspicion": -1,
+     "swhy": "« Donne ! » That's how Séverine asks",
+     "means": "« Donne ! » is an order, and with « tu ». « Je voudrais… » asks for the same thing and keeps your friends."
+    },
+    {
+     "match": "je voudrais.*chapeau.*s'il vous plaît|s'il vous plaît.*je voudrais.*chapeau",
+     "next": "2t1n",
+     "opinion": {
+      "margot": 1
+     },
+     "why": "« S'il vous plaît », to a maid",
+     "prod": [
+      "je",
+      "vouloir",
+      "chapeau"
+     ]
+    },
+    {
+     "match": "je voudrais.*chapeau",
+     "next": "2t1g",
+     "prod": [
+      "je",
+      "vouloir",
+      "chapeau"
+     ]
+    },
+    {
+     "match": "veux.*chapeau",
+     "next": "2t1w",
+     "means": "« Je veux » is « I want ». « Je voudrais » is « I would like », and it opens more doors."
+    },
+    {
+     "match": "s'il vous plaît",
+     "next": "2t1n",
+     "means": "Asking for something: « Je voudrais le chapeau, s'il vous plaît. »"
+    },
+    {
+     "match": "",
+     "next": "2t1o",
+     "means": "Asking for something: « Je voudrais le chapeau, s'il vous plaît. »"
+    }
+   ]
+  },
+  "2t1n": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "« S'il vous plaît » ?",
+   "en": "« Please »?",
+   "next": "2t1n2"
+  },
+  "2t1n2": {
+   "narr": "She looks behind her, in case you meant somebody else.",
+   "next": "2c9"
+  },
+  "2t1g": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Vous voudriez… ? Oui. Voilà le chapeau.",
+   "en": "You would like…? Yes. Here's the hat.",
+   "next": "2c9"
+  },
+  "2t1w": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Oui, Mademoiselle. Voilà.",
+   "en": "Yes, Miss. Here.",
+   "next": "2c9"
+  },
+  "2t1r": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Oui, Mademoiselle. Tout de suite, Mademoiselle.",
+   "en": "Yes, Miss. At once, Miss.",
+   "next": "2t1r2"
+  },
+  "2t1r2": {
+   "narr": "That's the old voice. It fits you a bit too well. So does the hat.",
+   "next": "2c9"
+  },
+  "2t1x": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "« Donne »… « s'il vous plaît » ?",
+   "en": "« Give »… « please »?",
+   "next": "2t1x2"
+  },
+  "2t1x2": {
+   "narr": "You've been two different people in one sentence. She gives the hat to whichever of you is nicer.",
+   "next": "2c9"
+  },
+  "2t1o": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Le chapeau ? Oui ? Voilà. C'est la fièvre…",
+   "en": "The hat? Yes? Here. It's the fever…",
+   "next": "2c9"
+  },
+  "2c9": {
+   "narr": "You put it on. You can see your own shoes, and nothing else. It's perfect.",
+   "next": "2c10"
+  },
+  "2c10": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Mademoiselle ! Au village… ne mangez rien. S'il vous plaît.",
+   "en": "Miss! In the village… don't eat anything. Please.",
+   "next": "2c11",
+   "flag": "margot_warned"
+  },
+  "2c11": {
+   "narr": "It's an odd thing to say to someone whose whole breakfast was a triangle. She's gone before you can point that out.",
+   "next": "2r1",
+   "set": {
+    "margot": null
+   }
+  },
+  "2r1": {
+   "recap": true,
+   "title": "Le chapeau",
+   "next": "2v1"
+  }
+ }
+}

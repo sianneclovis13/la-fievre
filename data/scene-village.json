@@ -1,0 +1,3335 @@
+{
+ "id": "village",
+ "nodes": {
+  "2v1": {
+   "narr": "It's half an hour's walk, or an hour if you can only see your own shoes. You hear the village before you see it. Somebody is playing an accordion.",
+   "next": "2v2",
+   "set": {
+    "place": "village",
+    "time": "morning",
+    "inBed": false,
+    "player": [
+     5,
+     9
+    ],
+    "margot": null,
+    "adrien": null,
+    "chat": null,
+    "cup": false,
+    "isaure": null,
+    "bouc": [
+     7,
+     8
+    ]
+   }
+  },
+  "2v2": {
+   "narr": "There are flags. There are children. There's a man standing on a barrel, singing. You've walked into the middle of somebody's party.",
+   "next": "2v3"
+  },
+  "2v3": {
+   "say": "foule",
+   "face": "happy",
+   "fr": "Elle est morte ! Elle est morte ! Elle est morte, la la la !",
+   "en": "She's dead! She's dead! She's dead, la la la!",
+   "next": "2v4"
+  },
+  "2v4": {
+   "narr": "It's a catchy tune. You're humming along by the time you work out who it's about.",
+   "next": "2v5"
+  },
+  "2v5": {
+   "narr": "The accordion stops with a noise like someone sitting on a goose. A small child is pointing under your hat.",
+   "next": "2v6"
+  },
+  "2v6": {
+   "say": "foule",
+   "face": "scared",
+   "fr": "C'est… c'est elle ! Elle est là !",
+   "en": "It's… it's her! She's here!",
+   "next": "2v7"
+  },
+  "2v7": {
+   "narr": "BANG. BANG. BANG. Every shutter in the village. Four seconds later there's nobody in the square but you, a cake and a goat.",
+   "next": "2v8",
+   "sfx": "slam"
+  },
+  "2v8": {
+   "narr": "They do have a cake. You owe Margot an apology. There's writing on it, in pink sugar.",
+   "next": "2v9"
+  },
+  "2v9": {
+   "letter": [
+    "Adieu,",
+    "Séverine !"
+   ],
+   "paper": "cake",
+   "fr": "Adieu, Séverine !",
+   "en": "Farewell, Séverine!",
+   "next": "2v10"
+  },
+  "2v10": {
+   "narr": "You've never been to your own funeral before. It seemed to be going really well.",
+   "next": "2v11"
+  },
+  "2v11": {
+   "choice": [
+    {
+     "fr": "Bonjour, tout le monde !",
+     "en": "Hello, everyone!",
+     "next": "2v12a",
+     "flag": "v_polite",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You said hello to people who were singing about your death"
+    },
+    {
+     "fr": "Un gâteau ? Pour moi ? Merci !",
+     "en": "A cake? For me? Thank you!",
+     "next": "2v12b",
+     "flag": "v_funny",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You said thank you for your own funeral cake"
+    },
+    {
+     "fr": "J'ai une liste. J'ai tous vos noms.",
+     "en": "I have a list. I have all your names.",
+     "next": "2v12c",
+     "flag": "v_threat",
+     "opinion": {
+      "boulangere": -2
+     },
+     "why": "« J'ai tous vos noms »",
+     "suspicion": -1,
+     "swhy": "You threatened a whole village before lunch. How like her"
+    },
+    {
+     "fr": "Je ne dis rien.",
+     "en": "I say nothing.",
+     "next": "2v12d",
+     "act": true,
+     "flag": "v_quiet"
+    }
+   ],
+   "prompt": "Thirty people are watching you through the cracks. What do you say?"
+  },
+  "2v12a": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "« Bonjour » ? Elle a dit « bonjour » ?",
+   "en": "« Hello »? She said « hello »?",
+   "next": "2v12a2"
+  },
+  "2v12a2": {
+   "say": "volet",
+   "face": "closed",
+   "fr": "C'est un piège. Chut !",
+   "en": "It's a trap. Shh!",
+   "next": "2v13"
+  },
+  "2v12b": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Hi hi hi !",
+   "en": "Hee hee hee!",
+   "next": "2v12b2"
+  },
+  "2v12b2": {
+   "say": "volet",
+   "face": "closed",
+   "fr": "Chut ! Ce n'est pas drôle !",
+   "en": "Shh! It's not funny!",
+   "next": "2v13"
+  },
+  "2v12c": {
+   "narr": "Nobody breathes. Behind one of the shutters, somebody starts to cry. It sounds like a grown man, and quite an important one.",
+   "next": "2v13"
+  },
+  "2v12d": {
+   "narr": "You walk once round the square, slowly, with squeaking shoes. By the time you're back where you started, it's somehow much worse.",
+   "next": "2v13"
+  },
+  "2v13": {
+   "if": "said_english",
+   "then": "2v13e",
+   "else": "2v14"
+  },
+  "2v13e": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Margot dit qu'elle est anglaise !",
+   "en": "Margot says she's English!",
+   "next": "2v13e2"
+  },
+  "2v13e2": {
+   "say": "volet",
+   "face": "closed",
+   "fr": "Anglaise ?! Oh, la pauvre !",
+   "en": "English?! Oh, poor thing!",
+   "next": "2v14"
+  },
+  "2v14": {
+   "narr": "So. Somewhere behind these shutters is a person who knows what Séverine buys on Thursdays. Your fiancé wants it at noon. All you have to do is get someone to open a window.",
+   "next": "2w2"
+  },
+  "2w2": {
+   "walk": true,
+   "target": "bouc",
+   "next": "2g1",
+   "goal": "« Toujours la même chose dans la main. » Something small, round and warm. Find out what Séverine always has on Thursdays. Knock, look, ask. When you've finished, see what that goat wants."
+  },
+  "2k1": {
+   "narr": "You knock. A slot slides open in the shutter, about the size of a letterbox. Two eyes look out of it.",
+   "next": "2k2",
+   "flag": "k_knock"
+  },
+  "2k2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "C'est fermé ! Et vous, vous êtes morte !",
+   "en": "We're closed! And you're dead!",
+   "next": "2k3"
+  },
+  "2k3": {
+   "choice": [
+    {
+     "fr": "J'ai froid, Madame.",
+     "en": "I'm cold, Madame.",
+     "next": "2k4a"
+    },
+    {
+     "fr": "Non, j'ai une main ! Regardez !",
+     "en": "No, I have a hand! Look!",
+     "next": "2k4b"
+    },
+    {
+     "fr": "Ouvre !",
+     "en": "Open up! (with the rude « tu »)",
+     "next": "2k4c",
+     "flag": "k_rude",
+     "opinion": {
+      "boulangere": -1
+     },
+     "why": "« Ouvre ! »",
+     "suspicion": -1,
+     "swhy": "You ordered the baker about, with « tu »"
+    }
+   ]
+  },
+  "2k4a": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Vous avez froid ? Ah. Les morts n'ont pas froid.",
+   "en": "You're cold? Ah. Dead people don't get cold.",
+   "next": "2k5"
+  },
+  "2k4b": {
+   "narr": "You put your hand through the slot. Somebody pokes it with a breadstick.",
+   "next": "2k4b2"
+  },
+  "2k4b2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Elle est chaude ! La main est chaude !",
+   "en": "It's warm! The hand is warm!",
+   "next": "2k5"
+  },
+  "2k4c": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Ah. Oui. C'est bien vous.",
+   "en": "Ah. Yes. It really is you.",
+   "next": "2k5"
+  },
+  "2k5": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Bon. Vous voulez quoi ?",
+   "en": "Right. What do you want?",
+   "next": "2k6"
+  },
+  "2k6": {
+   "type": true,
+   "prompt": "« Vous voulez quoi ? » It's a bakery. Ask for something, in your own French. If she likes how you ask, she might open up.",
+   "hint": "« Je voudrais un… » or « Je voudrais une… ». And « s'il vous plaît » never hurt anybody.",
+   "placeholder": "Je voudrais…",
+   "giveup": "2k6z",
+   "also": [
+    {
+     "match": "\\bje voudrais\\b",
+     "next": "",
+     "prod": [
+      "je",
+      "vouloir"
+     ]
+    },
+    {
+     "match": "\\bs il (vous|te) plait\\b",
+     "next": "",
+     "flag": "k_please",
+     "prod": [
+      "plaire"
+     ],
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You said « s'il vous plaît » to a letterbox"
+    },
+    {
+     "match": "\\bbrioches?\\b",
+     "next": "",
+     "prod": [
+      "brioche"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "match": "champignon",
+     "next": "2k7m"
+    },
+    {
+     "match": "\\bne (veux|voudrais) (rien|pas)|^rien\\b",
+     "next": "2k7n"
+    },
+    {
+     "match": "\\b(deux|2) brioche|\\bmeme chose\\b|\\bcomme (toujours|d habitude)\\b",
+     "next": "2k7two",
+     "flag": [
+      "know_two",
+      "know_brioche"
+     ]
+    },
+    {
+     "match": "\\bbrioche",
+     "next": "2k7one",
+     "flag": "know_brioche"
+    },
+    {
+     "match": "\\braisin",
+     "next": "2k7r",
+     "flag": "know_raisins"
+    },
+    {
+     "match": "\\bgateau",
+     "next": "2k7g"
+    },
+    {
+     "match": "\\b(pain|pains|baguettes?|croissants?|tartes?)\\b",
+     "next": "2k7p"
+    },
+    {
+     "match": "\\b(the|cafe|eau|lait|soupe|vin|biere)\\b",
+     "next": "2k7d"
+    },
+    {
+     "match": "\\b(aide|aider|secours|secret|question|parler|savoir|ami|amie|amour|entrer)\\b",
+     "next": "2k7h",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You asked for something she doesn't sell"
+    },
+    {
+     "match": "\\b(desolee?|pardon)\\b",
+     "next": "2k7s",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You apologised to a shutter"
+    },
+    {
+     "match": "\\b(sais|comprends?) pas\\b|\\bcomprends?\\b",
+     "next": "2k7u"
+    },
+    {
+     "match": "\\b(un|une|des|le|la|les|mon|ma)\\b.*[a-z]{3}",
+     "next": "2k7x"
+    },
+    {
+     "match": "\\b(voudrais|veux|voudrai|aime|aimerais)\\b",
+     "next": "2k7w",
+     "retry": true
+    },
+    {
+     "match": "\\b(bonjour|bonsoir|salut)\\b",
+     "next": "2k7b",
+     "retry": true
+    },
+    {
+     "match": "",
+     "next": "2k7q",
+     "retry": true
+    }
+   ]
+  },
+  "2k7m": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Un champignon ? C'est une boulangerie. Pas une forêt.",
+   "en": "A mushroom? This is a bakery. Not a forest.",
+   "next": "2k8"
+  },
+  "2k7n": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Vous ne voulez rien ? Alors, pourquoi vous êtes là ?",
+   "en": "You don't want anything? Then why are you here?",
+   "next": "2k8"
+  },
+  "2k7two": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Deux brioches. Sans raisins. Oui. C'est bien jeudi.",
+   "en": "Two brioches. No raisins. Yes. It really is Thursday.",
+   "next": "2k7two2",
+   "flag": "know_raisins"
+  },
+  "2k7two2": {
+   "narr": "She sounds almost relieved. You look clever, and say nothing.",
+   "next": "2k8"
+  },
+  "2k7one": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Une brioche ? Une ?",
+   "en": "One brioche? One?",
+   "next": "2k7one2"
+  },
+  "2k7one2": {
+   "narr": "Small. Round. Warm. You could kiss her. But something about the number seems to bother her.",
+   "next": "2k8"
+  },
+  "2k7r": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Des raisins ? Vous ?! Vous n'aimez pas les raisins !",
+   "en": "Raisins? You?! You don't like raisins!",
+   "next": "2k8"
+  },
+  "2k7g": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Vous avez un gâteau. Là. Il est très grand.",
+   "en": "You have a cake. There. It's very big.",
+   "next": "2k7g2"
+  },
+  "2k7g2": {
+   "say": "volet",
+   "face": "closed",
+   "fr": "Pardon pour le gâteau.",
+   "en": "Sorry about the cake.",
+   "next": "2k8"
+  },
+  "2k7p": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Ah, ça, oui ! J'ai du pain.",
+   "en": "Ah, that, yes! I have bread.",
+   "next": "2k8"
+  },
+  "2k7d": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Non. J'ai du pain. J'ai des brioches. Voilà.",
+   "en": "No. I have bread. I have brioches. That's it.",
+   "next": "2k8",
+   "flag": "know_brioche"
+  },
+  "2k7h": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Ça ? Je n'ai pas ça ici. Personne n'a ça ici.",
+   "en": "That? I don't have that here. Nobody has that here.",
+   "next": "2k7h2"
+  },
+  "2k7h2": {
+   "narr": "The eyes look at you for a while. They aren't as angry as they were.",
+   "next": "2k8"
+  },
+  "2k7s": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Pardon ? Vous avez dit… pardon ?",
+   "en": "Sorry? You said… sorry?",
+   "next": "2k8"
+  },
+  "2k7u": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Vous ne savez pas ? Mais vous savez toujours ! Vous criez toujours !",
+   "en": "You don't know? But you always know! You always shout!",
+   "next": "2k8"
+  },
+  "2k7x": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Euh… non. C'est une boulangerie, Mademoiselle. J'ai du pain.",
+   "en": "Er… no. This is a bakery, Miss. I have bread.",
+   "next": "2k8"
+  },
+  "2k7w": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Oui, mais… quoi ? Vous voulez quoi ?",
+   "en": "Yes, but… what? What do you want?",
+   "next": "2k6"
+  },
+  "2k7b": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Oui. Bonjour. Vous voulez quoi ?",
+   "en": "Yes. Hello. What do you want?",
+   "next": "2k6"
+  },
+  "2k7q": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Pardon ? Vous voulez quoi ? Un pain ?",
+   "en": "Sorry? What do you want? A loaf?",
+   "next": "2k6"
+  },
+  "2k6z": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Oh là là. Elle a de la fièvre. Bon, j'ouvre.",
+   "en": "Oh dear. She has a fever. Right, I'm opening up.",
+   "next": "2k8"
+  },
+  "2k8": {
+   "narr": "The shutter opens the rest of the way. Behind it is a large woman with flour up to her elbows and a rolling pin. She puts the rolling pin down. She doesn't put it far.",
+   "next": "2k9",
+   "set": {
+    "bakery": true
+   },
+   "flag": "k_open"
+  },
+  "2k9": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Je suis Madame Fournier. Vous savez bien. Dix ans, tous les jeudis.",
+   "en": "I'm Madame Fournier. As you know. Ten years, every Thursday.",
+   "next": "2k10"
+  },
+  "2k10": {
+   "if": "mushroom",
+   "then": "2k10m",
+   "else": "2k11"
+  },
+  "2k10m": {
+   "say": "boulangere",
+   "face": "flustered",
+   "fr": "Et… c'est vrai ? Vous avez une maison dans un champignon ?",
+   "en": "And… is it true? You have a house in a mushroom?",
+   "next": "2k10mc"
+  },
+  "2k10mc": {
+   "choice": [
+    {
+     "fr": "Oui. Elle est très petite.",
+     "en": "Yes. It's very small.",
+     "next": "2k10y",
+     "flag": "mushroom_yes",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You have a very small house in a mushroom"
+    },
+    {
+     "fr": "Non ! J'ai une maison normale !",
+     "en": "No! I have a normal house!",
+     "next": "2k10n",
+     "flag": "mushroom_no"
+    }
+   ]
+  },
+  "2k10y": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "Oh ! Avec une porte ?",
+   "en": "Oh! With a door?",
+   "next": "2k10y2"
+  },
+  "2k10y2": {
+   "narr": "By next week there will be a bun shaped like it.",
+   "next": "2k11"
+  },
+  "2k10n": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Oui, oui. Bien sûr.",
+   "en": "Yes, yes. Of course.",
+   "next": "2k10n2"
+  },
+  "2k10n2": {
+   "narr": "She winks. There's nothing you can do. You live in a mushroom now.",
+   "next": "2k11"
+  },
+  "2k11": {
+   "if": "cruel_margot",
+   "then": "2k11c",
+   "else": "2k12"
+  },
+  "2k11c": {
+   "say": "boulangere",
+   "face": "angry",
+   "fr": "Margot a mal au doigt. Vous savez pourquoi.",
+   "en": "Margot's finger hurts. You know why.",
+   "next": "2k11c2"
+  },
+  "2k11c2": {
+   "narr": "News travels fast. The bad news seems to take a horse.",
+   "next": "2kh"
+  },
+  "2k12": {
+   "if": "sorry_margot",
+   "then": "2k12s",
+   "else": "2kh"
+  },
+  "2k12s": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Margot dit que vous êtes désolée. Je ne comprends pas. Personne ne comprend.",
+   "en": "Margot says that you're sorry. I don't understand. Nobody understands.",
+   "next": "2kh"
+  },
+  "2kh": {
+   "hub": "boulangere",
+   "face": "neutral",
+   "prompt": "Madame Fournier has flour to the elbows, and she's keeping an eye on your hands.",
+   "choice": [
+    {
+     "fr": "Je voudrais une brioche, s'il vous plaît.",
+     "en": "I'd like a brioche, please.",
+     "next": "2k_une",
+     "when": {
+      "flag": "know_brioche",
+      "noflag": [
+       "b_une",
+       "b_deux"
+      ]
+     },
+     "flag": [
+      "b_une",
+      "know_brioche"
+     ],
+     "clue": "brioche"
+    },
+    {
+     "fr": "Je voudrais deux brioches, s'il vous plaît.",
+     "en": "I'd like two brioches, please.",
+     "next": "2k_deux",
+     "when": {
+      "flag": "know_two",
+      "noflag": [
+       "b_deux"
+      ]
+     },
+     "flag": "b_deux",
+     "unflag": [
+      "b_une"
+     ],
+     "clue": "brioche"
+    },
+    {
+     "fr": "Je voudrais un pain, s'il vous plaît.",
+     "en": "I'd like a loaf, please.",
+     "next": "2k_pain",
+     "hide": "b_pain",
+     "flag": "b_pain"
+    },
+    {
+     "fr": "Vous avez quoi, aujourd'hui ?",
+     "en": "What do you have today?",
+     "next": "2k_quoi",
+     "when": {
+      "noflag": [
+       "know_brioche"
+      ]
+     },
+     "flag": "know_brioche"
+    },
+    {
+     "fr": "Et moi ? J'ai quoi, le jeudi ?",
+     "en": "And me? What do I have on Thursdays?",
+     "next": "2k_j",
+     "hide": "k_told"
+    },
+    {
+     "fr": "C'est une belle fête.",
+     "en": "It's a lovely party.",
+     "next": "2k_fete",
+     "hide": "k_fete",
+     "flag": "k_fete",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You were very polite about the party"
+    },
+    {
+     "fr": "C'est quoi, ce papier ?",
+     "en": "What's that piece of paper?",
+     "next": "2k_mot",
+     "when": {
+      "flag": "k_told",
+      "noclue": "mot"
+     }
+    },
+    {
+     "fr": "Au revoir, Madame.",
+     "en": "Goodbye, Madame.",
+     "next": "2k_bye"
+    }
+   ]
+  },
+  "2k_une": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Une ? Une seule ?",
+   "en": "One? Only one?",
+   "next": "2k_une2"
+  },
+  "2k_une2": {
+   "narr": "She looks past you at the bench, then gives you a single brioche, as if you'd asked her for half a shoe. It's small. It's round. It's warm.",
+   "next": "@back"
+  },
+  "2k_deux": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "Deux brioches. Sans raisins. Voilà, comme toujours.",
+   "en": "Two brioches. No raisins. There, as always.",
+   "next": "2k_deux2",
+   "flag": "know_raisins"
+  },
+  "2k_deux2": {
+   "narr": "They're small and round and warm, and one fits exactly in the palm of a hand.",
+   "next": "@back"
+  },
+  "2k_pain": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Un pain ? Vous ? Bon. Voilà.",
+   "en": "A loaf? You? All right. Here.",
+   "next": "2k_pain2"
+  },
+  "2k_pain2": {
+   "narr": "It's the size of a baby. It isn't what you'd call a secret.",
+   "next": "@back"
+  },
+  "2k_quoi": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "J'ai du pain. J'ai des brioches. J'ai une tarte, mais elle est pour moi.",
+   "en": "I have bread. I have brioches. I have a tart, but it's mine.",
+   "next": "@back"
+  },
+  "2k_j": {
+   "if": {
+    "op": [
+     "boulangere",
+     0
+    ],
+    "ge": true
+   },
+   "then": "2k_j1",
+   "else": "2k_jno"
+  },
+  "2k_jno": {
+   "say": "boulangere",
+   "face": "angry",
+   "fr": "Vous savez très bien.",
+   "en": "You know perfectly well.",
+   "next": "2k_jno2"
+  },
+  "2k_jno2": {
+   "narr": "She folds her arms. A bit of kindness might unfold them. So might somebody younger, who can't keep a secret.",
+   "next": "@back"
+  },
+  "2k_j1": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Vous ? Deux brioches. Toujours deux. Et pas de raisins !",
+   "en": "You? Two brioches. Always two. And no raisins!",
+   "next": "2k_j2",
+   "flag": [
+    "know_two",
+    "know_raisins",
+    "know_brioche",
+    "k_told"
+   ]
+  },
+  "2k_j2": {
+   "say": "boulangere",
+   "face": "hurt",
+   "fr": "Vous avez une brioche, là, sur le banc. Toute seule. Et l'autre brioche reste là.",
+   "en": "You have one brioche, there, on the bench. All alone. And the other brioche stays there.",
+   "next": "2k_j3"
+  },
+  "2k_j3": {
+   "narr": "So she bought two, ate one and wasted the other. Greedy *and* careless. Behind Madame Fournier, a piece of paper is pinned to the wall. It has your initial on it.",
+   "next": "@back"
+  },
+  "2k_fete": {
+   "say": "boulangere",
+   "face": "flustered",
+   "fr": "La fête ? Quelle fête ?",
+   "en": "The party? What party?",
+   "next": "2k_fete2"
+  },
+  "2k_fete2": {
+   "narr": "A string of paper flags blows gently across her face.",
+   "next": "2k_fete3"
+  },
+  "2k_fete3": {
+   "say": "boulangere",
+   "face": "flustered",
+   "fr": "Ah. Ça. C'est… l'anniversaire du bouc.",
+   "en": "Ah. That. It's… the goat's birthday.",
+   "next": "@back"
+  },
+  "2k_mot": {
+   "say": "boulangere",
+   "face": "scared",
+   "fr": "Ça ? C'est… c'est votre papier. Avec beaucoup d'argent.",
+   "en": "That? It's… it's your piece of paper. With a lot of money.",
+   "next": "2k_doc"
+  },
+  "2k_doc": {
+   "letter": [
+    "Une brioche",
+    "pour Monsieur Biscuit,",
+    "tous les jeudis.",
+    "Merci.",
+    "S."
+   ],
+   "paper": "old",
+   "fr": "Une brioche pour Monsieur Biscuit, tous les jeudis. Merci.",
+   "en": "One brioche for Monsieur Biscuit, every Thursday. Thank you. S.",
+   "next": "2k_mot2"
+  },
+  "2k_mot2": {
+   "say": "boulangere",
+   "face": "hurt",
+   "fr": "Il y a de l'argent pour un an. Et vous avez dit « merci ». À moi ! J'ai eu peur.",
+   "en": "There's money for a year. And you said « thank you ». To me! I was frightened.",
+   "next": "2k_mot3"
+  },
+  "2k_mot3": {
+   "narr": "A year of buns, paid for in advance, for somebody called Biscuit. It must be some kind of code.",
+   "next": "2k_motc"
+  },
+  "2k_motc": {
+   "choice": [
+    {
+     "fr": "Je prends le papier.",
+     "en": "I take the piece of paper.",
+     "next": "2k_motp",
+     "act": true,
+     "flag": "took_mot",
+     "clue": "mot"
+    },
+    {
+     "fr": "C'est à vous, Madame.",
+     "en": "It's yours, Madame.",
+     "next": "2k_motl",
+     "flag": "left_mot",
+     "clue": "mot",
+     "opinion": {
+      "boulangere": 1
+     },
+     "why": "You let her keep the paper"
+    }
+   ]
+  },
+  "2k_motp": {
+   "narr": "She lets you unpin it, but she watches it all the way into your sleeve.",
+   "next": "@back"
+  },
+  "2k_motl": {
+   "say": "boulangere",
+   "face": "flustered",
+   "fr": "Oui. C'est le seul « merci » de Séverine. Je le garde.",
+   "en": "Yes. It's Séverine's only « thank you ». I'm keeping it.",
+   "next": "2k_motl2"
+  },
+  "2k_motl2": {
+   "narr": "She remembers who she's talking to, and turns the colour of jam.",
+   "next": "@back"
+  },
+  "2k_bye": {
+   "if": {
+    "any": [
+     "b_une",
+     "b_deux",
+     "b_pain"
+    ]
+   },
+   "then": "2k_bye1",
+   "else": "2k_bye0"
+  },
+  "2k_bye0": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Au revoir ! Et vous n'avez rien ?",
+   "en": "Goodbye! And you've got nothing?",
+   "next": "@walk"
+  },
+  "2k_bye1": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Au revoir, Mademoiselle. Attention au bouc.",
+   "en": "Goodbye, Miss. Mind the goat.",
+   "next": "@walk"
+  },
+  "nothing_k": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Oui, oui. Et avec ça, un pain ?",
+   "en": "Yes, yes. And a loaf to go with that?",
+   "next": "@back"
+  },
+  "2k_ruban": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Un ruban noir ? Monsieur Adrien a beaucoup de ruban noir. Trop court. Trop long…",
+   "en": "A black ribbon? Monsieur Adrien has a lot of black ribbon. Too short. Too long…",
+   "next": "@back"
+  },
+  "2k_morceau": {
+   "say": "boulangere",
+   "face": "scared",
+   "fr": "Une tasse cassée ! C'est sept ans de… non, ça, c'est le miroir.",
+   "en": "A broken cup! That's seven years of… no, that's mirrors.",
+   "next": "@back"
+  },
+  "2k_journal": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "La Pie ! Tout est vrai dans La Pie. Enfin… vous êtes vivante. Presque tout.",
+   "en": "The Magpie! Everything in The Magpie is true. Well… you're alive. Almost everything.",
+   "next": "@back"
+  },
+  "2k_carte": {
+   "say": "boulangere",
+   "face": "angry",
+   "fr": "Ce n'est pas mon gâteau ! Moi, j'ai du bon beurre !",
+   "en": "That's not my cake! I have good butter!",
+   "next": "2k_carte2"
+  },
+  "2k_carte2": {
+   "narr": "So the village baker didn't bake the village cake. She's clearly been waiting all morning for someone to ask.",
+   "next": "@back",
+   "flag": "cake_not_hers"
+  },
+  "2k_page2": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "Oh, le pauvre « A. » ! Tout le monde sait qui c'est.",
+   "en": "Oh, poor « A. »! Everybody knows who it is.",
+   "next": "2k_page2b"
+  },
+  "2k_page2b": {
+   "narr": "You don't. You nod sadly, as if you did.",
+   "next": "@back"
+  },
+  "2k_chapeau": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "Oh ! Un chapeau bleu ! Mademoiselle Isaure a le même bleu.",
+   "en": "Oh! A blue hat! Miss Isaure has the same blue.",
+   "next": "@back"
+  },
+  "2k_brioche": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "C'est une brioche. C'est à vous. Mangez !",
+   "en": "It's a brioche. It's yours. Eat!",
+   "next": "@back"
+  },
+  "2k_qmort": {
+   "say": "boulangere",
+   "face": "flustered",
+   "fr": "Euh… un homme. Mardi soir. « Elle est morte ! » Et mercredi, pas de Séverine !",
+   "en": "Er… a man. Tuesday evening. « She's dead! » And on Wednesday, no Séverine!",
+   "next": "2k_qmort2",
+   "flag": "told_tuesday"
+  },
+  "2k_qmort2": {
+   "narr": "You woke up on Wednesday. You suppose somebody was being well organised.",
+   "next": "@back"
+  },
+  "2k_qpie": {
+   "say": "boulangere",
+   "face": "happy",
+   "fr": "Personne ne sait ! Mais il est drôle. Ou elle.",
+   "en": "Nobody knows! But he's funny. Or she is.",
+   "next": "@back"
+  },
+  "2k_qgentil": {
+   "say": "boulangere",
+   "face": "hurt",
+   "fr": "Séverine ? Gentille ? Non !",
+   "en": "Séverine? Kind? No!",
+   "next": "2k_qgentil2"
+  },
+  "2k_qgentil2": {
+   "narr": "She says it at once. Then she looks at the wall, and says nothing for a moment, and wipes a counter that's already clean.",
+   "next": "@back"
+  },
+  "2k_qpart": {
+   "say": "boulangere",
+   "face": "neutral",
+   "fr": "Vous partez ? Où ? Et les brioches ?",
+   "en": "You're leaving? Where? And the brioches?",
+   "next": "@back"
+  },
+  "2k_qgateau": {
+   "say": "boulangere",
+   "face": "angry",
+   "fr": "Pas moi ! Il est arrivé mardi, dans une boîte. Mardi !",
+   "en": "Not me! It arrived on Tuesday, in a box. Tuesday!",
+   "next": "2k_carte2",
+   "flag": "told_tuesday"
+  },
+  "2o1": {
+   "narr": "The blue shutter is open by exactly one eye. It's quite low down.",
+   "next": "2o2",
+   "flag": "o_knock"
+  },
+  "2o2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Vous êtes un fantôme ?",
+   "en": "Are you a ghost?",
+   "next": "2o3"
+  },
+  "2o3": {
+   "choice": [
+    {
+     "fr": "Oui. Bouh !",
+     "en": "Yes. Boo!",
+     "next": "2o4a",
+     "flag": "ghost",
+     "opinion": {
+      "colin": 2
+     },
+     "why": "You were an excellent ghost"
+    },
+    {
+     "fr": "Non. J'ai un nez. Il est froid.",
+     "en": "No. I have a nose. It's cold.",
+     "next": "2o4b",
+     "opinion": {
+      "colin": 1
+     },
+     "why": "You have a nose"
+    },
+    {
+     "fr": "Oui. Et j'ai très faim.",
+     "en": "Yes. And I'm very hungry.",
+     "next": "2o4c",
+     "flag": "scared_colin",
+     "suspicion": -1,
+     "swhy": "You told a child you might eat him"
+    }
+   ]
+  },
+  "2o4a": {
+   "narr": "There's a scream of pure joy, and a thump, and then the eye is back.",
+   "next": "2o4a2"
+  },
+  "2o4a2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Encore ! Encore !",
+   "en": "Again! Again!",
+   "next": "2o5"
+  },
+  "2o4b": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Les fantômes n'ont pas de nez ?",
+   "en": "Don't ghosts have noses?",
+   "next": "2o4b2"
+  },
+  "2o4b2": {
+   "narr": "You have no idea. You say « non » with great authority.",
+   "next": "2o5"
+  },
+  "2o4c": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "J'ai une sœur ! Elle est grande ! Mangez ma sœur !",
+   "en": "I have a sister! She's big! Eat my sister!",
+   "next": "2o5"
+  },
+  "2o5": {
+   "narr": "The shutter bangs open. It's a boy with no front teeth and a wooden sword. There's jam on both of them.",
+   "next": "2o6",
+   "set": {
+    "blue": true
+   },
+   "flag": "o_open"
+  },
+  "2o6": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Moi, c'est Colin. J'ai sept ans. Et vous ?",
+   "en": "I'm Colin. I'm seven. And you?",
+   "next": "2o7"
+  },
+  "2o7": {
+   "choice": [
+    {
+     "fr": "J'ai cent ans.",
+     "en": "I'm a hundred.",
+     "next": "2o7a",
+     "flag": "cent_ans"
+    },
+    {
+     "fr": "Tu as sept ans ? C'est vieux !",
+     "en": "You're seven? That's old!",
+     "next": "2o7b",
+     "opinion": {
+      "colin": 1
+     },
+     "why": "You said he was old"
+    },
+    {
+     "fr": "Ce n'est pas ton problème.",
+     "en": "It's none of your business.",
+     "next": "2o7c",
+     "opinion": {
+      "colin": -1
+     },
+     "why": "« Ce n'est pas ton problème »"
+    }
+   ]
+  },
+  "2o7a": {
+   "say": "colin",
+   "face": "flustered",
+   "fr": "Oui, je vois.",
+   "en": "Yes, I can see that.",
+   "next": "2oh"
+  },
+  "2o7b": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Oui ! J'ai une épée !",
+   "en": "Yes! I have a sword!",
+   "next": "2oh"
+  },
+  "2o7c": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Vous avez l'âge de Maman. Elle dit ça aussi.",
+   "en": "You're Mum's age. She says that too.",
+   "next": "2oh"
+  },
+  "2oh": {
+   "hub": "colin",
+   "face": "neutral",
+   "prompt": "Colin has his elbows on the windowsill. You can say « tu » to him. He's seven.",
+   "choice": [
+    {
+     "fr": "J'ai quoi dans la main, le jeudi ?",
+     "en": "What do I have in my hand on Thursdays?",
+     "next": "2o_j",
+     "hide": "colin_told"
+    },
+    {
+     "fr": "Voilà du gâteau.",
+     "en": "Here's some cake.",
+     "next": "2o_cake",
+     "when": {
+      "flag": "have_cake"
+     },
+     "unflag": [
+      "have_cake"
+     ],
+     "flag": "gave_cake",
+     "opinion": {
+      "colin": 2
+     },
+     "why": "You brought him cake"
+    },
+    {
+     "fr": "Tu as peur de moi ?",
+     "en": "Are you scared of me?",
+     "next": "2o_peur",
+     "hide": "o_peur",
+     "flag": "o_peur"
+    },
+    {
+     "fr": "Au revoir, Colin.",
+     "en": "Goodbye, Colin.",
+     "next": "2o_bye"
+    }
+   ]
+  },
+  "2o_j": {
+   "if": "gave_cake",
+   "then": "2o_t1",
+   "else": "2o_j1"
+  },
+  "2o_j1": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Ah ! J'ai un secret ! Vous avez du gâteau ?",
+   "en": "Ah! I have a secret! Do you have any cake?",
+   "next": "2o_j2",
+   "flag": "colin_wants"
+  },
+  "2o_j2": {
+   "narr": "He looks past you at the table in the square. He's seven, and he's already a better negotiator than you are.",
+   "next": "@back"
+  },
+  "2o_cake": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Du gâteau ! Le gâteau de la mort !",
+   "en": "Cake! The cake of death!",
+   "next": "2o_cake2"
+  },
+  "2o_cake2": {
+   "if": "colin_told",
+   "then": "2o_more",
+   "else": "2o_t1"
+  },
+  "2o_more": {
+   "narr": "It's gone in three bites. He looks at the table, then at you, and raises one eyebrow like a banker.",
+   "next": "@back"
+  },
+  "2o_t1": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Le jeudi, vous avez deux brioches ! Et vous criez : « PAS DE RAISINS ! »",
+   "en": "On Thursdays you have two brioches! And you shout: « NO RAISINS! »",
+   "next": "2o_t2",
+   "flag": [
+    "know_two",
+    "know_raisins",
+    "know_brioche",
+    "colin_told"
+   ]
+  },
+  "2o_t2": {
+   "narr": "It's a very good impression. It has your eyebrows and everything.",
+   "next": "2o_t3"
+  },
+  "2o_t3": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Une brioche pour vous. Et une pour… personne. Alors, Monsieur Biscuit a la brioche.",
+   "en": "One brioche for you. And one for… nobody. So Monsieur Biscuit has the brioche.",
+   "next": "@back"
+  },
+  "2o_peur": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Maman, oui. Moi, non. Vous avez des yeux de dragon. C'est bien.",
+   "en": "Mum is. I'm not. You have dragon's eyes. It's good.",
+   "next": "2o_peur2"
+  },
+  "2o_peur2": {
+   "narr": "It's the nicest thing anyone's said about your face since you got it.",
+   "next": "@back"
+  },
+  "2o_bye": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Au revoir, le fantôme !",
+   "en": "Goodbye, ghost!",
+   "next": "@walk"
+  },
+  "nothing_o": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "C'est bien. Vous avez du gâteau ?",
+   "en": "That's nice. Do you have any cake?",
+   "next": "@back"
+  },
+  "2o_morceau": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Il y a du sang ? Oh. Non. C'est marron.",
+   "en": "Is there blood? Oh. No. It's brown.",
+   "next": "@back"
+  },
+  "2o_carte": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "C'est la dame du gâteau ! La voiture est noire. Elle arrive mardi, la nuit !",
+   "en": "It's the cake lady! The carriage is black. It comes on Tuesday, at night!",
+   "next": "2o_carte2",
+   "flag": "told_tuesday"
+  },
+  "2o_carte2": {
+   "narr": "You ask what the lady looked like. He points at the card again, patiently, as though you were the one with no front teeth.",
+   "next": "@back"
+  },
+  "2o_lire": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Je ne sais pas lire. J'ai sept ans et une épée.",
+   "en": "I can't read. I'm seven and I have a sword.",
+   "next": "@back"
+  },
+  "2o_chapeau": {
+   "say": "colin",
+   "face": "happy",
+   "fr": "Monsieur Biscuit voudrait ce chapeau aussi.",
+   "en": "Monsieur Biscuit would like that hat too.",
+   "next": "@back"
+  },
+  "2o_qmort": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Tout le monde. J'ai un tambour pour la fête !",
+   "en": "Everybody. I have a drum for the party!",
+   "next": "@back"
+  },
+  "2o_qgentil": {
+   "say": "colin",
+   "face": "neutral",
+   "fr": "Avec Monsieur Biscuit, oui.",
+   "en": "To Monsieur Biscuit, yes.",
+   "next": "@back"
+  },
+  "2banc": {
+   "narr": "There's a hollow worn in one side of the seat. The other side looks brand new.",
+   "next": "@walk"
+  },
+  "2t1c": {
+   "narr": "It isn't a greetings card. It's a playing card, stuck upright in the icing: the queen of spades.",
+   "next": "2t_doc"
+  },
+  "2t_doc": {
+   "letter": [
+    "D ♠",
+    "Toutes mes",
+    "condoléances."
+   ],
+   "paper": "card",
+   "fr": "Toutes mes condoléances.",
+   "en": "With my deepest sympathy.",
+   "next": "2t2"
+  },
+  "2t2": {
+   "narr": "There's no name. The handwriting is lovely, and the whole thing smells very faintly of violets.",
+   "next": "2t3"
+  },
+  "2t3": {
+   "choice": [
+    {
+     "fr": "Je prends la carte.",
+     "en": "I take the card.",
+     "next": "2t4",
+     "act": true,
+     "flag": "took_carte",
+     "clue": "carte"
+    },
+    {
+     "fr": "Je laisse la carte.",
+     "en": "I leave the card.",
+     "next": "2t5",
+     "act": true,
+     "flag": "left_carte",
+     "clue": "carte"
+    }
+   ]
+  },
+  "2t4": {
+   "narr": "You wipe the icing off on the tablecloth. The queen has a small, patient smile.",
+   "next": "2tc"
+  },
+  "2t5": {
+   "narr": "You leave her where she is, up to her knees in sugar, smiling.",
+   "next": "2tc"
+  },
+  "2tc": {
+   "choice": [
+    {
+     "fr": "Je prends du gâteau.",
+     "en": "I take some cake.",
+     "next": "2tc1",
+     "act": true,
+     "flag": "have_cake",
+     "hide": "have_cake"
+    },
+    {
+     "fr": "Je mange du gâteau.",
+     "en": "I eat some cake.",
+     "next": "2tc2",
+     "act": true,
+     "flag": "ate_cake",
+     "hide": "ate_cake"
+    },
+    {
+     "fr": "Je laisse le gâteau.",
+     "en": "I leave the cake.",
+     "next": "@walk",
+     "act": true
+    }
+   ],
+   "prompt": "It's half eaten already. They couldn't wait."
+  },
+  "2tc1": {
+   "narr": "You wrap a slice in your handkerchief. It says « Adi ».",
+   "next": "@walk"
+  },
+  "2tc2": {
+   "narr": "« Ne mangez rien », said Margot. You remember this with your mouth full. You stand very still and wait to die. You don't. It's lemon. It's the best cake you've ever eaten, which is annoying.",
+   "next": "@walk"
+  },
+  "2d_doc": {
+   "letter": [
+    "Mes amis !",
+    "Séverine a… ▒▒▒▒▒",
+    "Elle a… ▒▒▒▒ ▒▒▒",
+    "Elle a de beaux cheveux.",
+    "Voilà. Mangez !"
+   ],
+   "paper": "old",
+   "fr": "Mes amis ! Séverine a… Elle a… Elle a de beaux cheveux. Voilà. Mangez !",
+   "en": "My friends! Séverine has… [crossed out]. She has… [crossed out]. She has beautiful hair. There. Eat!",
+   "next": "2d2"
+  },
+  "2d2": {
+   "narr": "It's the speech for your funeral. There are nine crossings-out before he gets to the hair.",
+   "next": "@walk",
+   "flag": "read_speech"
+  },
+  "2p_doc": {
+   "letter": [
+    "LA PIE",
+    "Page deux : l'amour",
+    "« Elle rit de moi.",
+    "J'attends. C'est bête ? »",
+    "A., triste",
+    "Cher A. : oui."
+   ],
+   "paper": "news",
+   "fr": "La Pie. Page deux : l'amour. « Elle rit de moi. J'attends. C'est bête ? » A., triste. Cher A. : oui.",
+   "en": "THE MAGPIE. Page two: love. « She laughs at me. I'm waiting. Is it stupid? » A., sad. Dear A.: yes.",
+   "next": "2p2"
+  },
+  "2p2": {
+   "narr": "The poor man. You wonder who he is. You hope somebody is being nice to him.",
+   "next": "2p3"
+  },
+  "2p3": {
+   "choice": [
+    {
+     "fr": "Je prends la page.",
+     "en": "I take the page.",
+     "next": "2p4",
+     "act": true,
+     "flag": "took_page2",
+     "clue": "page2"
+    },
+    {
+     "fr": "Je laisse la page.",
+     "en": "I leave the page.",
+     "next": "2p5",
+     "act": true,
+     "flag": "left_page2",
+     "clue": "page2"
+    }
+   ]
+  },
+  "2p4": {
+   "narr": "The drawing pin pings off into the snow. A shutter goes « tss ».",
+   "next": "@walk"
+  },
+  "2p5": {
+   "narr": "Somebody has drawn a small heart next to « A. ». Somebody else has drawn a small donkey.",
+   "next": "@walk"
+  },
+  "2g1": {
+   "narr": "The goat has been staring at your hat for some time. He has the yellow, sideways eyes of a retired judge.",
+   "next": "2g2",
+   "set": {
+    "player": [
+     6,
+     8
+    ]
+   }
+  },
+  "2g2": {
+   "say": "bouc",
+   "face": "neutral",
+   "fr": "Mêêê.",
+   "en": "Maaa.",
+   "next": "2g3"
+  },
+  "2g3": {
+   "choice": [
+    {
+     "fr": "Bonjour, la chèvre.",
+     "en": "Hello, goat. (a female goat)",
+     "next": "2g4a",
+     "opinion": {
+      "bouc": -1
+     },
+     "why": "You called him « la chèvre »"
+    },
+    {
+     "fr": "Bonjour, Monsieur.",
+     "en": "Hello, sir.",
+     "next": "2g4b",
+     "opinion": {
+      "bouc": 1
+     },
+     "why": "You called him « Monsieur »"
+    },
+    {
+     "fr": "Au secours, un bouc !",
+     "en": "Help, a billy goat!",
+     "next": "2g4c"
+    }
+   ]
+  },
+  "2g4a": {
+   "say": "bouc",
+   "face": "angry",
+   "fr": "MÊÊÊ !",
+   "en": "MAAA!",
+   "next": "2g4a2"
+  },
+  "2g4a2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Ce n'est pas UNE chèvre, Mademoiselle ! C'est UN bouc !",
+   "en": "That's not a she-goat, Miss! It's a he-goat!",
+   "next": "2g5"
+  },
+  "2g4b": {
+   "say": "bouc",
+   "face": "happy",
+   "fr": "Mêêê.",
+   "en": "Maaa.",
+   "next": "2g5"
+  },
+  "2g4c": {
+   "narr": "Nobody comes to help. One or two shutters open slightly wider, for the view.",
+   "next": "2g5"
+  },
+  "2g5": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "C'est Monsieur Biscuit !",
+   "en": "That's Monsieur Biscuit!",
+   "next": "2g6"
+  },
+  "2g6": {
+   "if": {
+    "any": [
+     "b_une",
+     "b_deux",
+     "b_pain"
+    ]
+   },
+   "then": "2g7",
+   "else": "2g7n"
+  },
+  "2g7n": {
+   "narr": "So Biscuit is a goat. He sniffs your empty hands, front and back, and sighs exactly like your old maths teacher.",
+   "next": "2g9"
+  },
+  "2g7": {
+   "narr": "So Biscuit is a goat. He looks at the paper bag. He looks at the bench. Then he goes and stands next to it, like someone with a reservation.",
+   "next": "2g8"
+  },
+  "2g8": {
+   "choice": [
+    {
+     "fr": "Voilà une brioche, Monsieur.",
+     "en": "Here's a brioche, sir.",
+     "next": "2g8a",
+     "when": {
+      "flag": "b_deux"
+     },
+     "unflag": [
+      "b_deux"
+     ],
+     "flag": [
+      "b_une",
+      "gave_goat"
+     ],
+     "opinion": {
+      "bouc": 2
+     },
+     "why": "He got his Thursday brioche"
+    },
+    {
+     "fr": "Voilà ma brioche, Monsieur.",
+     "en": "Here's my brioche, sir.",
+     "next": "2g8b",
+     "when": {
+      "flag": "b_une"
+     },
+     "unflag": [
+      "b_une"
+     ],
+     "flag": "gave_goat",
+     "opinion": {
+      "bouc": 2
+     },
+     "why": "He got his Thursday brioche"
+    },
+    {
+     "fr": "Voilà du pain, Monsieur.",
+     "en": "Here's some bread, sir.",
+     "next": "2g8c",
+     "when": {
+      "flag": "b_pain"
+     },
+     "unflag": [
+      "b_pain"
+     ],
+     "opinion": {
+      "bouc": -1
+     },
+     "why": "It wasn't a brioche"
+    },
+    {
+     "fr": "Non ! C'est à moi !",
+     "en": "No! It's mine!",
+     "next": "2g8d",
+     "opinion": {
+      "bouc": -1
+     },
+     "why": "« C'est à moi ! »"
+    }
+   ],
+   "prompt": "He's waiting. What do you do?"
+  },
+  "2g8a": {
+   "narr": "He eats it in one go, quite politely. Then he looks at you and waits, as if there were usually more to it. As if this were the part where you sit down.",
+   "next": "2g9"
+  },
+  "2g8b": {
+   "narr": "He eats it in one go. Then he looks into the empty bag, and then at you, with real concern. Apparently you're supposed to have one too.",
+   "next": "2g9"
+  },
+  "2g8c": {
+   "narr": "He takes the whole loaf, walks it over to the hole by the church and drops it in.",
+   "next": "2g9"
+  },
+  "2g8d": {
+   "narr": "He stares at you for a very long time. You've been looked at like that once before, by a cash machine.",
+   "next": "2g9"
+  },
+  "2g9": {
+   "narr": "Then you get the feeling that someone else is watching. A young woman in a blue coat has stopped beside the well with a round box in her arms. She looks at the hat on your head, and her face falls.",
+   "next": "2g10",
+   "set": {
+    "isaure": [
+     2,
+     8
+    ]
+   }
+  },
+  "2g10": {
+   "say": "inconnue",
+   "face": "flustered",
+   "fr": "Ah. Pas encore.",
+   "en": "Ah. Not yet.",
+   "next": "2g11",
+   "flag": "heard_pas_encore"
+  },
+  "2g11": {
+   "narr": "She puts the box behind her back and studies the sky. You'd ask her what she means, but just then your head goes cold.",
+   "next": "2g12"
+  },
+  "2g12": {
+   "if": "hat_oiseau",
+   "then": "2g12o",
+   "else": "2g12b"
+  },
+  "2g12b": {
+   "if": "hat_fruits",
+   "then": "2g12f",
+   "else": "2g12n"
+  },
+  "2g12n": {
+   "narr": "Monsieur Biscuit has your hat. He begins at the brim and works inwards, like a man with a big plate and plenty of time.",
+   "next": "2g13",
+   "set": {
+    "hat": null,
+    "boucHat": "noir"
+   }
+  },
+  "2g12o": {
+   "narr": "Monsieur Biscuit has your hat. He begins with the bird. It looks no more surprised than before.",
+   "next": "2g13",
+   "set": {
+    "hat": null,
+    "boucHat": "oiseau"
+   }
+  },
+  "2g12f": {
+   "narr": "Monsieur Biscuit has your hat. The pineapple wasn't made of wax after all. He's delighted.",
+   "next": "2g13",
+   "set": {
+    "hat": null,
+    "boucHat": "fruits"
+   }
+  },
+  "2g13": {
+   "tiles": [
+    "C'est",
+    "mon",
+    "ma",
+    "un",
+    "une",
+    "chapeau",
+    "bouc",
+    "chèvre"
+   ],
+   "en": [
+    "it's",
+    "my (masculine)",
+    "my (feminine)",
+    "a (masculine)",
+    "a (feminine)",
+    "hat",
+    "billy goat",
+    "she-goat"
+   ],
+   "prompt": "Explain to Monsieur Biscuit whose hat it is.",
+   "rules": [
+    {
+     "match": "\\bmon chapeau",
+     "next": "2g14a",
+     "prod": [
+      "ce",
+      "mon",
+      "chapeau"
+     ]
+    },
+    {
+     "match": "\\bma chapeau",
+     "next": "2g14a"
+    },
+    {
+     "match": "\\b(mon|ma) bouc",
+     "next": "2g14b",
+     "flag": "my_goat",
+     "opinion": {
+      "bouc": 2
+     },
+     "why": "You told the whole village he was yours",
+     "means": "« mon » is « my ». You've just said that he's YOUR goat. In front of witnesses."
+    },
+    {
+     "match": "chèvre",
+     "next": "2g14c",
+     "opinion": {
+      "bouc": -1
+     },
+     "why": "« Chèvre », to his face",
+     "means": "« une chèvre » is a she-goat. Monsieur Biscuit is « un bouc »."
+    },
+    {
+     "match": "\\b(un|une) chapeau|^chapeau|c'est chapeau",
+     "next": "2g14d",
+     "means": "« un chapeau » is « a hat ». « MON chapeau » is « MY hat »."
+    },
+    {
+     "match": "bouc",
+     "next": "2g14e",
+     "means": "« C'est un bouc »: it's a goat. All true. For your hat: « C'est mon chapeau. »"
+    },
+    {
+     "match": "",
+     "next": "2g14f",
+     "means": "For next time: « C'est mon chapeau ! »"
+    }
+   ]
+  },
+  "2g14a": {
+   "narr": "He considers your claim. He swallows. It's *his* hat now.",
+   "next": "2g15"
+  },
+  "2g14b": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "C'est SON bouc ? Elle a un bouc ?!",
+   "en": "He's HER goat? She has a goat?!",
+   "next": "2g14b2"
+  },
+  "2g14b2": {
+   "narr": "You appear to have adopted a goat. He looks you up and down. He seems to be having second thoughts.",
+   "next": "2g15"
+  },
+  "2g14c": {
+   "say": "bouc",
+   "face": "angry",
+   "fr": "MÊÊÊ !",
+   "en": "MAAA!",
+   "next": "2g15"
+  },
+  "2g14d": {
+   "narr": "He knows it's a hat. He's eating it.",
+   "next": "2g15"
+  },
+  "2g14e": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Oui, Mademoiselle. C'est un bouc. Bravo.",
+   "en": "Yes, Miss. It's a goat. Well done.",
+   "next": "2g15"
+  },
+  "2g14f": {
+   "narr": "He chews, and thinks it over. He's the best listener you've met here.",
+   "next": "2g15"
+  },
+  "2g15": {
+   "speak": "C'est mon chapeau !",
+   "en": "It's my hat!",
+   "prompt": "Louder. Say it like someone with cheekbones.",
+   "next": "2g16"
+  },
+  "2g16": {
+   "narr": "You get hold of one side. He has the other. You pull. He pulls. Your shoes go out from under you, and you sit down in the snow with a thump, holding a piece of hat the size of a biscuit.",
+   "next": "2g17",
+   "clue": "reste"
+  },
+  "2g17": {
+   "narr": "The whole village is watching through the cracks. Séverine doesn't do this. Séverine has never once sat down by accident.",
+   "next": "2g18"
+  },
+  "2g18": {
+   "narr": "And somebody laughs. Out loud, in the daylight. It's a lovely laugh, and it stops halfway, as if it had walked into a door.",
+   "next": "2i1"
+  },
+  "2i1": {
+   "narr": "It's the young woman with the box. Fair hair, with snow in it. A blue coat. And now you know exactly who she is. You've played as her. Twice.",
+   "next": "2i2",
+   "set": {
+    "isaure": [
+     4,
+     8
+    ]
+   }
+  },
+  "2i2": {
+   "narr": "Isaure Bellamy, the heroine. In chapter one, Séverine pushes her into a fountain. There's nobody in this kingdom with better reasons to enjoy that cake.",
+   "next": "2i3"
+  },
+  "2i3": {
+   "narr": "She drops the box and runs straight at you.",
+   "next": "2i4"
+  },
+  "2i4": {
+   "choice": [
+    {
+     "fr": "Pardon pour la fontaine !",
+     "en": "Sorry about the fountain!",
+     "next": "2i5a",
+     "flag": "sorry_fountain",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You apologised for the fountain"
+    },
+    {
+     "fr": "Au secours !",
+     "en": "Help!",
+     "next": "2i5b"
+    },
+    {
+     "fr": "Je ferme les yeux.",
+     "en": "I close my eyes.",
+     "next": "2i5c",
+     "act": true
+    }
+   ],
+   "prompt": "She's three steps away. You're sitting in the snow. What do you do?"
+  },
+  "2i5a": {
+   "narr": "It isn't a punch. It takes you a moment to work out what it is. It's a hug. She's on her knees in the snow with both arms round you, laughing, and possibly also crying.",
+   "next": "2i5a2"
+  },
+  "2i5a2": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "La fontaine ? Quelle fois ?",
+   "en": "The fountain? Which time?",
+   "next": "2i5a3",
+   "flag": "which_time"
+  },
+  "2i5a3": {
+   "narr": "As far as you know, there was only the one.",
+   "next": "2i6"
+  },
+  "2i5b": {
+   "narr": "It isn't a punch. It takes you a moment to work out what it is. It's a hug. She's on her knees in the snow with both arms round you, and she's shaking.",
+   "next": "2i5b2"
+  },
+  "2i5b2": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Oui. Oui. J'arrive. Je suis là.",
+   "en": "Yes. Yes. I'm coming. I'm here.",
+   "next": "2i6"
+  },
+  "2i5c": {
+   "narr": "Nothing hits you. You open one eye. It's a hug. She's on her knees in the snow with both arms round you, and her cold nose is in your neck.",
+   "next": "2i6"
+  },
+  "2i6": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Vous êtes là. Vous êtes là. Vous êtes là.",
+   "en": "You're here. You're here. You're here.",
+   "next": "2i7"
+  },
+  "2i7": {
+   "narr": "Behind one of the shutters, somebody drops a plate.",
+   "next": "2i8"
+  },
+  "2i8": {
+   "choice": [
+    {
+     "fr": "Vous avez froid ?",
+     "en": "Are you cold?",
+     "next": "2i9a",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You asked if she was cold"
+    },
+    {
+     "fr": "Vous êtes folle ?",
+     "en": "Are you mad?",
+     "next": "2i9b"
+    },
+    {
+     "fr": "Lâchez-moi !",
+     "en": "Let go of me!",
+     "next": "2i9c",
+     "flag": "pushed_isaure",
+     "opinion": {
+      "isaure": -1
+     },
+     "why": "« Lâchez-moi ! »",
+     "suspicion": -1,
+     "swhy": "You pushed Isaure away, just as Séverine would"
+    },
+    {
+     "fr": "Je ne bouge pas.",
+     "en": "I don't move.",
+     "next": "2i9d",
+     "act": true,
+     "flag": "held_isaure",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You let her finish"
+    }
+   ]
+  },
+  "2i9a": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Moi ? Non. Non, j'ai chaud. J'ai très chaud.",
+   "en": "Me? No. No, I'm warm. I'm very warm.",
+   "next": "2i10"
+  },
+  "2i9b": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Un peu. Oui.",
+   "en": "A little. Yes.",
+   "next": "2i10"
+  },
+  "2i9c": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Oui. Pardon. Pardon.",
+   "en": "Yes. Sorry. Sorry.",
+   "next": "2i9c2"
+  },
+  "2i9c2": {
+   "narr": "She lets go one finger at a time. It takes all ten.",
+   "next": "2i10"
+  },
+  "2i9d": {
+   "narr": "It's been a long two days. You hadn't noticed how long until somebody held on to you.",
+   "next": "2i10"
+  },
+  "2i10": {
+   "narr": "She wipes her face on her sleeve, laughs at herself, and goes back for the box. Inside it there's a hat. It's blue, it's new, and it's exactly your size.",
+   "next": "2i11"
+  },
+  "2i11": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Voilà ! J'ai un chapeau pour vous.",
+   "en": "There! I have a hat for you.",
+   "next": "2i12"
+  },
+  "2i12": {
+   "narr": "Monsieur Biscuit is still chewing the last one.",
+   "next": "2i13"
+  },
+  "2i13": {
+   "choice": [
+    {
+     "fr": "Oh ! Merci !",
+     "en": "Oh! Thank you!",
+     "next": "2i14a",
+     "flag": "took_hat",
+     "clue": "chapeau",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You took the hat"
+    },
+    {
+     "fr": "Vous avez un chapeau ? Déjà ?",
+     "en": "You have a hat? Already?",
+     "next": "2i14b",
+     "flag": [
+      "took_hat",
+      "asked_hat"
+     ],
+     "clue": "chapeau"
+    },
+    {
+     "fr": "Non, merci.",
+     "en": "No, thank you.",
+     "next": "2i14c",
+     "flag": "left_hat",
+     "clue": "chapeau"
+    }
+   ]
+  },
+  "2i14a": {
+   "narr": "She puts it on you herself, and straightens it, and then straightens it again.",
+   "next": "2i15",
+   "set": {
+    "hat": "bleu"
+   }
+  },
+  "2i14b": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Oh ! Je… j'ai toujours un chapeau. Toujours !",
+   "en": "Oh! I… I always have a hat. Always!",
+   "next": "2i14b2",
+   "set": {
+    "hat": "bleu"
+   }
+  },
+  "2i14b2": {
+   "narr": "She isn't wearing one.",
+   "next": "2i15"
+  },
+  "2i14c": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "D'accord. Après, alors.",
+   "en": "All right. Later, then.",
+   "next": "2i14c2"
+  },
+  "2i14c2": {
+   "narr": "She doesn't seem worried. She keeps the box open.",
+   "next": "2i15"
+  },
+  "2i15": {
+   "narr": "Your stomach makes a noise. You wonder if it would be polite to ask whether she's hungry too.",
+   "next": "2i16"
+  },
+  "2i16": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Non, merci, je n'ai pas faim.",
+   "en": "No, thank you, I'm not hungry.",
+   "next": "2i17"
+  },
+  "2i17": {
+   "choice": [
+    {
+     "fr": "Vous avez faim ?",
+     "en": "Are you hungry?",
+     "next": "2i18a"
+    },
+    {
+     "fr": "Pardon ? Je n'ai rien dit.",
+     "en": "Sorry? I didn't say anything.",
+     "next": "2i18b",
+     "flag": "noticed_isaure"
+    }
+   ],
+   "prompt": "What?"
+  },
+  "2i18a": {
+   "narr": "It was already on its way out. She smiles and waits, politely, for you to catch up.",
+   "next": "2i19"
+  },
+  "2i18b": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Rien ? Ah. Oui. Rien. Il fait froid, non ?",
+   "en": "Nothing? Ah. Yes. Nothing. It's cold, isn't it?",
+   "next": "2i19"
+  },
+  "2i19": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Je reste avec vous. Jusqu'à midi.",
+   "en": "I'm staying with you. Until noon.",
+   "next": "2i20"
+  },
+  "2i20": {
+   "narr": "You haven't told her that anything is happening at noon.",
+   "next": "2r2"
+  },
+  "2r2": {
+   "recap": true,
+   "title": "Le village",
+   "next": "2w3"
+  },
+  "2w3": {
+   "walk": true,
+   "target": "eglise",
+   "next": "2m0",
+   "set": {
+    "isaure": [
+     6,
+     7
+    ],
+    "bouc": [
+     3,
+     9
+    ],
+    "player": [
+     5,
+     8
+    ]
+   },
+   "people": {
+    "isaure": "2ih",
+    "bouc": "2gh"
+   },
+   "goal": "It isn't noon yet. Finish your shopping, talk to people, look around. When you're ready to meet Adrien, go to the church."
+  },
+  "2ih": {
+   "hub": "isaure",
+   "face": "neutral",
+   "prompt": "Isaure is standing very close to you. She keeps looking at the church clock.",
+   "choice": [
+    {
+     "fr": "Vous êtes gentille. Pourquoi ?",
+     "en": "You're kind. Why?",
+     "next": "2i_g",
+     "hide": "i_g",
+     "flag": "i_g",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You told her she was kind"
+    },
+    {
+     "fr": "Vous avez un plan ?",
+     "en": "Do you have a plan?",
+     "next": "2i_p",
+     "hide": "i_p",
+     "flag": "i_p"
+    },
+    {
+     "fr": "Vous connaissez Adrien ?",
+     "en": "Do you know Adrien?",
+     "next": "2i_a",
+     "hide": "i_a",
+     "flag": "i_a"
+    },
+    {
+     "fr": "J'ai quoi, le jeudi ?",
+     "en": "What do I have on Thursdays?",
+     "next": "2i_j",
+     "when": {
+      "noflag": [
+       "know_two"
+      ]
+     },
+     "flag": [
+      "know_two",
+      "know_brioche"
+     ]
+    },
+    {
+     "fr": "Je reviens.",
+     "en": "I'll be back.",
+     "next": "@walk"
+    }
+   ]
+  },
+  "2i_g": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Vous aussi, vous êtes gentille.",
+   "en": "You're kind too.",
+   "next": "2i_g2"
+  },
+  "2i_g2": {
+   "narr": "You look behind you, but there's only the goat.",
+   "next": "@back"
+  },
+  "2i_p": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Un plan ? Moi ? Non ! J'ai… une liste.",
+   "en": "A plan? Me? No! I have… a list.",
+   "next": "2i_p2"
+  },
+  "2i_p2": {
+   "narr": "She shuts her mouth quickly. You *knew* it. She's plotting something.",
+   "next": "@back"
+  },
+  "2i_a": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Un peu. Il est triste. Il vous regarde toujours.",
+   "en": "A little. He's sad. He's always looking at you.",
+   "next": "2i_a2"
+  },
+  "2i_a2": {
+   "narr": "So she's noticed it as well. You're under surveillance.",
+   "next": "@back"
+  },
+  "2i_j": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Deux brioches !",
+   "en": "Two brioches!",
+   "next": "2i_j2"
+  },
+  "2i_j2": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Enfin… je crois. Je ne sais pas. J'ai des oreilles.",
+   "en": "Well… I think. I don't know. I have ears.",
+   "next": "@back"
+  },
+  "nothing_i": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Oui… C'est joli.",
+   "en": "Yes… It's pretty.",
+   "next": "2i_no"
+  },
+  "2i_no": {
+   "narr": "She isn't looking at it. She's looking at the clock.",
+   "next": "@back"
+  },
+  "2i_morceau": {
+   "narr": "She takes a step back. One hand goes to her stomach, as though something had hurt her there.",
+   "next": "2i_morceau2"
+  },
+  "2i_morceau2": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Non. Pas ça. Pas aujourd'hui.",
+   "en": "No. Not that. Not today.",
+   "next": "@back",
+   "flag": "isaure_saw_cup"
+  },
+  "2i_ruban": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Un ruban noir. Non. Pas cette fois.",
+   "en": "A black ribbon. No. Not this time.",
+   "next": "@back"
+  },
+  "2i_journal": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "La Pie ! Page deux, c'est très drôle. Pauvre « A. » !",
+   "en": "The Magpie! Page two is very funny. Poor « A. »!",
+   "next": "@back"
+  },
+  "2i_plume": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Oui ! Écrivez. C'est important. Écrivez beaucoup.",
+   "en": "Yes! Write. It's important. Write a lot.",
+   "next": "@back"
+  },
+  "2i_cle": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Ah, oui. Le bureau.",
+   "en": "Ah, yes. The desk.",
+   "next": "2i_cle2"
+  },
+  "2i_cle2": {
+   "narr": "You hadn't said what it opened.",
+   "next": "@back"
+  },
+  "2i_page": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "« Je suis prête… »",
+   "en": "« I am ready… »",
+   "next": "2i_page2"
+  },
+  "2i_page2": {
+   "narr": "You haven't unfolded it yet.",
+   "next": "@back",
+   "flag": "isaure_knows_page"
+  },
+  "2i_carte": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Je n'aime pas ce jeu.",
+   "en": "I don't like this game.",
+   "next": "2i_carte2"
+  },
+  "2i_carte2": {
+   "narr": "She turns the queen face down in your palm, and closes your fingers over it.",
+   "next": "@back"
+  },
+  "2i_mot": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Monsieur Biscuit a de la chance.",
+   "en": "Monsieur Biscuit is lucky.",
+   "next": "2i_mot2"
+  },
+  "2i_mot2": {
+   "narr": "Her eyes are very bright. Some people really love goats.",
+   "next": "@back"
+  },
+  "2i_chapeau": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Il est beau sur vous ! Il est toujours beau sur vous.",
+   "en": "It looks lovely on you! It always looks lovely on you.",
+   "next": "2i_chapeau2"
+  },
+  "2i_chapeau2": {
+   "narr": "You've owned it for ten minutes.",
+   "next": "@back"
+  },
+  "2i_reste": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Oh, le pauvre chapeau ! Le bleu est mieux.",
+   "en": "Oh, the poor hat! The blue one is better.",
+   "next": "@back"
+  },
+  "2i_brioche": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Attention. Il a des questions, aujourd'hui.",
+   "en": "Be careful. He has questions today.",
+   "next": "2i_brioche2",
+   "flag": "isaure_warned"
+  },
+  "2i_brioche2": {
+   "narr": "She can only mean the goat.",
+   "next": "@back"
+  },
+  "2i_qmort": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Ne dites pas ça. S'il vous plaît.",
+   "en": "Don't say that. Please.",
+   "next": "@back"
+  },
+  "2i_qtasse": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Je ne sais pas. Mais ne buvez pas. D'accord ?",
+   "en": "I don't know. But don't drink it. All right?",
+   "next": "@back"
+  },
+  "2i_qmain": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Non. Mais c'est une belle écriture aussi.",
+   "en": "No. But it's nice handwriting too.",
+   "next": "@back"
+  },
+  "2i_qchapeau": {
+   "say": "isaure",
+   "face": "flustered",
+   "fr": "Parce que… il y a un bouc. Il y a toujours un bouc.",
+   "en": "Because… there's a goat. There's always a goat.",
+   "next": "2i_qchapeau2",
+   "flag": "always_goat"
+  },
+  "2i_qchapeau2": {
+   "narr": "You can't argue with that. You have a feeling that you should be able to.",
+   "next": "@back"
+  },
+  "2i_qpie": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Ah ! Ça, c'est un secret.",
+   "en": "Ah! That's a secret.",
+   "next": "2i_qpie2"
+  },
+  "2i_qpie2": {
+   "narr": "She doesn't say it like someone who doesn't know.",
+   "next": "@back"
+  },
+  "2i_qgentil": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Oui.",
+   "en": "Yes.",
+   "next": "2i_qgentil2"
+  },
+  "2i_qgentil2": {
+   "narr": "That's all. Just yes, straight away, as if you'd asked her whether snow was cold.",
+   "next": "@back"
+  },
+  "2i_qpart": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Oui. Toujours. Et après…",
+   "en": "Yes. Always. And then…",
+   "next": "2i_qpart2"
+  },
+  "2i_qpart2": {
+   "narr": "She doesn't finish. She takes your hand instead, and counts something on your fingers.",
+   "next": "@back"
+  },
+  "2i_qgateau": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Vous avez mangé le gâteau ?",
+   "en": "Did you eat the cake?",
+   "next": "2i_qgateau2"
+  },
+  "2i_qgateau2": {
+   "narr": "She looks at your face, your eyes, your hands. Whatever she's checking for, it isn't there. « Bon », she says. « C'est bon. »",
+   "next": "@back"
+  },
+  "2gh": {
+   "hub": "bouc",
+   "face": "neutral",
+   "prompt": "Monsieur Biscuit looks at you sideways, which is the only way he can.",
+   "choice": [
+    {
+     "fr": "Bonjour, Monsieur.",
+     "en": "Hello, sir.",
+     "next": "2g_b"
+    },
+    {
+     "fr": "Vous avez encore faim ?",
+     "en": "Are you still hungry?",
+     "next": "2g_f",
+     "hide": "g_f",
+     "flag": "g_f"
+    },
+    {
+     "fr": "Au revoir, Monsieur.",
+     "en": "Goodbye, sir.",
+     "next": "@walk"
+    }
+   ]
+  },
+  "2g_b": {
+   "say": "bouc",
+   "face": "happy",
+   "fr": "Mêêê.",
+   "en": "Maaa.",
+   "next": "@back"
+  },
+  "2g_f": {
+   "say": "bouc",
+   "face": "neutral",
+   "fr": "Mêêê.",
+   "en": "Maaa.",
+   "next": "2g_f2"
+  },
+  "2g_f2": {
+   "narr": "You take that as a yes. You take a step back, too. You've only got the one coat.",
+   "next": "@back"
+  },
+  "nothing_b": {
+   "narr": "He tries to eat it. You get it back, slightly damp.",
+   "next": "@back"
+  },
+  "2g_meh": {
+   "say": "bouc",
+   "face": "neutral",
+   "fr": "Mêêê.",
+   "en": "Maaa.",
+   "next": "2g_meh2"
+  },
+  "2g_meh2": {
+   "narr": "He seems to know something. He'd like that hat first.",
+   "next": "@back"
+  },
+  "2m0": {
+   "choice": [
+    {
+     "fr": "J'attends midi.",
+     "en": "I wait for noon.",
+     "next": "2m1",
+     "act": true
+    },
+    {
+     "fr": "Pas encore.",
+     "en": "Not yet.",
+     "next": "@walk"
+    }
+   ],
+   "prompt": "The clock says ten to twelve. Wait for Adrien on the church steps?"
+  },
+  "2m1": {
+   "narr": "Twelve. The bell is so loud that two pigeons resign.",
+   "next": "2m2",
+   "sfx": "bell",
+   "set": {
+    "player": [
+     8,
+     4
+    ],
+    "isaure": [
+     9,
+     4
+    ],
+    "adrien": [
+     7,
+     4
+    ],
+    "bouc": [
+     4,
+     8
+    ]
+   }
+  },
+  "2m2": {
+   "narr": "Adrien crosses the square and arrives on the last stroke exactly. He hasn't slept, but he has shaved, possibly twice. Every shutter in the village leans out to look.",
+   "next": "2m3"
+  },
+  "2m3": {
+   "if": "love_adrien",
+   "then": "2m3l",
+   "else": "2m4"
+  },
+  "2m3l": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "C'est lui ! Elle a dit : « Je vous aime ! » Dans le jardin !",
+   "en": "It's him! She said: « I love you! » In the garden!",
+   "next": "2m3l2"
+  },
+  "2m3l2": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Qui a dit ça ? Qui parle ?",
+   "en": "Who said that? Who's talking?",
+   "next": "2m4"
+  },
+  "2m4": {
+   "narr": "And here it is, the famous scene. In the game, this is where he sees Isaure for the very first time. There's a harp.",
+   "next": "2m5"
+  },
+  "2m5": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Mademoiselle Bellamy.",
+   "en": "Miss Bellamy.",
+   "next": "2m6"
+  },
+  "2m6": {
+   "say": "isaure",
+   "face": "neutral",
+   "fr": "Monsieur.",
+   "en": "Sir.",
+   "next": "2m7"
+  },
+  "2m7": {
+   "narr": "That's it? No harp? They haven't even looked at each other. They're both looking at you. You must have something on your face.",
+   "next": "2m8"
+  },
+  "2m8": {
+   "if": "took_hat",
+   "then": "2m8h",
+   "else": "2m8n"
+  },
+  "2m8h": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous avez un nouveau chapeau.",
+   "en": "You have a new hat.",
+   "next": "2m8h2"
+  },
+  "2m8h2": {
+   "say": "isaure",
+   "face": "happy",
+   "fr": "Oui ! C'est mon chapeau. Pour elle.",
+   "en": "Yes! It's my hat. For her.",
+   "next": "2m8h3"
+  },
+  "2m8h3": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Je vois.",
+   "en": "I see.",
+   "next": "2m8h4"
+  },
+  "2m8h4": {
+   "narr": "He looks at the hat as though it owed him money.",
+   "next": "2m9"
+  },
+  "2m8n": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous n'avez pas de chapeau ?",
+   "en": "You don't have a hat?",
+   "next": "2m8n2"
+  },
+  "2m8n2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Le chapeau est dans le bouc !",
+   "en": "The hat is in the goat!",
+   "next": "2m9"
+  },
+  "2m9": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Alors ? Vous avez la chose ?",
+   "en": "Well? Do you have the thing?",
+   "next": "2m10"
+  },
+  "2m10": {
+   "choice": [
+    {
+     "fr": "Voilà. J'ai deux brioches.",
+     "en": "Here. I have two brioches.",
+     "next": "2m_two",
+     "when": {
+      "flag": "b_deux"
+     },
+     "flag": "gave_two",
+     "opinion": {
+      "adrien": 2
+     },
+     "why": "You brought two. He only knew about one"
+    },
+    {
+     "fr": "Voilà. J'ai une brioche.",
+     "en": "Here. I have a brioche.",
+     "next": "2m_one",
+     "when": {
+      "flag": "b_une"
+     },
+     "flag": "gave_one",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You found the Thursday brioche"
+    },
+    {
+     "fr": "Voilà. J'ai un pain.",
+     "en": "Here. I have a loaf.",
+     "next": "2m_pain",
+     "when": {
+      "flag": "b_pain"
+     },
+     "flag": "gave_pain",
+     "suspicion": 2,
+     "swhy": "You brought Adrien the wrong thing"
+    },
+    {
+     "fr": "Voilà. J'ai du gâteau.",
+     "en": "Here. I have some cake.",
+     "next": "2m_cake",
+     "when": {
+      "flag": "have_cake"
+     },
+     "flag": "gave_funeral_cake",
+     "suspicion": 1,
+     "swhy": "You offered Adrien your own funeral cake"
+    },
+    {
+     "fr": "Non. Je n'ai rien.",
+     "en": "No. I have nothing.",
+     "next": "2m_none",
+     "flag": "gave_nothing",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You admitted it",
+     "suspicion": 1,
+     "swhy": "You didn't know about Thursdays"
+    }
+   ],
+   "prompt": "« Vous avez la chose ? » What do you have?"
+  },
+  "2m_two": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Deux ?",
+   "en": "Two?",
+   "next": "2m_two2"
+  },
+  "2m_two2": {
+   "narr": "He counts them. It doesn't take long. He counts them again.",
+   "next": "2m_two3"
+  },
+  "2m_two3": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Moi, je connais une brioche. Une. Pourquoi deux ?",
+   "en": "I know about one brioche. One. Why two?",
+   "next": "2m_two4"
+  },
+  "2m_two4": {
+   "choice": [
+    {
+     "fr": "Une pour moi, une pour vous.",
+     "en": "One for me, one for you.",
+     "next": "2m_twoa",
+     "flag": "brioche_for_him",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "« Une pour moi, une pour vous »"
+    },
+    {
+     "fr": "J'ai très faim, le jeudi.",
+     "en": "I'm very hungry on Thursdays.",
+     "next": "2m_twob",
+     "suspicion": 1,
+     "swhy": "You invented an appetite"
+    },
+    {
+     "fr": "Je ne sais pas.",
+     "en": "I don't know.",
+     "next": "2m_twoc"
+    }
+   ]
+  },
+  "2m_twoa": {
+   "narr": "He doesn't say anything for so long that one of the shutters asks if he's all right. You were only being polite.",
+   "next": "2m_bak"
+  },
+  "2m_twob": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous ? Vous n'avez jamais faim.",
+   "en": "You? You're never hungry.",
+   "next": "2m_bak"
+  },
+  "2m_twoc": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Non. Vous ne savez pas.",
+   "en": "No. You don't know.",
+   "next": "2m_bak"
+  },
+  "2m_one": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Une brioche. Oui.",
+   "en": "A brioche. Yes.",
+   "next": "2m_one2"
+  },
+  "2m_one2": {
+   "narr": "Something in his shoulders comes undone. He looks about nineteen. Then a shutter flies open.",
+   "next": "2m_corr"
+  },
+  "2m_pain": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Un pain. Non. Ce n'est pas ça.",
+   "en": "A loaf. No. That's not it.",
+   "next": "2m_pain2"
+  },
+  "2m_pain2": {
+   "narr": "He doesn't sound pleased to have caught you. He sounds like someone who'd been hoping not to. Then a shutter flies open.",
+   "next": "2m_corr"
+  },
+  "2m_cake": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Ce gâteau, c'est pour votre mort.",
+   "en": "That cake is for your death.",
+   "next": "2m_cake2"
+  },
+  "2m_cake2": {
+   "narr": "He takes it out of your hand and throws it, hard, into the hole by the church. Then a shutter flies open.",
+   "next": "2m_corr"
+  },
+  "2m_none": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Séverine a toujours une réponse. Toujours. Vous, vous n'avez rien.",
+   "en": "Séverine always has an answer. Always. You have nothing.",
+   "next": "2m_none2"
+  },
+  "2m_none2": {
+   "narr": "But he says it slowly, and some of the ice has gone out of it. Then a shutter flies open.",
+   "next": "2m_corr"
+  },
+  "2m_corr": {
+   "say": "boulangere",
+   "face": "angry",
+   "fr": "Non, non, non ! C'est deux brioches, Monsieur ! Le jeudi, elle a toujours deux brioches !",
+   "en": "No, no, no! It's two brioches, sir! On Thursdays she always has two brioches!",
+   "next": "2m_corr2"
+  },
+  "2m_corr2": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Deux ?",
+   "en": "Two?",
+   "next": "2m_bak"
+  },
+  "2m_bak": {
+   "say": "boulangere",
+   "face": "hurt",
+   "fr": "Une pour elle, Monsieur. Et une pour… personne.",
+   "en": "One for her, sir. And one for… nobody.",
+   "next": "2m_bak2"
+  },
+  "2m_bak2": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Depuis quand ?",
+   "en": "Since when?",
+   "next": "2m_bak3"
+  },
+  "2m_bak3": {
+   "say": "boulangere",
+   "face": "hurt",
+   "fr": "Depuis un an, Monsieur. Depuis le bal.",
+   "en": "For a year, sir. Since the ball.",
+   "next": "2m_bak4"
+  },
+  "2m_bak4": {
+   "narr": "He turns and looks at the bench. He goes on looking at it. You look too, in case you've missed something. It's just a bench. It has two places.",
+   "next": "2m11"
+  },
+  "2m11": {
+   "narr": "Isaure coughs. He comes back from wherever he was, takes off his gloves and reaches inside his coat.",
+   "next": "2m12"
+  },
+  "2m12": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Moi aussi, j'ai une brioche.",
+   "en": "I have a brioche too.",
+   "next": "2m13"
+  },
+  "2m13": {
+   "narr": "He's had it there the whole time. It's slightly squashed. He breaks it in two and holds half of it out to you. It's still warm, it's shiny with butter, and it's stuffed with raisins.",
+   "next": "2m14"
+  },
+  "2m14": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous avez faim ?",
+   "en": "Are you hungry?",
+   "next": "2m15"
+  },
+  "2m15": {
+   "choice": [
+    {
+     "fr": "Oui, merci !",
+     "en": "Yes, thank you!",
+     "next": "2m16a",
+     "flag": "ate_raisins",
+     "suspicion": 2,
+     "swhy": "You ate the raisins"
+    },
+    {
+     "fr": "Je n'aime pas les raisins.",
+     "en": "I don't like raisins.",
+     "next": "2m16b",
+     "flag": "no_raisins",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You don't like raisins",
+     "suspicion": -1,
+     "swhy": "Séverine doesn't like raisins"
+    },
+    {
+     "fr": "Non, merci. Je n'ai pas faim.",
+     "en": "No, thank you. I'm not hungry.",
+     "next": "2m16c",
+     "flag": "dodged_raisins"
+    }
+   ]
+  },
+  "2m16a": {
+   "narr": "All you've had today is a triangle. It's gone in two bites. It's heaven. You look up with a raisin on your chin.",
+   "next": "2m16a2"
+  },
+  "2m16a2": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Vous aimez les raisins.",
+   "en": "You like raisins.",
+   "next": "2m16a3"
+  },
+  "2m16a3": {
+   "narr": "He says it very gently, as if he were telling you that someone had died.",
+   "next": "2mh"
+  },
+  "2m16b": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Non. Vous n'aimez pas les raisins.",
+   "en": "No. You don't like raisins.",
+   "next": "2m16b2"
+  },
+  "2m16b2": {
+   "narr": "For one second he looks like a man on a dark moor who's seen a lit window. Then he remembers that anybody can light a candle.",
+   "next": "2mh"
+  },
+  "2m16c": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Non. Bien sûr.",
+   "en": "No. Of course.",
+   "next": "2m16c2"
+  },
+  "2m16c2": {
+   "narr": "He wraps your half in his handkerchief and puts it back in his coat. You get the feeling you'll be offered it again.",
+   "next": "2mh"
+  },
+  "2mh": {
+   "hub": "adrien",
+   "face": "neutral",
+   "prompt": "He's got what he came for. He could go now. He isn't going.",
+   "choice": [
+    {
+     "fr": "J'ai la bonne réponse ?",
+     "en": "Do I have the right answer?",
+     "next": "2m_r",
+     "hide": "m_r",
+     "flag": "m_r"
+    },
+    {
+     "fr": "Vous avez sommeil, Adrien ?",
+     "en": "Are you sleepy, Adrien?",
+     "next": "2m_s",
+     "hide": "m_s",
+     "flag": "m_s",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You noticed he hadn't slept"
+    },
+    {
+     "fr": "J'ai une question, moi aussi.",
+     "en": "I have a question too.",
+     "next": "2m_l",
+     "when": {
+      "clue": "lettre"
+     },
+     "hide": "asked_letter",
+     "flag": "asked_letter"
+    },
+    {
+     "fr": "Au revoir, Adrien.",
+     "en": "Goodbye, Adrien.",
+     "next": "2s1"
+    }
+   ],
+   "react": "adrien2"
+  },
+  "2m_r": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous avez une réponse. Moi, j'ai onze questions.",
+   "en": "You have one answer. I have eleven questions.",
+   "next": "2m_r2"
+  },
+  "2m_r2": {
+   "narr": "You're almost sure he's joking. You check his face for signs of it. It's like checking a cliff.",
+   "next": "@back",
+   "flag": "eleven_questions"
+  },
+  "2m_s": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Non. Oui. Ce n'est pas votre problème.",
+   "en": "No. Yes. It's none of your business.",
+   "next": "2m_s2"
+  },
+  "2m_s2": {
+   "narr": "Isaure makes a small noise that might be a laugh. He goes red all the way down into his collar.",
+   "next": "@back"
+  },
+  "2m_l": {
+   "narr": "You ask him about the letter, and the line under his thumb. It takes a lot of pointing at thumbs.",
+   "next": "2m_l2"
+  },
+  "2m_l2": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Pas ici. Il y a des oreilles partout.",
+   "en": "Not here. There are ears everywhere.",
+   "next": "2m_l3"
+  },
+  "2m_l3": {
+   "narr": "Eleven shutters close quietly by one inch.",
+   "next": "@back"
+  },
+  "2a_ruban": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Vous avez encore ce ruban.",
+   "en": "You still have that ribbon.",
+   "next": "2a_ruban2"
+  },
+  "2a_ruban2": {
+   "narr": "He doesn't ask for it back, and he doesn't ask why. He looks as though he'd like to do both.",
+   "next": "@back",
+   "flag": "showed_ruban2"
+  },
+  "2a_morceau": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Pas ici.",
+   "en": "Not here.",
+   "next": "2a_morceau2"
+  },
+  "2a_morceau2": {
+   "narr": "He folds your fingers shut over it, and turns so that his back is to the shutters. Then he realises that he's holding your hand, and gives it back to you.",
+   "next": "@back",
+   "flag": "adrien_hid_cup"
+  },
+  "2a_carte": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Une dame de pique. Elle est arrivée quand ?",
+   "en": "A queen of spades. When did it arrive?",
+   "next": "2a_carte2"
+  },
+  "2a_carte2": {
+   "say": "volet",
+   "face": "eyes",
+   "fr": "Mardi ! Avec le gâteau !",
+   "en": "On Tuesday! With the cake!",
+   "next": "2a_carte3",
+   "flag": "told_tuesday"
+  },
+  "2a_carte3": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Mardi…",
+   "en": "Tuesday…",
+   "next": "2a_carte4"
+  },
+  "2a_carte4": {
+   "narr": "He counts something on his fingers. Then he counts it again. He doesn't like the answer either time.",
+   "next": "@back",
+   "flag": "adrien_saw_carte"
+  },
+  "2a_mot": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "« Merci… »",
+   "en": "« Thank you… »",
+   "next": "2a_mot2"
+  },
+  "2a_mot2": {
+   "narr": "He reads it twice. Then he looks at the goat for a while, with something you'd call envy in anybody else.",
+   "next": "@back",
+   "flag": "adrien_saw_mot"
+  },
+  "2a_page2": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Je ne connais pas ce « A. ».",
+   "en": "I don't know this « A. ».",
+   "next": "2a_page2b"
+  },
+  "2a_page2b": {
+   "narr": "You hadn't asked.",
+   "next": "@back",
+   "flag": "adrien_saw_page2"
+  },
+  "2a_page2x": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "À moi ? Non ! Il y a beaucoup de « A. » !",
+   "en": "Mine? No! There are lots of « A. »s!",
+   "next": "2a_page2y"
+  },
+  "2a_page2y": {
+   "narr": "He says it louder than the bell. A shutter says « Alphonse ? » and is told to shush.",
+   "next": "@back",
+   "flag": "adrien_saw_page2"
+  },
+  "2a_chapeau": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "C'est un chapeau. Il est… bleu.",
+   "en": "It's a hat. It's… blue.",
+   "next": "2a_chapeau2"
+  },
+  "2a_chapeau2": {
+   "narr": "Nobody has ever been so rude about blue.",
+   "next": "@back"
+  },
+  "2a_reste": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "C'est… un chapeau ?",
+   "en": "Is it… a hat?",
+   "next": "2a_reste2"
+  },
+  "2a_reste2": {
+   "narr": "The corner of his mouth moves. It's stopped, questioned and sent home.",
+   "next": "@back"
+  },
+  "2a_brioche": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Je connais cette brioche. J'ai dix ans, il pleut, et vous avez une brioche.",
+   "en": "I know that brioche. I'm ten years old, it's raining, and you have a brioche.",
+   "next": "2a_brioche2"
+  },
+  "2a_brioche2": {
+   "narr": "He breaks the air in two, very carefully, and hands half of it to someone about four feet tall.",
+   "next": "@back",
+   "flag": "adrien_memory"
+  },
+  "2a_qmort": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Tout le village, Mademoiselle. Avec un gâteau.",
+   "en": "The whole village, Miss. With a cake.",
+   "next": "@back"
+  },
+  "2a_qtasse": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous avez encore cette question. Moi aussi.",
+   "en": "You still have that question. So do I.",
+   "next": "@back",
+   "flag": "adrien_wonders_cup"
+  },
+  "2a_qmain": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "J'ai votre nom ici. Je regarde encore.",
+   "en": "I have your name here. I'm still looking.",
+   "next": "2a_qmain2"
+  },
+  "2a_qmain2": {
+   "narr": "He taps his coat, on the left, where the letter is.",
+   "next": "@back"
+  },
+  "2a_qchapeau": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Je n'ai pas de chapeau. Le vent a mon chapeau.",
+   "en": "I don't have a hat. The wind has my hat.",
+   "next": "@back"
+  },
+  "2a_qpie": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Un idiot. Avec de bonnes oreilles.",
+   "en": "An idiot. With good ears.",
+   "next": "@back"
+  },
+  "2a_qgentil": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Une fois. Une seule fois.",
+   "en": "Once. Only once.",
+   "next": "2a_qgentil2"
+  },
+  "2a_qgentil2": {
+   "narr": "He looks at the bench. « Non », he says, more slowly. « Peut-être pas une seule. »",
+   "next": "@back"
+  },
+  "2a_qpart": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Séverine part ? Où ? Quand ?",
+   "en": "Séverine is leaving? Where? When?",
+   "next": "2a_qpart2"
+  },
+  "2a_qpart2": {
+   "narr": "It comes out much too fast. Whatever he'd been expecting, it wasn't that.",
+   "next": "@back",
+   "flag": "adrien_wonders_leaving"
+  },
+  "2a_qgateau": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Je ne sais pas. Mais je voudrais savoir.",
+   "en": "I don't know. But I would like to know.",
+   "next": "@back"
+  },
+  "2s1": {
+   "narr": "It's then that you notice how quiet Isaure has become. She isn't looking at Adrien. She isn't looking at you. She's looking at the clock.",
+   "next": "2s2"
+  },
+  "2s2": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Venez.",
+   "en": "Come on.",
+   "next": "2s3"
+  },
+  "2s3": {
+   "narr": "Her hand closes round your wrist. It's a small hand. It's like being arrested.",
+   "next": "2s4"
+  },
+  "2s4": {
+   "choice": [
+    {
+     "fr": "Quoi ? Pourquoi ?",
+     "en": "What? Why?",
+     "next": "2s5a"
+    },
+    {
+     "fr": "J'arrive !",
+     "en": "I'm coming!",
+     "next": "2s5b",
+     "flag": "trusted_isaure",
+     "opinion": {
+      "isaure": 1
+     },
+     "why": "You went with her and didn't ask"
+    },
+    {
+     "fr": "Non ! J'ai froid, je rentre !",
+     "en": "No! I'm cold, I'm going home!",
+     "next": "2s5c",
+     "flag": "refused_isaure",
+     "opinion": {
+      "isaure": -1
+     },
+     "why": "She had to drag you"
+    }
+   ]
+  },
+  "2s5a": {
+   "say": "isaure",
+   "face": "scared",
+   "fr": "Venez ! VENEZ !",
+   "en": "Come on! COME ON!",
+   "next": "2s6"
+  },
+  "2s5b": {
+   "narr": "You don't know why. Your feet seem to have decided without you.",
+   "next": "2s6"
+  },
+  "2s5c": {
+   "narr": "She doesn't argue. She simply moves you, the way you'd move a chair.",
+   "next": "2s6"
+  },
+  "2s6": {
+   "narr": "Down the steps. Ten paces. Fifteen. In the middle of the square she stops, puts both arms round you, and holds on. Nothing happens.",
+   "next": "2s7",
+   "set": {
+    "player": [
+     5,
+     8
+    ],
+    "isaure": [
+     4,
+     8
+    ],
+    "adrien": [
+     7,
+     5
+    ],
+    "bouc": [
+     2,
+     9
+    ]
+   }
+  },
+  "2s7": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Mais… qu'est-ce que vous faites ?",
+   "en": "But… what are you doing?",
+   "next": "2s8"
+  },
+  "2s8": {
+   "narr": "He's come after you, because he's furious, or because he's Adrien. He's three steps from the church. Four.",
+   "next": "2s9"
+  },
+  "2s9": {
+   "narr": "The church roof lets go. All of it at once. Snow, ice, a dozen slates and one of the pigeons come straight down on the step where you were standing.",
+   "next": "2s10",
+   "sfx": "fall",
+   "set": {
+    "fallen": true,
+    "adrien": [
+     7,
+     6
+    ]
+   }
+  },
+  "2s10": {
+   "narr": "When the noise stops, there isn't a step any more.",
+   "next": "2s11"
+  },
+  "2s11": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Séverine !",
+   "en": "Séverine!",
+   "next": "2s12"
+  },
+  "2s12": {
+   "narr": "Not *Mademoiselle*. His hand is halfway to your face when he notices it there and takes it back. It isn't steady. Neither are you.",
+   "next": "2s13"
+  },
+  "2s13": {
+   "narr": "Isaure hasn't turned round. She hasn't looked at the roof, or the snow, or the place where you were. She has her eyes shut and her mouth against your ear, and she lets out a long, long breath.",
+   "next": "2s14"
+  },
+  "2s14": {
+   "if": {
+    "clue": "page"
+   },
+   "then": "2s15p",
+   "else": "2s15"
+  },
+  "2s15p": {
+   "narr": "Then two words, so quiet that nobody else will ever know she said them. You've seen them before, on a page in a locked drawer.",
+   "next": "2s16"
+  },
+  "2s15": {
+   "narr": "Then two words, so quiet that nobody else will ever know she said them.",
+   "next": "2s16"
+  },
+  "2s16": {
+   "say": "isaure",
+   "face": "hurt",
+   "fr": "Pas encore.",
+   "en": "Not yet.",
+   "next": "2end"
+  },
+  "2end": {
+   "recap": true,
+   "title": "Midi",
+   "next": "2fin",
+   "last": true
+  },
+  "2fin": {
+   "end": true
+  }
+ }
+}

@@ -5,7 +5,7 @@ export const today = (d = new Date()) =>
 export const blank = () => ({
   app: 'la-fievre', version: VERSION, created: new Date().toISOString(), saved: null,
   scene: null, done: [], flags: {}, suspicion: { score: 0, reasons: [] }, opinion: {},
-  words: {}, days: {}, clues: {}, questions: [], once: {}, tests: {},
+  words: {}, days: {}, clues: {}, questions: [], once: {}, ended: {}, start: null, tests: {},
   soir: { cat: null, catName: '', diary: [], rows: [], tidied: '', stories: 0, card: 0 }, settings: { mute: false, rate: 0.75 }
 });
 export function check(d) {
@@ -34,6 +34,7 @@ export function load() {
     problem = 'unreadable';
   }
 }
+export function keepCopy() { try { localStorage.setItem('fievre.unreadable.' + Date.now(), JSON.stringify(save)); } catch {} }
 export function persist() {
   save.saved = new Date().toISOString();
   try { localStorage.setItem(KEY, JSON.stringify(save)); if (problem === 'storage') problem = null; return true; }

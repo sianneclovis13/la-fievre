@@ -40,6 +40,7 @@ select{min-height:44px;background:var(--bg);border:1px solid var(--line);border-
 #overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
 .paper{background:#efe3c4;color:#2b2233;padding:16px 22px;max-width:92%;max-height:100%;overflow:auto;transform:rotate(-1.2deg);box-shadow:0 8px 24px #0009;font:italic 21px/1.5 "Segoe Script","Dancing Script",Georgia,cursive;text-align:left}.paper h3{font-weight:400;font-size:24px}
 .paper.news{font-family:Georgia,serif;font-style:normal;font-weight:700;text-align:center;background:#e6dfd0;font-size:19px}.paper.news h3{font-size:34px;letter-spacing:.12em;border-bottom:3px double #2b2233}
+.paper.cake{background:#fff4f6;color:#b3385c;text-align:center;font-size:26px;border:6px dotted #f1b7c6;border-radius:18px}.paper.cake h3{font-size:30px}.paper.card{background:#fdfbf6;color:#1d1824;border:2px solid #1d1824;border-radius:14px;text-align:center;padding:18px 26px;font-size:20px}.paper.card h3{font:700 54px/1.2 Georgia,serif;margin-bottom:8px}
 .paper.thumb{position:relative;padding-bottom:64px}.paper.thumb:after{content:"";position:absolute;right:20px;bottom:-22px;width:62px;height:86px;border-radius:34px 34px 10px 10px;background:#f3d6c0;box-shadow:inset 0 9px 0 -2px #fbe9dc;transform:rotate(-24deg)}
 .pic,.blanket{height:100%;width:100%;display:flex;justify-content:center}.pic svg,.blanket svg{height:100%;max-width:100%;border-radius:12px}
 .act{border-style:dashed;border-color:var(--gold)}

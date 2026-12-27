@@ -106,7 +106,23 @@
   "J'ai pas peur",
   "Je parle pas francais",
   "Vous êtes furieux avec moi ?",
-  "Je n'suis pas prête"
+  "Je n'suis pas prête",
+  "Je voudrais une brioche, s'il vous plaît.",
+  "Je voudrais deux brioches.",
+  "Une brioche, s'il vous plaît.",
+  "Je voudrais comme toujours.",
+  "Je ne veux rien.",
+  "Je n'ai rien.",
+  "Personne ne me croit.",
+  "C'est vieux.",
+  "Je suis vieille.",
+  "Il reste jusqu'à midi.",
+  "Elle a un très beau chapeau.",
+  "Il y a un papier dans la haie.",
+  "Il est parti par là.",
+  "Une pour moi, une pour vous.",
+  "C'est un bouc.",
+  "C'est mon chapeau !"
  ],
  "fix": {
   "Je suis ne comprends pas vous": "Je ne vous comprends pas",
@@ -192,7 +208,12 @@
   "Je voudrais du eau": "Je voudrais de l'eau",
   "Il fait très froid et je suis froid": "Il fait très froid et j'ai froid",
   "Je suis perdu": "Je suis perdue",
-  "Je n'est pas malade": "Je ne suis pas malade"
+  "Je n'est pas malade": "Je ne suis pas malade",
+  "Je voudrais un brioche": "Je voudrais une brioche.",
+  "Je veux brioche": "Je veux une brioche.",
+  "Je voudrais une pain": "Je voudrais un pain.",
+  "C'est ma chapeau": "C'est mon chapeau.",
+  "Je voudrais la chapeau s'il vous plaît": "Je voudrais le chapeau s'il vous plaît."
  },
  "unsure": [
   "Vous parlez trop vit",

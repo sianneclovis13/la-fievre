@@ -12,6 +12,7 @@ No spoilers here.
 | `js/save.js` | Saving, export, import, day and word records |
 | `js/voice.js` | French voice and sounds made in code |
 | `js/ui.js` | Tappable French, spoken lines, small shared parts |
+| `data/days.json` | The days: start and end steps, scene files, opening world |
 | `data/scene-*.json` | Story steps. Step names must be unique across all files |
 | `data/clues.json` | Clues, links between them, questions, reactions to being shown each clue |
 | `data/places.json` | What each object says. The first description whose conditions fit is used |
@@ -25,23 +26,26 @@ No spoilers here.
 - `choice`: replies. `act: true` marks an action. `when` and `hide` control who sees it
 - `hub`: a conversation where clues can be shown and questions asked
 - `tiles` and `type`: the player's own French. `rules` are tried in order, and the last must match everything
-- `walk`: exploring, with a `target` or `free: true`
+- `walk`: exploring, with a `target` or `free: true`. `people` sends a tap on someone to a step, and `talk` gives a one-off line
 - `letter`, `speak`, `recap`, `if`, `end`
 - Any step can `set` the world, and add a `flag`, `clue`, `opinion` or `suspicion`
+- `flag` can be one name or a list, and `unflag` removes flags
+- `also`, on `tiles` and `type`: extra things to notice in the player's sentence, whatever the reply
+- `react` on a hub names a set of reactions in `clues.json` to try before the person's usual ones
+- Conditions (`when`, `if`) can use `flag`, `noflag`, `any`, `day`, `clue`, `noclue`, `time`, `who`, `noone`, `op`
 - `next: "@back"` returns to the last hub or walk, `"@walk"` to the last walk
 
 ## Checks
-Run all of these before every push. The browser tests run in two halves at once to save time.
+Run this before every push. It runs everything, several parts at a time, in about three minutes.
 
 ```
-node tests/check-french.mjs
-node tests/check-data.mjs
-node tests/play.mjs /tmp/shots kind,refresh2,laptop,oldsave &
-node tests/play.mjs /tmp/shots clues,cruel,refresh3,soir,medecin & wait
+node tests/all.mjs /tmp/shots
 ```
 
+- One part alone: `node tests/play.mjs /tmp/shots kind,oldsave`, `node tests/check-data.mjs` or `node tests/check-french.mjs`
+- `steps0` to `steps3` open every story step on a small phone. `newday` covers locked days, the testing buttons and older saves
 - `check-french.mjs` also runs every French line in the story through the checker
-- `tests/saves/` holds saves from the end of day one for a kind, a wicked and a confused player. Start later days from these, as well as from the player's real save
+- `tests/saves/` holds saves from the end of each day for a kind, a wicked and a confused player. Start the next day from these, as well as from the player's real save
 - `SAVE_DIR=folder node tests/play.mjs` writes new end-of-play saves
 
 ## Publishing

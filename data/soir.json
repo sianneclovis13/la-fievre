@@ -70,7 +70,9 @@
   "Je voudrais…",
   "Le chat est…",
   "Je ne comprends pas…",
-  "Dans le jardin, il y a…"
+  "Dans le jardin, il y a…",
+  "Je n'ai pas de…",
+  "J'ai faim. Je voudrais…"
  ],
  "stroke": [
   {
@@ -229,6 +231,58 @@
     "fr": "Bonne nuit. Ne prends pas tout le lit.",
     "en": "Goodnight. Don't take the whole bed."
    }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu voudrais quoi ?",
+   "en": "What would you like?",
+   "start": [
+    "Je voudrais une brioche.",
+    "Je voudrais un thé, s'il te plaît."
+   ],
+   "after": {
+    "fr": "Moi, je voudrais du poisson. Toujours.",
+    "en": "I would like some fish. Always."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu as un chapeau ?",
+   "en": "Do you have a hat?",
+   "start": [
+    "Oui, j'ai un chapeau.",
+    "Non, je n'ai pas de chapeau."
+   ],
+   "after": {
+    "fr": "Moi, j'ai deux oreilles. C'est mieux.",
+    "en": "I have two ears. It's better."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu as sommeil ?",
+   "en": "Are you sleepy?",
+   "start": [
+    "Oui, j'ai sommeil.",
+    "Non, je n'ai pas sommeil."
+   ],
+   "after": {
+    "fr": "Moi, j'ai sommeil depuis lundi.",
+    "en": "I have been sleepy since Monday."
+   }
+  },
+  {
+   "who": "you",
+   "fr": "J'ai une question.",
+   "en": "I have a question.",
+   "start": [
+    "Tu as un secret ?",
+    "Tu as un ami ?"
+   ],
+   "after": {
+    "fr": "Oui. Mais je ne dis rien.",
+    "en": "Yes. But I'm not saying anything."
+   }
   }
  ],
  "fire": [
@@ -317,78 +371,6 @@
   "fr": "Voilà. La chambre est belle.",
   "en": "There. The room is beautiful."
  },
- "story": {
-  "title": "Le petit champignon",
-  "titleEn": "The little mushroom",
-  "pages": [
-   {
-    "scene": "garden",
-    "who": "m",
-    "fr": "Voici un petit champignon. Il est dans le jardin.",
-    "en": "Here is a little mushroom. He is in the garden."
-   },
-   {
-    "scene": "snow",
-    "who": "m",
-    "mood": "cold",
-    "fr": "Il fait froid. « J'ai froid », dit le petit champignon.",
-    "en": "It's cold. « I'm cold », says the little mushroom."
-   },
-   {
-    "scene": "snow",
-    "who": "mfrog",
-    "fr": "Il voit une grenouille. « Bonjour ! Vous avez un lit ? »",
-    "en": "He sees a frog. « Hello! Do you have a bed? »"
-   },
-   {
-    "scene": "water",
-    "who": "mfrog",
-    "mood": "cold",
-    "fr": "« Oui. Dans l'eau. » L'eau est froide ! « Pardon. Non, merci. »",
-    "en": "« Yes. In the water. » The water is cold! « Sorry. No, thank you. »"
-   },
-   {
-    "scene": "snow",
-    "who": "mbird",
-    "fr": "Il voit un oiseau. « Bonjour ! Vous avez un lit ? »",
-    "en": "He sees a bird. « Hello! Do you have a bed? »"
-   },
-   {
-    "scene": "tree",
-    "who": "mbird",
-    "mood": "scared",
-    "fr": "« Oui. Dans l'arbre. » L'arbre est grand ! « Pardon. Non, merci. »",
-    "en": "« Yes. In the tree. » The tree is tall! « Sorry. No, thank you. »"
-   },
-   {
-    "scene": "snow",
-    "who": "m",
-    "mood": "sad",
-    "fr": "Le petit champignon est fatigué. Il est triste. Il a froid.",
-    "en": "The little mushroom is tired. He is sad. He is cold."
-   },
-   {
-    "scene": "snow",
-    "who": "mcat",
-    "fr": "Il voit un chat. « Bonjour… Vous avez un lit ? »",
-    "en": "He sees a cat. « Hello… Do you have a bed? »"
-   },
-   {
-    "scene": "bed",
-    "who": "mcat",
-    "mood": "happy",
-    "fr": "« Oui. Dans la maison. » Le lit est grand. Le lit est chaud !",
-    "en": "« Yes. In the house. » The bed is big. The bed is warm!"
-   },
-   {
-    "scene": "bed",
-    "who": "mcat",
-    "mood": "sleep",
-    "fr": "« Merci », dit le petit champignon. « Bonne nuit », dit le chat. Bonne nuit.",
-    "en": "« Thank you », says the little mushroom. « Goodnight », says the cat. Goodnight."
-   }
-  ]
- },
  "echo": {
   "ruban": {
    "fr": "Le chat joue avec un ruban.",
@@ -445,6 +427,205 @@
   "dormir": {
    "fr": "La maison dort. Le chat dort. Je dors un peu.",
    "en": "The house is asleep. The cat is asleep. I sleep a little."
+  },
+  "brioche": {
+   "fr": "Une brioche, un feu, un chat. J'ai tout.",
+   "en": "A brioche, a fire, a cat. I have everything."
+  },
+  "chapeau": {
+   "fr": "Le chat dort dans mon chapeau.",
+   "en": "The cat is asleep in my hat."
+  },
+  "volet": {
+   "fr": "Les volets sont fermés. La maison est tranquille.",
+   "en": "The shutters are closed. The house is quiet."
+  },
+  "gâteau": {
+   "fr": "Il y a du gâteau. Un peu pour moi, un peu pour demain.",
+   "en": "There's some cake. A little for me, a little for tomorrow."
+  },
+  "sommeil": {
+   "fr": "J'ai sommeil. Le feu aussi.",
+   "en": "I'm sleepy. So is the fire."
+  },
+  "faim": {
+   "fr": "J'ai un peu faim. J'ai du pain, et c'est bien.",
+   "en": "I'm a little hungry. I have bread, and that's fine."
+  },
+  "bleu": {
+   "fr": "La nuit est bleue ce soir.",
+   "en": "The night is blue this evening."
+  },
+  "église": {
+   "fr": "L'église dort. L'horloge aussi.",
+   "en": "The church is asleep. So is the clock."
   }
- }
+ },
+ "stories": [
+  {
+   "title": "Le petit champignon",
+   "titleEn": "The little mushroom",
+   "pages": [
+    {
+     "scene": "garden",
+     "who": "m",
+     "fr": "Voici un petit champignon. Il est dans le jardin.",
+     "en": "Here is a little mushroom. He is in the garden."
+    },
+    {
+     "scene": "snow",
+     "who": "m",
+     "mood": "cold",
+     "fr": "Il fait froid. « J'ai froid », dit le petit champignon.",
+     "en": "It's cold. « I'm cold », says the little mushroom."
+    },
+    {
+     "scene": "snow",
+     "who": "mfrog",
+     "fr": "Il voit une grenouille. « Bonjour ! Vous avez un lit ? »",
+     "en": "He sees a frog. « Hello! Do you have a bed? »"
+    },
+    {
+     "scene": "water",
+     "who": "mfrog",
+     "mood": "cold",
+     "fr": "« Oui. Dans l'eau. » L'eau est froide ! « Pardon. Non, merci. »",
+     "en": "« Yes. In the water. » The water is cold! « Sorry. No, thank you. »"
+    },
+    {
+     "scene": "snow",
+     "who": "mbird",
+     "fr": "Il voit un oiseau. « Bonjour ! Vous avez un lit ? »",
+     "en": "He sees a bird. « Hello! Do you have a bed? »"
+    },
+    {
+     "scene": "tree",
+     "who": "mbird",
+     "mood": "scared",
+     "fr": "« Oui. Dans l'arbre. » L'arbre est grand ! « Pardon. Non, merci. »",
+     "en": "« Yes. In the tree. » The tree is tall! « Sorry. No, thank you. »"
+    },
+    {
+     "scene": "snow",
+     "who": "m",
+     "mood": "sad",
+     "fr": "Le petit champignon est fatigué. Il est triste. Il a froid.",
+     "en": "The little mushroom is tired. He is sad. He is cold."
+    },
+    {
+     "scene": "snow",
+     "who": "mcat",
+     "fr": "Il voit un chat. « Bonjour… Vous avez un lit ? »",
+     "en": "He sees a cat. « Hello… Do you have a bed? »"
+    },
+    {
+     "scene": "bed",
+     "who": "mcat",
+     "mood": "happy",
+     "fr": "« Oui. Dans la maison. » Le lit est grand. Le lit est chaud !",
+     "en": "« Yes. In the house. » The bed is big. The bed is warm!"
+    },
+    {
+     "scene": "bed",
+     "who": "mcat",
+     "mood": "sleep",
+     "fr": "« Merci », dit le petit champignon. « Bonne nuit », dit le chat. Bonne nuit.",
+     "en": "« Thank you », says the little mushroom. « Goodnight », says the cat. Goodnight."
+    }
+   ],
+   "id": "champignon"
+  },
+  {
+   "id": "lune",
+   "when": "heard_pas_encore",
+   "title": "Le bouc et la lune",
+   "titleEn": "The goat and the moon",
+   "pages": [
+    {
+     "scene": "garden",
+     "who": "g",
+     "fr": "Voici un bouc. Il a faim. Il a toujours faim.",
+     "en": "Here is a goat. He is hungry. He is always hungry."
+    },
+    {
+     "scene": "garden",
+     "who": "ghat",
+     "fr": "Il mange un chapeau. Mais il a encore faim.",
+     "en": "He eats a hat. But he is still hungry."
+    },
+    {
+     "scene": "snow",
+     "who": "gfrog",
+     "fr": "« Bonjour. Je voudrais la lune, s'il vous plaît. »",
+     "en": "« Hello. I would like the moon, please. »"
+    },
+    {
+     "scene": "snow",
+     "who": "gfrog",
+     "fr": "« Je n'ai pas la lune », dit la grenouille. « J'ai une mouche. »",
+     "en": "« I don't have the moon », says the frog. « I have a fly. »"
+    },
+    {
+     "scene": "tree",
+     "who": "gbird",
+     "fr": "« Bonjour. Je voudrais la lune, s'il vous plaît. »",
+     "en": "« Hello. I would like the moon, please. »"
+    },
+    {
+     "scene": "tree",
+     "who": "gbird",
+     "fr": "« Je n'ai pas la lune », dit l'oiseau. « J'ai une plume. »",
+     "en": "« I don't have the moon », says the bird. « I have a feather. »"
+    },
+    {
+     "scene": "moon",
+     "who": "g",
+     "mood": "sad",
+     "fr": "Il fait nuit. La lune est grande. La lune est loin.",
+     "en": "It's night. The moon is big. The moon is far away."
+    },
+    {
+     "scene": "moonwater",
+     "who": "g",
+     "fr": "Oh ! La lune est dans l'eau ! Il boit. L'eau est froide.",
+     "en": "Oh! The moon is in the water! He drinks. The water is cold."
+    },
+    {
+     "scene": "moon",
+     "who": "gmush",
+     "fr": "« Tu as faim ? » dit un petit champignon. « J'ai une brioche. Elle est ronde, comme la lune. »",
+     "en": "« Are you hungry? » says a little mushroom. « I have a brioche. It's round, like the moon. »"
+    },
+    {
+     "scene": "moon",
+     "who": "gmush",
+     "mood": "sleep",
+     "fr": "Une moitié pour le bouc. Une moitié pour le champignon. « Bonne nuit, la lune. »",
+     "en": "One half for the goat. One half for the mushroom. « Goodnight, moon. »"
+    }
+   ]
+  }
+ ],
+ "goat": [
+  {
+   "fr": "Le bouc est dans le jardin. Il a une chaussette.",
+   "en": "The goat is in the garden. He has a sock."
+  },
+  {
+   "fr": "Le bouc a un chapeau. Non. Il n'a plus de chapeau.",
+   "en": "The goat has a hat. No. He doesn't have a hat any more."
+  },
+  {
+   "fr": "Le bouc regarde la lune. La lune ne bouge pas.",
+   "en": "The goat is looking at the moon. The moon isn't moving."
+  },
+  {
+   "fr": "Le bouc est sur le banc. C'est son banc.",
+   "en": "The goat is on the bench. It's his bench."
+  },
+  {
+   "fr": "Le bouc a de la neige sur le nez. Il est très beau.",
+   "en": "The goat has snow on his nose. He is very handsome."
+  }
+ ]
 }
