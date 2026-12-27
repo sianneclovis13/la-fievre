@@ -1,0 +1,1126 @@
+{
+ "id": "nuit",
+ "nodes": {
+  "v1": {
+   "narr": "By four o'clock the light has gone. By five, everyone in the house has found a reason to walk past your door.",
+   "next": "v1b",
+   "set": {
+    "place": "chambre",
+    "time": "dusk",
+    "inBed": false,
+    "player": [
+     6,
+     8
+    ],
+    "margot": [
+     7,
+     4
+    ],
+    "adrien": null,
+    "chat": [
+     4,
+     7
+    ],
+    "cup": false
+   }
+  },
+  "v1b": {
+   "if": "mushroom",
+   "then": "v1m",
+   "else": "v2"
+  },
+  "v1m": {
+   "narr": "The cook has sent up your supper. It's mushroom soup. There is a very small curtsy drawn on the napkin.",
+   "next": "v2"
+  },
+  "v2": {
+   "if": {
+    "op": [
+     "margot",
+     -1
+    ]
+   },
+   "then": "v2_cold",
+   "else": "v2b"
+  },
+  "v2b": {
+   "if": {
+    "op": [
+     "margot",
+     2
+    ],
+    "ge": true
+   },
+   "then": "v2_warm",
+   "else": "v2_mid"
+  },
+  "v2_cold": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Le feu, Mademoiselle.",
+   "en": "The fire, Miss.",
+   "next": "v2_cold2"
+  },
+  "v2_cold2": {
+   "narr": "She builds it quickly and badly, keeping the chair between you. The room stays cold. You did that.",
+   "next": "v3"
+  },
+  "v2_warm": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Vous avez froid, Mademoiselle ? J'ai un bon feu pour vous.",
+   "en": "Are you cold, Miss? I have a good fire for you.",
+   "next": "v2_warm2"
+  },
+  "v2_warm2": {
+   "narr": "She's put a hot brick in your bed as well, wrapped in flannel. When you notice, she looks as if you'd caught her stealing.",
+   "next": "v3"
+  },
+  "v2_mid": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Voilà le feu. Vous avez froid ?",
+   "en": "Here's the fire. Are you cold?",
+   "next": "v3"
+  },
+  "v3": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "La bougie, s'il vous plaît. Elle est sur le bureau.",
+   "en": "The candle, please. It's on the desk.",
+   "next": "w3"
+  },
+  "w3": {
+   "walk": true,
+   "target": "bougie",
+   "next": "v4",
+   "goal": "« La bougie, s'il vous plaît. Elle est sur le bureau. » Find what Margot wants.",
+   "recog": [
+    "bougie",
+    "bureau"
+   ],
+   "talk": {
+    "margot": {
+     "fr": "La bougie. Sur le bureau !",
+     "en": "The candle. On the desk!",
+     "face": "neutral"
+    }
+   }
+  },
+  "v4": {
+   "narr": "You light it from the fire and hand it to her. The flame shakes. It isn't your hand that's shaking.",
+   "next": "v5"
+  },
+  "v5": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Monsieur Adrien est parti ?",
+   "en": "Has Monsieur Adrien gone?",
+   "next": "v6"
+  },
+  "v6": {
+   "if": "apology",
+   "then": "v7a",
+   "else": "v7b"
+  },
+  "v7a": {
+   "choice": [
+    {
+     "fr": "Oui. Il est parti. Il a peur.",
+     "en": "Yes. He's gone. He's frightened.",
+     "next": "v8a"
+    },
+    {
+     "fr": "Oui. Je ne sais pas pourquoi.",
+     "en": "Yes. I don't know why.",
+     "next": "v8b"
+    },
+    {
+     "fr": "Ce n'est pas votre problème.",
+     "en": "It's not your problem.",
+     "next": "v8c",
+     "opinion": {
+      "margot": -1
+     },
+     "why": "« Ce n'est pas votre problème »"
+    }
+   ]
+  },
+  "v7b": {
+   "choice": [
+    {
+     "fr": "Oui. Il est furieux.",
+     "en": "Yes. He's furious.",
+     "next": "v8d"
+    },
+    {
+     "fr": "Oui. Je ne sais pas pourquoi.",
+     "en": "Yes. I don't know why.",
+     "next": "v8b"
+    },
+    {
+     "fr": "Ce n'est pas votre problème.",
+     "en": "It's not your problem.",
+     "next": "v8c",
+     "opinion": {
+      "margot": -1
+     },
+     "why": "« Ce n'est pas votre problème »"
+    }
+   ]
+  },
+  "v8a": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Peur ? Monsieur Adrien ? De vous ?",
+   "en": "Frightened? Monsieur Adrien? Of you?",
+   "next": "w4"
+  },
+  "v8b": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Moi, je sais, Mademoiselle. Tout le monde sait.",
+   "en": "I know, Miss. Everyone knows.",
+   "next": "w4"
+  },
+  "v8c": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Non, Mademoiselle. Pardon, Mademoiselle.",
+   "en": "No, Miss. Sorry, Miss.",
+   "next": "w4"
+  },
+  "v8d": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Il est toujours furieux. Mais il est toujours là.",
+   "en": "He's always furious. But he's always there.",
+   "next": "w4"
+  },
+  "w4": {
+   "walk": true,
+   "free": true,
+   "target": null,
+   "next": "x1",
+   "goal": "The room is yours for the evening. Look around, talk to Margot, or say goodnight to her when you're ready to sleep."
+  },
+  "hub_m": {
+   "hub": "margot",
+   "face": "neutral",
+   "prompt": "Margot looks up.",
+   "choice": [
+    {
+     "fr": "Vous êtes fatiguée ?",
+     "en": "Are you tired?",
+     "next": "m_tired",
+     "hide": "m_tired",
+     "flag": "m_tired",
+     "opinion": {
+      "margot": 1
+     },
+     "why": "You asked if she was tired"
+    },
+    {
+     "fr": "Vous êtes triste ?",
+     "en": "Are you sad?",
+     "next": "m_sad",
+     "hide": "m_sad",
+     "flag": "m_sad"
+    },
+    {
+     "fr": "Rien, merci.",
+     "en": "Nothing, thank you.",
+     "next": "@walk"
+    },
+    {
+     "fr": "Bonne nuit, Margot.",
+     "en": "Goodnight, Margot.",
+     "next": "x1"
+    }
+   ]
+  },
+  "m_tired": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Moi ? Un peu. Oui. Un peu.",
+   "en": "Me? A little. Yes. A little.",
+   "next": "m_tired2"
+  },
+  "m_tired2": {
+   "narr": "She says it as though nobody has ever asked before, and she's checking whether it's a trick.",
+   "next": "@back"
+  },
+  "m_sad": {
+   "say": "margot",
+   "face": "happy",
+   "fr": "Non, Mademoiselle ! Je suis très contente !",
+   "en": "No, Miss! I'm very happy!",
+   "next": "m_sad2"
+  },
+  "m_sad2": {
+   "narr": "It's the worst smile you've ever seen.",
+   "next": "@back"
+  },
+  "plume_1": {
+   "if": {
+    "who": "margot"
+   },
+   "then": "plume_c",
+   "else": "plume_c"
+  },
+  "plume_c": {
+   "choice": [
+    {
+     "fr": "Je regarde la plume.",
+     "en": "I look at the pen.",
+     "next": "plume_look",
+     "act": true,
+     "hide": "saw_plume",
+     "flag": "saw_plume"
+    },
+    {
+     "fr": "Je prends la plume.",
+     "en": "I take the pen.",
+     "next": "plume_take",
+     "act": true,
+     "flag": "took_plume",
+     "clue": "plume"
+    },
+    {
+     "fr": "Je laisse la plume.",
+     "en": "I leave the pen.",
+     "next": "plume_leave",
+     "act": true,
+     "flag": "left_plume",
+     "clue": "plume"
+    }
+   ]
+  },
+  "plume_look": {
+   "narr": "There's an ink stain on it, and the same ink on the side of your left thumb. It doesn't wash off. You've tried.",
+   "next": "plume_c"
+  },
+  "plume_take": {
+   "narr": "You pick it up to try it. It feels wrong in your hand, like somebody else's shoe.",
+   "next": "@back"
+  },
+  "plume_leave": {
+   "narr": "You line it up neatly, just where it was.",
+   "next": "@back"
+  },
+  "cle_1": {
+   "choice": [
+    {
+     "fr": "Je regarde la robe rouge.",
+     "en": "I look at the red dress.",
+     "next": "cle_2",
+     "act": true
+    },
+    {
+     "fr": "Je ferme l'armoire.",
+     "en": "I close the wardrobe.",
+     "next": "@back",
+     "act": true
+    }
+   ]
+  },
+  "cle_2": {
+   "narr": "It's beautiful, and there's wine down the front that nobody has cleaned off. Something small and hard is sewn into the hem.",
+   "next": "cle_c"
+  },
+  "cle_c": {
+   "choice": [
+    {
+     "fr": "Je prends la petite clé.",
+     "en": "I take the small key.",
+     "next": "cle_take",
+     "act": true,
+     "flag": "took_cle",
+     "clue": "cle"
+    },
+    {
+     "fr": "Je laisse la clé.",
+     "en": "I leave the key.",
+     "next": "cle_leave",
+     "act": true,
+     "flag": "left_cle",
+     "clue": "cle"
+    },
+    {
+     "fr": "Margot, c'est quoi ?",
+     "en": "Margot, what is this?",
+     "next": "r_m_cle",
+     "when": {
+      "who": "margot"
+     },
+     "clue": "cle",
+     "flag": "took_cle"
+    }
+   ]
+  },
+  "cle_take": {
+   "narr": "The thread comes away easily. It's been unpicked before, more than once.",
+   "next": "@back"
+  },
+  "cle_leave": {
+   "narr": "You smooth the hem flat. You know where it is, and nobody knows you know.",
+   "next": "@back"
+  },
+  "page_1": {
+   "if": "took_cle",
+   "then": "page_2",
+   "else": "page_no"
+  },
+  "page_no": {
+   "narr": "Locked. You think of the red dress.",
+   "next": "@back"
+  },
+  "page_2": {
+   "narr": "The little key turns. Inside there's a dead moth, a blue thread, and a single page torn out of a diary. Half of it has been scratched away.",
+   "next": "page_doc"
+  },
+  "page_doc": {
+   "letter": [
+    "Samedi",
+    "Je ne suis pas malade.",
+    "Pas encore.",
+    "Adrien ▒▒▒ ▒▒▒▒▒▒ ▒▒.",
+    "▒▒▒▒▒▒ a ▒▒▒▒▒.",
+    "Je suis prête."
+   ],
+   "paper": "old",
+   "fr": "Samedi. Je ne suis pas malade. Pas encore. Adrien… Je suis prête.",
+   "en": "Saturday. I am not ill. Not yet. Adrien [scratched out]. [scratched out]. I am ready.",
+   "next": "page_c"
+  },
+  "page_c": {
+   "choice": [
+    {
+     "fr": "Je cache la page.",
+     "en": "I hide the page.",
+     "next": "page_hide",
+     "act": true,
+     "flag": "hid_page",
+     "clue": "page"
+    },
+    {
+     "fr": "Margot, regardez.",
+     "en": "Margot, look.",
+     "next": "r_m_page",
+     "when": {
+      "who": "margot"
+     },
+     "clue": "page",
+     "flag": "page_out"
+    },
+    {
+     "fr": "Je laisse la page dans le bureau.",
+     "en": "I leave the page in the desk.",
+     "next": "page_leave",
+     "act": true,
+     "flag": "left_page",
+     "clue": "page"
+    }
+   ]
+  },
+  "page_hide": {
+   "narr": "You fold it and put it in your sleeve. It weighs nothing. You feel it with every step.",
+   "next": "@back"
+  },
+  "page_leave": {
+   "narr": "You lock it back in with the moth.",
+   "next": "@back"
+  },
+  "morceau_1": {
+   "choice": [
+    {
+     "fr": "Je regarde sous le lit.",
+     "en": "I look under the bed.",
+     "next": "morceau_2",
+     "act": true
+    },
+    {
+     "fr": "Je ne regarde pas.",
+     "en": "I don't look.",
+     "next": "@back",
+     "act": true
+    }
+   ]
+  },
+  "morceau_2": {
+   "narr": "Dust. A slipper. And a curved white piece of last night's cup, with a blue flower on it and something dark dried along the edge.",
+   "next": "morceau_c"
+  },
+  "morceau_c": {
+   "choice": [
+    {
+     "fr": "Je cache le morceau.",
+     "en": "I hide the piece.",
+     "next": "morceau_hide",
+     "act": true,
+     "flag": "hid_morceau",
+     "clue": "morceau"
+    },
+    {
+     "fr": "Margot, c'est quoi ?",
+     "en": "Margot, what is this?",
+     "next": "r_m_morceau",
+     "when": {
+      "who": "margot"
+     },
+     "clue": "morceau"
+    },
+    {
+     "fr": "Margot, c'est à vous ?",
+     "en": "Margot, is this yours?",
+     "next": "r_m_morceau_acc",
+     "when": {
+      "who": "margot"
+     },
+     "clue": "morceau"
+    },
+    {
+     "fr": "Je laisse le morceau sous le lit.",
+     "en": "I leave the piece under the bed.",
+     "next": "morceau_leave",
+     "act": true,
+     "flag": "left_morceau",
+     "clue": "morceau"
+    }
+   ]
+  },
+  "morceau_hide": {
+   "narr": "Into your handkerchief, and into your slipper. When you straighten up, Margot is looking at the fire, very hard.",
+   "next": "@back"
+  },
+  "morceau_leave": {
+   "narr": "You push it a little further back with your toe. Margot has stopped humming. You hadn't noticed she was humming.",
+   "next": "@back"
+  },
+  "r_m_morceau": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "C'est… c'est une tasse. Une vieille tasse.",
+   "en": "It's… it's a cup. An old cup.",
+   "next": "r_m_morceau2"
+  },
+  "r_m_morceau2": {
+   "narr": "She holds out her hand for it. She keeps holding it out.",
+   "next": "r_m_morceau_c"
+  },
+  "r_m_morceau_c": {
+   "choice": [
+    {
+     "fr": "Voilà, Margot.",
+     "en": "Here you are, Margot.",
+     "next": "r_m_give",
+     "flag": "gave_morceau",
+     "opinion": {
+      "margot": 1
+     },
+     "why": "You gave her the piece and asked nothing"
+    },
+    {
+     "fr": "Non. C'est à moi.",
+     "en": "No. It's mine.",
+     "next": "r_m_keep",
+     "flag": "kept_morceau",
+     "opinion": {
+      "margot": -1
+     },
+     "why": "You kept the piece"
+    }
+   ]
+  },
+  "r_m_give": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Merci… Merci, Mademoiselle.",
+   "en": "Thank you… Thank you, Miss.",
+   "next": "r_m_give2"
+  },
+  "r_m_give2": {
+   "narr": "She doesn't put it on the tray with the supper things.",
+   "next": "@back"
+  },
+  "r_m_keep": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Oui. Bien sûr. C'est à vous.",
+   "en": "Yes. Of course. It's yours.",
+   "next": "@back"
+  },
+  "r_m_morceau_acc": {
+   "say": "margot",
+   "face": "angry",
+   "fr": "À moi ? Non ! Non, c'est à la cuisine !",
+   "en": "Mine? No! No, it belongs to the kitchen!",
+   "next": "r_m_morceau_acc2",
+   "flag": "accused_morceau",
+   "opinion": {
+    "margot": -2
+   },
+   "why": "You accused her over the cup"
+  },
+  "r_m_morceau_acc2": {
+   "narr": "You have never seen anybody so frightened of a kitchen.",
+   "next": "@back"
+  },
+  "r_m_ruban": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "C'est pour les fleurs. Il fait froid, non ? Le feu !",
+   "en": "It's for the flowers. It's cold, isn't it? The fire!",
+   "next": "r_m_ruban2"
+  },
+  "r_m_ruban2": {
+   "narr": "The fire is roaring. She puts another log on it anyway.",
+   "next": "@back"
+  },
+  "r_m_ruban_acc": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Non, c'est à Monsieur Adrien. Il est venu avec les fleurs. Pour vous.",
+   "en": "No, it's Monsieur Adrien's. He came with the flowers. For you.",
+   "next": "@back"
+  },
+  "r_m_journal": {
+   "say": "margot",
+   "face": "happy",
+   "fr": "La Pie ! Tout le monde lit La Pie ! Moi, je lis La Pie le lundi !",
+   "en": "The Magpie! Everyone reads The Magpie! I read The Magpie on Mondays!",
+   "next": "r_m_journal2",
+   "flag": "margot_reads"
+  },
+  "r_m_journal2": {
+   "narr": "It's the first time she's looked her age. She remembers who she's talking to, and it goes.",
+   "next": "@back"
+  },
+  "r_m_journal_acc": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Moi ? Je n'écris pas ! Je fais les lits !",
+   "en": "Me? I don't write! I make the beds!",
+   "next": "@back"
+  },
+  "r_m_plume": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "C'est votre plume, Mademoiselle.",
+   "en": "It's your pen, Miss.",
+   "next": "r_m_plume2"
+  },
+  "r_m_plume2": {
+   "narr": "She takes it from you and puts it back on the desk. She puts it on the left.",
+   "next": "@back"
+  },
+  "r_m_plume_acc": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Non, non. C'est à vous. C'est votre plume.",
+   "en": "No, no. It's yours. It's your pen.",
+   "next": "r_m_plume2"
+  },
+  "r_m_cle": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Je ne connais pas cette clé.",
+   "en": "I don't know that key.",
+   "next": "r_m_cle2"
+  },
+  "r_m_cle2": {
+   "narr": "She hasn't looked at it yet.",
+   "next": "@back",
+   "flag": "margot_key"
+  },
+  "r_m_cle_acc": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Non ! Je n'ai pas de clé !",
+   "en": "No! I don't have a key!",
+   "next": "@back",
+   "opinion": {
+    "margot": -1
+   },
+   "why": "You accused her over the key"
+  },
+  "r_m_page": {
+   "if": "margot_reads",
+   "then": "r_m_page_b",
+   "else": "r_m_page_a"
+  },
+  "r_m_page_a": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Je ne sais pas lire, Mademoiselle.",
+   "en": "I can't read, Miss.",
+   "next": "r_m_page2"
+  },
+  "r_m_page_b": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Je ne sais pas… lire, Mademoiselle. Pas ça.",
+   "en": "I can't… read, Miss. Not that.",
+   "next": "r_m_page2"
+  },
+  "r_m_page2": {
+   "narr": "Her eyes go down the page, line by line, and stop at the last one.",
+   "next": "@back",
+   "flag": "showed_page_margot"
+  },
+  "r_m_page_acc": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "C'est votre journal ! Vous êtes malade, Mademoiselle. C'est la fièvre.",
+   "en": "It's your diary! You're ill, Miss. It's the fever.",
+   "next": "@back",
+   "flag": "showed_page_margot"
+  },
+  "q_m_mort": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Je ne sais pas. Tout le monde a peur. Tout le monde parle.",
+   "en": "I don't know. Everyone is frightened. Everyone talks.",
+   "next": "q_m_mort2"
+  },
+  "q_m_mort2": {
+   "narr": "She folds a towel that was already folded.",
+   "next": "@back"
+  },
+  "q_m_tasse": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Du thé. Du lait. De l'eau ! Je ne sais pas.",
+   "en": "Tea. Milk. Water! I don't know.",
+   "next": "q_m_tasse2",
+   "flag": "asked_cup",
+   "opinion": {
+    "margot": -1
+   },
+   "why": "You asked what was in the cup"
+  },
+  "q_m_tasse2": {
+   "narr": "Three answers. You'd only asked for one.",
+   "next": "@back"
+  },
+  "q_m_main": {
+   "say": "margot",
+   "face": "flustered",
+   "fr": "Votre écriture ? Je… oui ? Oui !",
+   "en": "Your handwriting? I… yes? Yes!",
+   "next": "@back"
+  },
+  "nothing_m": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Oui, Mademoiselle ?",
+   "en": "Yes, Miss?",
+   "next": "@back"
+  },
+  "x1": {
+   "if": "accused_morceau",
+   "then": "x1_cold",
+   "else": "x1b"
+  },
+  "x1b": {
+   "if": {
+    "op": [
+     "margot",
+     2
+    ],
+    "ge": true
+   },
+   "then": "x1_warm",
+   "else": "x1_mid"
+  },
+  "x1_cold": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Bonne nuit, Mademoiselle.",
+   "en": "Goodnight, Miss.",
+   "next": "x1_cold2"
+  },
+  "x1_cold2": {
+   "narr": "She takes the candle with her. You hear her stop on the other side of the door, and stand there, and not go.",
+   "next": "x2"
+  },
+  "x1_warm": {
+   "say": "margot",
+   "face": "hurt",
+   "fr": "Bonne nuit, Mademoiselle. Dormez bien. S'il vous plaît.",
+   "en": "Goodnight, Miss. Sleep well. Please.",
+   "next": "x1_warm2"
+  },
+  "x1_warm2": {
+   "narr": "She leaves you the candle. « Please » seems an odd thing to add.",
+   "next": "x2"
+  },
+  "x1_mid": {
+   "say": "margot",
+   "face": "neutral",
+   "fr": "Bonne nuit, Mademoiselle.",
+   "en": "Goodnight, Miss.",
+   "next": "x2"
+  },
+  "x2": {
+   "narr": "The wind gets up. You lie in a dead woman's bed, thinking about your overdue library books.",
+   "next": "x3",
+   "set": {
+    "time": "night",
+    "inBed": true,
+    "margot": null,
+    "player": [
+     6,
+     8
+    ]
+   }
+  },
+  "x3": {
+   "narr": "Three knocks.",
+   "next": "x4",
+   "sfx": "knock"
+  },
+  "x4": {
+   "if": {
+    "op": [
+     "margot",
+     2
+    ],
+    "ge": true
+   },
+   "then": "x4w",
+   "else": "x5"
+  },
+  "x4w": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Mademoiselle ! C'est Monsieur Adrien ! Il est là !",
+   "en": "Miss! It's Monsieur Adrien! He's here!",
+   "next": "x5"
+  },
+  "x5": {
+   "narr": "He's in the doorway with rain in his hair and no hat. He has clearly been walking about on a moor in the dark. The cat goes straight to him, the traitor.",
+   "next": "x6",
+   "set": {
+    "inBed": false,
+    "adrien": [
+     6,
+     8
+    ],
+    "player": [
+     4,
+     6
+    ],
+    "chat": [
+     7,
+     9
+    ]
+   }
+  },
+  "x6": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Pardon. Il est tard.",
+   "en": "Sorry. It's late.",
+   "next": "x7"
+  },
+  "x7": {
+   "if": "tu_adrien",
+   "then": "x7tu",
+   "else": "x7r"
+  },
+  "x7tu": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Pas de « tu » ce soir ? Non ? Bien.",
+   "en": "No « tu » this evening? No? Good.",
+   "next": "x7r"
+  },
+  "x7r": {
+   "if": "took_ruban",
+   "then": "x7ruban",
+   "else": "x8"
+  },
+  "x7ruban": {
+   "narr": "His eyes go to your sleeve, where the end of a black ribbon has worked loose. He doesn't ask for it back.",
+   "next": "x8"
+  },
+  "x8": {
+   "if": "apology",
+   "then": "x8a",
+   "else": "x8c"
+  },
+  "x8a": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Ce matin, vous dites : « Je suis désolée. »",
+   "en": "This morning, you say: « I am sorry. »",
+   "next": "x9"
+  },
+  "x8b": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Margot dit… que vous êtes désolée.",
+   "en": "Margot says… that you are sorry.",
+   "next": "x8b2"
+  },
+  "x8b2": {
+   "narr": "She heard you practising. She went and told him. In the rain.",
+   "next": "x9",
+   "flag": "margot_told"
+  },
+  "x9": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "C'est vrai ?",
+   "en": "Is it true?",
+   "next": "t4"
+  },
+  "t4": {
+   "tiles": [
+    "Oui",
+    "Non",
+    "c'est",
+    "vrai",
+    "je",
+    "suis",
+    "désolée",
+    "ne",
+    "sais",
+    "pas"
+   ],
+   "en": [
+    "yes",
+    "no",
+    "it is",
+    "true",
+    "I",
+    "am",
+    "sorry",
+    "not (part 1)",
+    "know",
+    "not (part 2)"
+   ],
+   "prompt": "« C'est vrai ? » Answer him.",
+   "you": "m",
+   "rules": [
+    {
+     "match": "ne suis pas désolée|non",
+     "next": "t4_no",
+     "flag": "denied",
+     "opinion": {
+      "adrien": -1
+     },
+     "why": "You took it back"
+    },
+    {
+     "match": "sais pas",
+     "next": "t4_dunno"
+    },
+    {
+     "match": "désolée",
+     "next": "t4_yes",
+     "flag": "confirmed",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said it twice",
+     "prod": [
+      "désolé"
+     ]
+    },
+    {
+     "match": "vrai|oui",
+     "next": "t4_yes",
+     "flag": "confirmed",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said it was true"
+    },
+    {
+     "match": "",
+     "next": "t4_odd"
+    }
+   ]
+  },
+  "t4_no": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Non. Alors, pourquoi ces mots ?",
+   "en": "No. Then why those words?",
+   "next": "z1"
+  },
+  "t4_dunno": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Vous ne savez pas. Moi, je veux savoir.",
+   "en": "You don't know. I want to know.",
+   "next": "z1"
+  },
+  "t4_yes": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Vrai…",
+   "en": "True…",
+   "next": "t4_yes2"
+  },
+  "t4_yes2": {
+   "narr": "He says the word as if it might go off.",
+   "next": "z1"
+  },
+  "t4_odd": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Je ne comprends pas. Mais je veux savoir.",
+   "en": "I don't understand. But I want to know.",
+   "next": "z1"
+  },
+  "z1": {
+   "narr": "He puts a sheet of paper on your desk, and beside it, very precisely, the pen.",
+   "next": "z2",
+   "set": {
+    "adrien": [
+     9,
+     9
+    ],
+    "player": [
+     8,
+     9
+    ]
+   }
+  },
+  "z2": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Écrivez votre nom.",
+   "en": "Write your name.",
+   "next": "z3"
+  },
+  "z3": {
+   "narr": "It's such a small thing to ask. He isn't looking at the paper at all.",
+   "next": "z4"
+  },
+  "z4": {
+   "choice": [
+    {
+     "fr": "J'écris avec la main droite.",
+     "en": "I write with my right hand.",
+     "next": "z5r",
+     "act": true,
+     "flag": "right_hand",
+     "suspicion": 2,
+     "swhy": "You picked up the pen with your right hand"
+    },
+    {
+     "fr": "J'écris avec la main gauche.",
+     "en": "I write with my left hand.",
+     "next": "z5l",
+     "act": true,
+     "flag": "left_hand"
+    },
+    {
+     "fr": "Non. Pourquoi ?",
+     "en": "No. Why?",
+     "next": "z5n",
+     "flag": "refused_pen",
+     "suspicion": 1,
+     "swhy": "You wouldn't write your name"
+    }
+   ]
+  },
+  "z5r": {
+   "narr": "« Séverine ». Rather good, actually. You look up, pleased. He hasn't read it. He's watching your hand.",
+   "next": "z6r"
+  },
+  "z6r": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "La main droite.",
+   "en": "The right hand.",
+   "next": "z7"
+  },
+  "z5l": {
+   "narr": "It looks as if a spider fell in the ink and died slowly. You blame the fever. He nods. He picks up the page and holds it to the light for a long time.",
+   "next": "z6l"
+  },
+  "z6l": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Votre main est… fatiguée ?",
+   "en": "Your hand is… tired?",
+   "next": "z7"
+  },
+  "z5n": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Parce que j'ai peur.",
+   "en": "Because I'm frightened.",
+   "next": "z6n"
+  },
+  "z6n": {
+   "narr": "It's the last thing you expected him to say. By the look of him, he feels the same.",
+   "next": "z7"
+  },
+  "z7": {
+   "narr": "He takes a letter from inside his coat. It has been folded and unfolded so many times that it's gone as soft as cloth.",
+   "next": "z8"
+  },
+  "z8": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Personne ne connaît cette lettre. Personne.",
+   "en": "Nobody knows about this letter. Nobody.",
+   "next": "z9"
+  },
+  "z9": {
+   "letter": [
+    "Adrien,",
+    "Je suis désolée.",
+    "S."
+   ],
+   "paper": "old",
+   "thumb": true,
+   "fr": "Adrien, je suis désolée.",
+   "en": "Adrien, I am sorry. S.",
+   "next": "z10",
+   "clue": "lettre"
+  },
+  "z10": {
+   "narr": "It's her handwriting. They're your words. He's holding it so that his thumb covers the bottom line, and he sees you notice.",
+   "next": "z11"
+  },
+  "z11": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Elle dit ces mots une fois. Une seule fois.",
+   "en": "She says those words once. Only once.",
+   "next": "z12"
+  },
+  "z12": {
+   "narr": "It takes you a moment to hear it. Not *vous*. *Elle*.",
+   "next": "z13"
+  },
+  "z13": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Alors… qui êtes-vous ?",
+   "en": "So… who are you?",
+   "next": "end3"
+  },
+  "end3": {
+   "recap": true,
+   "title": "La nuit",
+   "next": "fin",
+   "last": true
+  },
+  "fin": {
+   "end": true
+  },
+  "x8c": {
+   "if": "sorry_adrien",
+   "then": "x8a",
+   "else": "x8b"
+  }
+ }
+}

@@ -1,6 +1,39 @@
 {
-  "margot": { "name": "Margot", "portraits": "art/portraits/margot/", "ext": "svg", "pitch": 1.15,
-    "faces": ["neutral", "happy", "angry", "hurt", "flustered", "scared"] },
-  "severine": { "name": "Séverine", "portraits": "art/portraits/severine/", "ext": "svg", "pitch": 0.95,
-    "faces": ["neutral"] }
+ "margot": {
+  "name": "Margot",
+  "portraits": "art/portraits/margot/",
+  "ext": "svg",
+  "pitch": 1.15,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ },
+ "severine": {
+  "name": "Séverine",
+  "portraits": "art/portraits/severine/",
+  "ext": "svg",
+  "pitch": 0.95,
+  "faces": [
+   "neutral"
+  ]
+ },
+ "adrien": {
+  "name": "Adrien",
+  "portraits": "art/portraits/adrien/",
+  "ext": "svg",
+  "pitch": 0.7,
+  "faces": [
+   "neutral",
+   "happy",
+   "angry",
+   "hurt",
+   "flustered",
+   "scared"
+  ]
+ }
 }

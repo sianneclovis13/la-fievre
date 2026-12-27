@@ -47,12 +47,6 @@
   "info": "past form",
   "rank": 333
  },
- "attend": {
-  "lemma": "attendre",
-  "en": "waits, is waiting",
-  "info": "verb",
-  "rank": 564
- },
  "au": {
   "lemma": "à",
   "en": "to the, at the (à + le)",
@@ -299,12 +293,6 @@
   "info": "",
   "rank": 2943
  },
- "lit": {
-  "lemma": "lit",
-  "en": "bed",
-  "info": "masculine: un lit",
-  "rank": 551
- },
  "mademoiselle": {
   "lemma": "mademoiselle",
   "en": "Miss",
@@ -533,6 +521,12 @@
   "info": "with masculine nouns",
   "rank": 10
  },
+ "une": {
+  "lemma": "un / une",
+  "en": "a, one",
+  "info": "with feminine nouns",
+  "rank": 23
+ },
  "va": {
   "lemma": "aller",
   "en": "goes (tout va bien: all is well)",
@@ -556,5 +550,1637 @@
   "en": "you (polite, or several people)",
   "info": "",
   "rank": 8
+ },
+ "accord": {
+  "lemma": "d'accord",
+  "en": "agreement (d'accord: all right, OK)",
+  "info": "masculine",
+  "rank": 126
+ },
+ "ai": {
+  "lemma": "avoir",
+  "en": "have (j'ai)",
+  "info": "verb",
+  "rank": 28
+ },
+ "aime": {
+  "lemma": "aimer",
+  "en": "love, like",
+  "info": "verb",
+  "rank": 155
+ },
+ "allez": {
+  "lemma": "aller",
+  "en": "go (vous allez)",
+  "info": "verb",
+  "rank": 113
+ },
+ "alors": {
+  "lemma": "alors",
+  "en": "so, then",
+  "info": "",
+  "rank": 87
+ },
+ "amie": {
+  "lemma": "ami",
+  "en": "friend (a woman)",
+  "info": "feminine: une amie",
+  "rank": 554
+ },
+ "amour": {
+  "lemma": "amour",
+  "en": "love",
+  "info": "masculine: l'amour",
+  "rank": 299
+ },
+ "après": {
+  "lemma": "après",
+  "en": "after",
+  "info": "",
+  "rank": 148
+ },
+ "arbre": {
+  "lemma": "arbre",
+  "en": "tree",
+  "info": "masculine: un arbre",
+  "rank": 1758
+ },
+ "as": {
+  "lemma": "avoir",
+  "en": "have (tu as)",
+  "info": "verb",
+  "rank": 57
+ },
+ "assez": {
+  "lemma": "assez",
+  "en": "enough",
+  "info": "",
+  "rank": 235
+ },
+ "attend": {
+  "lemma": "attendre",
+  "en": "waits, is waiting",
+  "info": "verb",
+  "rank": 564
+ },
+ "attendez": {
+  "lemma": "attendre",
+  "en": "wait! (vous)",
+  "info": "verb",
+  "rank": 393
+ },
+ "attends": {
+  "lemma": "attendre",
+  "en": "wait (j'attends)",
+  "info": "verb",
+  "rank": 230
+ },
+ "aujourd": {
+  "lemma": "aujourd'hui",
+  "en": "today (aujourd'hui)",
+  "info": "",
+  "rank": 22731
+ },
+ "aussi": {
+  "lemma": "aussi",
+  "en": "also, too",
+  "info": "",
+  "rank": 100
+ },
+ "bague": {
+  "lemma": "bague",
+  "en": "ring",
+  "info": "feminine: une bague",
+  "rank": 2069
+ },
+ "bal": {
+  "lemma": "bal",
+  "en": "ball (a dance)",
+  "info": "masculine: un bal",
+  "rank": 1853
+ },
+ "banc": {
+  "lemma": "banc",
+  "en": "bench",
+  "info": "masculine: un banc",
+  "rank": 5821
+ },
+ "beau": {
+  "lemma": "beau",
+  "en": "handsome, beautiful",
+  "info": "adjective, masculine",
+  "rank": 427
+ },
+ "beaucoup": {
+  "lemma": "beaucoup",
+  "en": "a lot, much",
+  "info": "",
+  "rank": 170
+ },
+ "belle": {
+  "lemma": "beau",
+  "en": "beautiful",
+  "info": "adjective, feminine",
+  "rank": 402
+ },
+ "blanc": {
+  "lemma": "blanc",
+  "en": "white",
+  "info": "adjective, masculine",
+  "rank": 1010
+ },
+ "blanche": {
+  "lemma": "blanc",
+  "en": "white",
+  "info": "adjective, feminine",
+  "rank": 1500
+ },
+ "blanches": {
+  "lemma": "blanc",
+  "en": "white",
+  "info": "adjective, feminine plural",
+  "rank": 5634
+ },
+ "bleu": {
+  "lemma": "bleu",
+  "en": "blue",
+  "info": "adjective, masculine",
+  "rank": 1581
+ },
+ "bon": {
+  "lemma": "bon",
+  "en": "good",
+  "info": "adjective, masculine",
+  "rank": 93
+ },
+ "bonne": {
+  "lemma": "bon",
+  "en": "good (bonne nuit: goodnight)",
+  "info": "adjective, feminine",
+  "rank": 172
+ },
+ "boue": {
+  "lemma": "boue",
+  "en": "mud",
+  "info": "feminine: la boue",
+  "rank": 4356
+ },
+ "bougie": {
+  "lemma": "bougie",
+  "en": "candle",
+  "info": "feminine: une bougie",
+  "rank": 7826
+ },
+ "bus": {
+  "lemma": "bus",
+  "en": "bus",
+  "info": "masculine: un bus",
+  "rank": 1429
+ },
+ "cache": {
+  "lemma": "cacher",
+  "en": "hide (je cache)",
+  "info": "verb",
+  "rank": 1803
+ },
+ "cachez": {
+  "lemma": "cacher",
+  "en": "hide (vous cachez)",
+  "info": "verb",
+  "rank": 7273
+ },
+ "café": {
+  "lemma": "café",
+  "en": "coffee, café",
+  "info": "masculine: un café",
+  "rank": 598
+ },
+ "casse": {
+  "lemma": "casser",
+  "en": "break",
+  "info": "verb",
+  "rank": 2031
+ },
+ "cassée": {
+  "lemma": "cassé",
+  "en": "broken",
+  "info": "adjective, feminine",
+  "rank": 4192
+ },
+ "ces": {
+  "lemma": "ce",
+  "en": "these, those",
+  "info": "",
+  "rank": 111
+ },
+ "cette": {
+  "lemma": "ce",
+  "en": "this, that",
+  "info": "with feminine nouns",
+  "rank": 79
+ },
+ "chapeau": {
+  "lemma": "chapeau",
+  "en": "hat",
+  "info": "masculine: un chapeau",
+  "rank": 1723
+ },
+ "chat": {
+  "lemma": "chat",
+  "en": "cat",
+  "info": "masculine: un chat",
+  "rank": 1442
+ },
+ "chaud": {
+  "lemma": "chaud",
+  "en": "hot, warm (j'ai chaud: I'm hot)",
+  "info": "adjective, masculine",
+  "rank": 922
+ },
+ "chaude": {
+  "lemma": "chaud",
+  "en": "hot, warm",
+  "info": "adjective, feminine",
+  "rank": 3071
+ },
+ "chausson": {
+  "lemma": "chausson",
+  "en": "slipper",
+  "info": "masculine: un chausson",
+  "rank": 43754
+ },
+ "chez": {
+  "lemma": "chez",
+  "en": "at the home of",
+  "info": "",
+  "rank": 167
+ },
+ "chiens": {
+  "lemma": "chien",
+  "en": "dogs",
+  "info": "masculine: un chien",
+  "rank": 1596
+ },
+ "chose": {
+  "lemma": "chose",
+  "en": "thing (quelque chose: something)",
+  "info": "feminine: une chose",
+  "rank": 92
+ },
+ "clé": {
+  "lemma": "clé",
+  "en": "key",
+  "info": "feminine: une clé",
+  "rank": 1025
+ },
+ "comme": {
+  "lemma": "comme",
+  "en": "like, as",
+  "info": "",
+  "rank": 63
+ },
+ "connais": {
+  "lemma": "connaître",
+  "en": "know (a person or thing)",
+  "info": "verb",
+  "rank": 282
+ },
+ "connaît": {
+  "lemma": "connaître",
+  "en": "knows (a person or thing)",
+  "info": "verb",
+  "rank": 936
+ },
+ "content": {
+  "lemma": "content",
+  "en": "happy, pleased (a man)",
+  "info": "adjective, masculine",
+  "rank": 724
+ },
+ "contente": {
+  "lemma": "content",
+  "en": "happy, pleased (a woman)",
+  "info": "adjective, feminine",
+  "rank": 1125
+ },
+ "criez": {
+  "lemma": "crier",
+  "en": "shout (vous criez)",
+  "info": "verb",
+  "rank": 10113
+ },
+ "cuisine": {
+  "lemma": "cuisine",
+  "en": "kitchen",
+  "info": "feminine: une cuisine",
+  "rank": 998
+ },
+ "d": {
+  "lemma": "de",
+  "en": "of, from (de, before a vowel)",
+  "info": "",
+  "rank": 1325
+ },
+ "dame": {
+  "lemma": "dame",
+  "en": "lady",
+  "info": "feminine: une dame",
+  "rank": 1005
+ },
+ "de": {
+  "lemma": "de",
+  "en": "of, from, some",
+  "info": "",
+  "rank": 1
+ },
+ "debout": {
+  "lemma": "debout",
+  "en": "standing up",
+  "info": "",
+  "rank": 967
+ },
+ "dehors": {
+  "lemma": "dehors",
+  "en": "outside",
+  "info": "",
+  "rank": 430
+ },
+ "demain": {
+  "lemma": "demain",
+  "en": "tomorrow",
+  "info": "",
+  "rank": 274
+ },
+ "demoiselle": {
+  "lemma": "demoiselle",
+  "en": "young lady",
+  "info": "feminine",
+  "rank": 4546
+ },
+ "depuis": {
+  "lemma": "depuis",
+  "en": "since, for",
+  "info": "",
+  "rank": 169
+ },
+ "derrière": {
+  "lemma": "derrière",
+  "en": "behind",
+  "info": "",
+  "rank": 477
+ },
+ "des": {
+  "lemma": "des",
+  "en": "some, of the",
+  "info": "",
+  "rank": 30
+ },
+ "deux": {
+  "lemma": "deux",
+  "en": "two",
+  "info": "",
+  "rank": 110
+ },
+ "devant": {
+  "lemma": "devant",
+  "en": "in front of",
+  "info": "",
+  "rank": 387
+ },
+ "dis": {
+  "lemma": "dire",
+  "en": "say (je dis, tu dis)",
+  "info": "verb",
+  "rank": 178
+ },
+ "dit": {
+  "lemma": "dire",
+  "en": "says",
+  "info": "verb",
+  "rank": 71
+ },
+ "dites": {
+  "lemma": "dire",
+  "en": "say (vous dites)",
+  "info": "verb",
+  "rank": 471
+ },
+ "dix": {
+  "lemma": "dix",
+  "en": "ten",
+  "info": "",
+  "rank": 757
+ },
+ "dormez": {
+  "lemma": "dormir",
+  "en": "sleep (vous dormez)",
+  "info": "verb",
+  "rank": 6180
+ },
+ "dors": {
+  "lemma": "dormir",
+  "en": "sleep (je dors)",
+  "info": "verb",
+  "rank": 1751
+ },
+ "dort": {
+  "lemma": "dormir",
+  "en": "sleeps, is asleep",
+  "info": "verb",
+  "rank": 2068
+ },
+ "doux": {
+  "lemma": "doux",
+  "en": "soft, gentle",
+  "info": "adjective, masculine",
+  "rank": 1779
+ },
+ "droite": {
+  "lemma": "droit",
+  "en": "right (la main droite)",
+  "info": "adjective, feminine",
+  "rank": 986
+ },
+ "drôle": {
+  "lemma": "drôle",
+  "en": "funny",
+  "info": "adjective",
+  "rank": 565
+ },
+ "du": {
+  "lemma": "du",
+  "en": "of the, some (de + le)",
+  "info": "",
+  "rank": 39
+ },
+ "eau": {
+  "lemma": "eau",
+  "en": "water",
+  "info": "feminine: une eau",
+  "rank": 398
+ },
+ "elle": {
+  "lemma": "elle",
+  "en": "she, it",
+  "info": "",
+  "rank": 35
+ },
+ "encore": {
+  "lemma": "encore",
+  "en": "again, still (pas encore: not yet)",
+  "info": "",
+  "rank": 121
+ },
+ "expliquez": {
+  "lemma": "expliquer",
+  "en": "explain (vous)",
+  "info": "verb",
+  "rank": 10627
+ },
+ "faim": {
+  "lemma": "faim",
+  "en": "hunger (avoir faim: to be hungry)",
+  "info": "feminine: la faim",
+  "rank": 832
+ },
+ "fais": {
+  "lemma": "faire",
+  "en": "do, make (je fais)",
+  "info": "verb",
+  "rank": 119
+ },
+ "fait": {
+  "lemma": "faire",
+  "en": "does, makes (il fait froid: it's cold)",
+  "info": "verb",
+  "rank": 51
+ },
+ "fatigué": {
+  "lemma": "fatigué",
+  "en": "tired (a man)",
+  "info": "adjective, masculine",
+  "rank": 1901
+ },
+ "fatiguée": {
+  "lemma": "fatigué",
+  "en": "tired (a woman)",
+  "info": "adjective, feminine",
+  "rank": 2412
+ },
+ "ferme": {
+  "lemma": "fermer",
+  "en": "close",
+  "info": "verb",
+  "rank": 604
+ },
+ "fermé": {
+  "lemma": "fermé",
+  "en": "closed, locked",
+  "info": "adjective, masculine",
+  "rank": 1734
+ },
+ "fesses": {
+  "lemma": "fesse",
+  "en": "bottom, buttocks",
+  "info": "feminine plural",
+  "rank": 1869
+ },
+ "fini": {
+  "lemma": "finir",
+  "en": "finished (j'ai fini)",
+  "info": "past form",
+  "rank": 308
+ },
+ "fleurs": {
+  "lemma": "fleur",
+  "en": "flowers",
+  "info": "feminine: une fleur",
+  "rank": 1403
+ },
+ "fois": {
+  "lemma": "fois",
+  "en": "time (une fois: once)",
+  "info": "feminine",
+  "rank": 132
+ },
+ "froid": {
+  "lemma": "froid",
+  "en": "cold (j'ai froid: I'm cold)",
+  "info": "adjective, masculine",
+  "rank": 949
+ },
+ "froide": {
+  "lemma": "froid",
+  "en": "cold",
+  "info": "adjective, feminine",
+  "rank": 3316
+ },
+ "gare": {
+  "lemma": "gare",
+  "en": "station",
+  "info": "feminine: une gare",
+  "rank": 2316
+ },
+ "gauche": {
+  "lemma": "gauche",
+  "en": "left",
+  "info": "",
+  "rank": 863
+ },
+ "grand": {
+  "lemma": "grand",
+  "en": "big, tall",
+  "info": "adjective, masculine",
+  "rank": 270
+ },
+ "grande": {
+  "lemma": "grand",
+  "en": "big, tall",
+  "info": "adjective, feminine",
+  "rank": 459
+ },
+ "grenouille": {
+  "lemma": "grenouille",
+  "en": "frog",
+  "info": "feminine: une grenouille",
+  "rank": 7098
+ },
+ "gris": {
+  "lemma": "gris",
+  "en": "grey",
+  "info": "adjective, masculine",
+  "rank": 4692
+ },
+ "haie": {
+  "lemma": "haie",
+  "en": "hedge",
+  "info": "feminine: une haie",
+  "rank": 22201
+ },
+ "haute": {
+  "lemma": "haut",
+  "en": "high, tall",
+  "info": "adjective, feminine",
+  "rank": 2076
+ },
+ "heures": {
+  "lemma": "heure",
+  "en": "hours, o'clock",
+  "info": "feminine: une heure",
+  "rank": 340
+ },
+ "hier": {
+  "lemma": "hier",
+  "en": "yesterday",
+  "info": "",
+  "rank": 421
+ },
+ "hiver": {
+  "lemma": "hiver",
+  "en": "winter",
+  "info": "masculine: un hiver",
+  "rank": 2589
+ },
+ "hui": {
+  "lemma": "aujourd'hui",
+  "en": "today (aujourd'hui)",
+  "info": "",
+  "rank": 9881
+ },
+ "ici": {
+  "lemma": "ici",
+  "en": "here",
+  "info": "",
+  "rank": 67
+ },
+ "idiots": {
+  "lemma": "idiot",
+  "en": "idiots",
+  "info": "masculine",
+  "rank": 2976
+ },
+ "jamais": {
+  "lemma": "jamais",
+  "en": "never",
+  "info": "",
+  "rank": 98
+ },
+ "jaune": {
+  "lemma": "jaune",
+  "en": "yellow",
+  "info": "adjective",
+  "rank": 3033
+ },
+ "jeu": {
+  "lemma": "jeu",
+  "en": "game",
+  "info": "masculine: un jeu",
+  "rank": 492
+ },
+ "joli": {
+  "lemma": "joli",
+  "en": "pretty",
+  "info": "adjective, masculine",
+  "rank": 913
+ },
+ "jolie": {
+  "lemma": "joli",
+  "en": "pretty",
+  "info": "adjective, feminine",
+  "rank": 855
+ },
+ "journal": {
+  "lemma": "journal",
+  "en": "newspaper, diary",
+  "info": "masculine: un journal",
+  "rank": 1098
+ },
+ "juge": {
+  "lemma": "juger",
+  "en": "judges",
+  "info": "verb",
+  "rank": 964
+ },
+ "laine": {
+  "lemma": "laine",
+  "en": "wool",
+  "info": "feminine: la laine",
+  "rank": 9669
+ },
+ "laisse": {
+  "lemma": "laisser",
+  "en": "leave, let",
+  "info": "verb",
+  "rank": 330
+ },
+ "lait": {
+  "lemma": "lait",
+  "en": "milk",
+  "info": "masculine: le lait",
+  "rank": 1606
+ },
+ "les": {
+  "lemma": "le / la",
+  "en": "the",
+  "info": "plural",
+  "rank": 18
+ },
+ "lettre": {
+  "lemma": "lettre",
+  "en": "letter",
+  "info": "feminine: une lettre",
+  "rank": 934
+ },
+ "lettres": {
+  "lemma": "lettre",
+  "en": "letters",
+  "info": "feminine: une lettre",
+  "rank": 1671
+ },
+ "ligne": {
+  "lemma": "ligne",
+  "en": "line, row",
+  "info": "feminine: une ligne",
+  "rank": 838
+ },
+ "lire": {
+  "lemma": "lire",
+  "en": "to read",
+  "info": "verb",
+  "rank": 911
+ },
+ "lis": {
+  "lemma": "lire",
+  "en": "read (je lis)",
+  "info": "verb",
+  "rank": 2062
+ },
+ "lit": {
+  "lemma": "lit",
+  "en": "bed (un lit), or reads (il lit)",
+  "info": "masculine: un lit",
+  "rank": 551
+ },
+ "lits": {
+  "lemma": "lit",
+  "en": "beds",
+  "info": "masculine: un lit",
+  "rank": 6720
+ },
+ "livre": {
+  "lemma": "livre",
+  "en": "book",
+  "info": "masculine: un livre",
+  "rank": 668
+ },
+ "livres": {
+  "lemma": "livre",
+  "en": "books",
+  "info": "masculine: un livre",
+  "rank": 1139
+ },
+ "longtemps": {
+  "lemma": "longtemps",
+  "en": "a long time",
+  "info": "",
+  "rank": 338
+ },
+ "lui": {
+  "lemma": "lui",
+  "en": "him (à lui: his)",
+  "info": "",
+  "rank": 72
+ },
+ "lundi": {
+  "lemma": "lundi",
+  "en": "Monday",
+  "info": "masculine",
+  "rank": 2182
+ },
+ "lune": {
+  "lemma": "lune",
+  "en": "moon",
+  "info": "feminine: la lune",
+  "rank": 1195
+ },
+ "m": {
+  "lemma": "me",
+  "en": "me (me, before a vowel)",
+  "info": "",
+  "rank": 1060
+ },
+ "ma": {
+  "lemma": "mon",
+  "en": "my",
+  "info": "with feminine nouns",
+  "rank": 68
+ },
+ "main": {
+  "lemma": "main",
+  "en": "hand",
+  "info": "feminine: une main",
+  "rank": 373
+ },
+ "maintenant": {
+  "lemma": "maintenant",
+  "en": "now",
+  "info": "",
+  "rank": 107
+ },
+ "maison": {
+  "lemma": "maison",
+  "en": "house",
+  "info": "feminine: une maison",
+  "rank": 189
+ },
+ "mange": {
+  "lemma": "manger",
+  "en": "eats",
+  "info": "verb",
+  "rank": 1018
+ },
+ "mangé": {
+  "lemma": "manger",
+  "en": "eaten (j'ai mangé: I ate)",
+  "info": "past form",
+  "rank": 1329
+ },
+ "marron": {
+  "lemma": "marron",
+  "en": "brown",
+  "info": "adjective",
+  "rank": 6909
+ },
+ "me": {
+  "lemma": "me",
+  "en": "me",
+  "info": "",
+  "rank": 36
+ },
+ "mensonges": {
+  "lemma": "mensonge",
+  "en": "lies",
+  "info": "masculine: un mensonge",
+  "rank": 2453
+ },
+ "merci": {
+  "lemma": "merci",
+  "en": "thank you",
+  "info": "",
+  "rank": 95
+ },
+ "mes": {
+  "lemma": "mon",
+  "en": "my",
+  "info": "with plural nouns",
+  "rank": 123
+ },
+ "met": {
+  "lemma": "mettre",
+  "en": "puts",
+  "info": "verb",
+  "rank": 979
+ },
+ "miaou": {
+  "lemma": "miaou",
+  "en": "miaow",
+  "info": "",
+  "rank": 19539
+ },
+ "mon": {
+  "lemma": "mon",
+  "en": "my",
+  "info": "with masculine nouns",
+  "rank": 47
+ },
+ "monte": {
+  "lemma": "monter",
+  "en": "climbs, goes up",
+  "info": "verb",
+  "rank": 999
+ },
+ "morceau": {
+  "lemma": "morceau",
+  "en": "piece",
+  "info": "masculine: un morceau",
+  "rank": 1669
+ },
+ "mort": {
+  "lemma": "mort",
+  "en": "dead (a man)",
+  "info": "adjective, masculine",
+  "rank": 173
+ },
+ "morte": {
+  "lemma": "mort",
+  "en": "dead (a woman)",
+  "info": "adjective, feminine",
+  "rank": 579
+ },
+ "mortes": {
+  "lemma": "mort",
+  "en": "dead",
+  "info": "adjective, feminine plural",
+  "rank": 4517
+ },
+ "mots": {
+  "lemma": "mot",
+  "en": "words",
+  "info": "masculine: un mot",
+  "rank": 814
+ },
+ "méchante": {
+  "lemma": "méchant",
+  "en": "wicked, unkind (a woman)",
+  "info": "adjective, feminine",
+  "rank": 3913
+ },
+ "neige": {
+  "lemma": "neige",
+  "en": "snow",
+  "info": "feminine: la neige",
+  "rank": 2123
+ },
+ "nez": {
+  "lemma": "nez",
+  "en": "nose",
+  "info": "masculine: un nez",
+  "rank": 1153
+ },
+ "noir": {
+  "lemma": "noir",
+  "en": "black, dark",
+  "info": "adjective, masculine",
+  "rank": 750
+ },
+ "noires": {
+  "lemma": "noir",
+  "en": "black",
+  "info": "adjective, feminine plural",
+  "rank": 5704
+ },
+ "nom": {
+  "lemma": "nom",
+  "en": "name",
+  "info": "masculine: un nom",
+  "rank": 204
+ },
+ "nuit": {
+  "lemma": "nuit",
+  "en": "night",
+  "info": "feminine: une nuit",
+  "rank": 207
+ },
+ "occupé": {
+  "lemma": "occupé",
+  "en": "busy (a man)",
+  "info": "adjective, masculine",
+  "rank": 1223
+ },
+ "oiseau": {
+  "lemma": "oiseau",
+  "en": "bird",
+  "info": "masculine: un oiseau",
+  "rank": 2046
+ },
+ "on": {
+  "lemma": "on",
+  "en": "we, people, someone",
+  "info": "",
+  "rank": 21
+ },
+ "onze": {
+  "lemma": "onze",
+  "en": "eleven",
+  "info": "",
+  "rank": 6109
+ },
+ "orange": {
+  "lemma": "orange",
+  "en": "orange",
+  "info": "adjective",
+  "rank": 3288
+ },
+ "ouvert": {
+  "lemma": "ouvert",
+  "en": "open",
+  "info": "adjective, masculine",
+  "rank": 1121
+ },
+ "page": {
+  "lemma": "page",
+  "en": "page",
+  "info": "feminine: une page",
+  "rank": 1854
+ },
+ "panier": {
+  "lemma": "panier",
+  "en": "basket",
+  "info": "masculine: un panier",
+  "rank": 4799
+ },
+ "papier": {
+  "lemma": "papier",
+  "en": "paper",
+  "info": "masculine: un papier",
+  "rank": 1455
+ },
+ "papillon": {
+  "lemma": "papillon",
+  "en": "butterfly, moth",
+  "info": "masculine: un papillon",
+  "rank": 6026
+ },
+ "par": {
+  "lemma": "par",
+  "en": "by, through (par là: that way)",
+  "info": "",
+  "rank": 90
+ },
+ "parle": {
+  "lemma": "parler",
+  "en": "talks, speaks",
+  "info": "verb",
+  "rank": 265
+ },
+ "parlez": {
+  "lemma": "parler",
+  "en": "talk, speak (vous parlez)",
+  "info": "verb",
+  "rank": 856
+ },
+ "part": {
+  "lemma": "partir",
+  "en": "leaves",
+  "info": "verb",
+  "rank": 267
+ },
+ "parti": {
+  "lemma": "partir",
+  "en": "gone, left (il est parti: he has gone)",
+  "info": "past form",
+  "rank": 396
+ },
+ "patte": {
+  "lemma": "patte",
+  "en": "paw",
+  "info": "feminine: une patte",
+  "rank": 8043
+ },
+ "perds": {
+  "lemma": "perdre",
+  "en": "lose (je perds)",
+  "info": "verb",
+  "rank": 1842
+ },
+ "perdez": {
+  "lemma": "perdre",
+  "en": "lose (vous perdez)",
+  "info": "verb",
+  "rank": 4213
+ },
+ "perdu": {
+  "lemma": "perdre",
+  "en": "lost (j'ai perdu: I've lost)",
+  "info": "past form",
+  "rank": 367
+ },
+ "personne": {
+  "lemma": "personne",
+  "en": "nobody, person",
+  "info": "",
+  "rank": 144
+ },
+ "petite": {
+  "lemma": "petit",
+  "en": "small",
+  "info": "adjective, feminine",
+  "rank": 280
+ },
+ "peu": {
+  "lemma": "peu",
+  "en": "little (un peu: a little)",
+  "info": "",
+  "rank": 116
+ },
+ "pie": {
+  "lemma": "pie",
+  "en": "magpie",
+  "info": "feminine: une pie",
+  "rank": 13390
+ },
+ "pieds": {
+  "lemma": "pied",
+  "en": "feet",
+  "info": "masculine: un pied",
+  "rank": 878
+ },
+ "plaît": {
+  "lemma": "plaire",
+  "en": "pleases (s'il vous plaît: please)",
+  "info": "verb",
+  "rank": 240
+ },
+ "plume": {
+  "lemma": "plume",
+  "en": "pen, quill, feather",
+  "info": "feminine: une plume",
+  "rank": 7365
+ },
+ "plus": {
+  "lemma": "plus",
+  "en": "more (ne… plus: no longer)",
+  "info": "",
+  "rank": 46
+ },
+ "poche": {
+  "lemma": "poche",
+  "en": "pocket",
+  "info": "feminine: une poche",
+  "rank": 1829
+ },
+ "poisson": {
+  "lemma": "poisson",
+  "en": "fish",
+  "info": "masculine: un poisson",
+  "rank": 1593
+ },
+ "portail": {
+  "lemma": "portail",
+  "en": "gate",
+  "info": "masculine: un portail",
+  "rank": 5527
+ },
+ "poulet": {
+  "lemma": "poulet",
+  "en": "chicken",
+  "info": "masculine: un poulet",
+  "rank": 1879
+ },
+ "pour": {
+  "lemma": "pour",
+  "en": "for",
+  "info": "",
+  "rank": 27
+ },
+ "prends": {
+  "lemma": "prendre",
+  "en": "take (je prends)",
+  "info": "verb",
+  "rank": 307
+ },
+ "problème": {
+  "lemma": "problème",
+  "en": "problem",
+  "info": "masculine: un problème",
+  "rank": 222
+ },
+ "quart": {
+  "lemma": "quart",
+  "en": "quarter",
+  "info": "masculine: un quart",
+  "rank": 4153
+ },
+ "quel": {
+  "lemma": "quel",
+  "en": "which, what",
+  "info": "with masculine nouns",
+  "rank": 182
+ },
+ "quelle": {
+  "lemma": "quel",
+  "en": "which, what",
+  "info": "with feminine nouns",
+  "rank": 246
+ },
+ "quelqu": {
+  "lemma": "quelqu'un",
+  "en": "someone (quelqu'un)",
+  "info": "",
+  "rank": 16780
+ },
+ "quelque": {
+  "lemma": "quelque chose",
+  "en": "some (quelque chose: something)",
+  "info": "",
+  "rank": 118
+ },
+ "qui": {
+  "lemma": "qui",
+  "en": "who",
+  "info": "",
+  "rank": 31
+ },
+ "quoi": {
+  "lemma": "quoi",
+  "en": "what",
+  "info": "",
+  "rank": 61
+ },
+ "regarde": {
+  "lemma": "regarder",
+  "en": "looks at, look at",
+  "info": "verb",
+  "rank": 225
+ },
+ "regardez": {
+  "lemma": "regarder",
+  "en": "look (vous)",
+  "info": "verb",
+  "rank": 443
+ },
+ "retard": {
+  "lemma": "retard",
+  "en": "lateness (en retard: late)",
+  "info": "masculine",
+  "rank": 666
+ },
+ "ridicule": {
+  "lemma": "ridicule",
+  "en": "ridiculous",
+  "info": "adjective",
+  "rank": 1213
+ },
+ "rien": {
+  "lemma": "rien",
+  "en": "nothing",
+  "info": "",
+  "rank": 78
+ },
+ "riez": {
+  "lemma": "rire",
+  "en": "laugh (vous riez)",
+  "info": "verb",
+  "rank": 10640
+ },
+ "rit": {
+  "lemma": "rire",
+  "en": "laughs",
+  "info": "verb",
+  "rank": 4581
+ },
+ "robes": {
+  "lemma": "robe",
+  "en": "dresses",
+  "info": "feminine: une robe",
+  "rank": 5534
+ },
+ "rose": {
+  "lemma": "rose",
+  "en": "pink",
+  "info": "adjective",
+  "rank": 1327
+ },
+ "rosier": {
+  "lemma": "rosier",
+  "en": "rose bush",
+  "info": "masculine: un rosier",
+  "rank": 40550
+ },
+ "rouge": {
+  "lemma": "rouge",
+  "en": "red",
+  "info": "adjective",
+  "rank": 825
+ },
+ "ruban": {
+  "lemma": "ruban",
+  "en": "ribbon",
+  "info": "masculine: un ruban",
+  "rank": 7813
+ },
+ "répétez": {
+  "lemma": "répéter",
+  "en": "repeat (vous)",
+  "info": "verb",
+  "rank": 8084
+ },
+ "réponse": {
+  "lemma": "réponse",
+  "en": "answer",
+  "info": "feminine: une réponse",
+  "rank": 876
+ },
+ "s": {
+  "lemma": "se / si",
+  "en": "part of « s'il vous plaît » (please)",
+  "info": "",
+  "rank": 693
+ },
+ "sais": {
+  "lemma": "savoir",
+  "en": "know (je sais)",
+  "info": "verb",
+  "rank": 64
+ },
+ "sait": {
+  "lemma": "savoir",
+  "en": "knows",
+  "info": "verb",
+  "rank": 247
+ },
+ "samedi": {
+  "lemma": "samedi",
+  "en": "Saturday",
+  "info": "masculine",
+  "rank": 1836
+ },
+ "savez": {
+  "lemma": "savoir",
+  "en": "know (vous savez)",
+  "info": "verb",
+  "rank": 231
+ },
+ "savoir": {
+  "lemma": "savoir",
+  "en": "to know",
+  "info": "verb",
+  "rank": 200
+ },
+ "seule": {
+  "lemma": "seul",
+  "en": "only, alone",
+  "info": "adjective, feminine",
+  "rank": 255
+ },
+ "si": {
+  "lemma": "si",
+  "en": "yes (after a negative), if",
+  "info": "",
+  "rank": 38
+ },
+ "soir": {
+  "lemma": "soir",
+  "en": "evening",
+  "info": "masculine: un soir",
+  "rank": 194
+ },
+ "sont": {
+  "lemma": "être",
+  "en": "are (ils sont, elles sont)",
+  "info": "verb",
+  "rank": 80
+ },
+ "soupe": {
+  "lemma": "soupe",
+  "en": "soup",
+  "info": "feminine: une soupe",
+  "rank": 2548
+ },
+ "sous": {
+  "lemma": "sous",
+  "en": "under",
+  "info": "",
+  "rank": 304
+ },
+ "statue": {
+  "lemma": "statue",
+  "en": "statue",
+  "info": "feminine: une statue",
+  "rank": 4485
+ },
+ "sur": {
+  "lemma": "sur",
+  "en": "on",
+  "info": "",
+  "rank": 60
+ },
+ "sûr": {
+  "lemma": "sûr",
+  "en": "sure (bien sûr: of course)",
+  "info": "adjective",
+  "rank": 140
+ },
+ "sœur": {
+  "lemma": "sœur",
+  "en": "sister",
+  "info": "feminine: une sœur",
+  "rank": 783
+ },
+ "tard": {
+  "lemma": "tard",
+  "en": "late",
+  "info": "",
+  "rank": 276
+ },
+ "tasses": {
+  "lemma": "tasse",
+  "en": "cups",
+  "info": "feminine: une tasse",
+  "rank": 12583
+ },
+ "thé": {
+  "lemma": "thé",
+  "en": "tea",
+  "info": "masculine: un thé",
+  "rank": 1203
+ },
+ "tiroir": {
+  "lemma": "tiroir",
+  "en": "drawer",
+  "info": "masculine: un tiroir",
+  "rank": 5033
+ },
+ "toujours": {
+  "lemma": "toujours",
+  "en": "always, still",
+  "info": "",
+  "rank": 120
+ },
+ "train": {
+  "lemma": "train",
+  "en": "train",
+  "info": "masculine: un train",
+  "rank": 360
+ },
+ "triste": {
+  "lemma": "triste",
+  "en": "sad",
+  "info": "adjective",
+  "rank": 985
+ },
+ "téléphone": {
+  "lemma": "téléphone",
+  "en": "telephone",
+  "info": "masculine: un téléphone",
+  "rank": 448
+ },
+ "vent": {
+  "lemma": "vent",
+  "en": "wind",
+  "info": "masculine: le vent",
+  "rank": 1437
+ },
+ "venez": {
+  "lemma": "venir",
+  "en": "come (vous)",
+  "info": "verb",
+  "rank": 386
+ },
+ "vert": {
+  "lemma": "vert",
+  "en": "green",
+  "info": "adjective, masculine",
+  "rank": 2080
+ },
+ "veux": {
+  "lemma": "vouloir",
+  "en": "want (je veux)",
+  "info": "verb",
+  "rank": 66
+ },
+ "vieille": {
+  "lemma": "vieux",
+  "en": "old",
+  "info": "adjective, feminine",
+  "rank": 904
+ },
+ "village": {
+  "lemma": "village",
+  "en": "village",
+  "info": "masculine: un village",
+  "rank": 1323
+ },
+ "violet": {
+  "lemma": "violet",
+  "en": "purple",
+  "info": "adjective, masculine",
+  "rank": 5346
+ },
+ "vite": {
+  "lemma": "vite",
+  "en": "quickly, fast",
+  "info": "",
+  "rank": 253
+ },
+ "voici": {
+  "lemma": "voici",
+  "en": "here is",
+  "info": "",
+  "rank": 359
+ },
+ "voilà": {
+  "lemma": "voilà",
+  "en": "there, here it is",
+  "info": "",
+  "rank": 186
+ },
+ "vois": {
+  "lemma": "voir",
+  "en": "see (je vois)",
+  "info": "verb",
+  "rank": 183
+ },
+ "voit": {
+  "lemma": "voir",
+  "en": "sees",
+  "info": "verb",
+  "rank": 560
+ },
+ "vos": {
+  "lemma": "votre",
+  "en": "your",
+  "info": "with plural nouns",
+  "rank": 171
+ },
+ "votre": {
+  "lemma": "votre",
+  "en": "your",
+  "info": "",
+  "rank": 73
+ },
+ "voudrais": {
+  "lemma": "vouloir",
+  "en": "would like (je voudrais)",
+  "info": "verb",
+  "rank": 541
+ },
+ "vrai": {
+  "lemma": "vrai",
+  "en": "true",
+  "info": "adjective",
+  "rank": 159
+ },
+ "y": {
+  "lemma": "y",
+  "en": "there (il y a: there is)",
+  "info": "",
+  "rank": 40
+ },
+ "yeux": {
+  "lemma": "œil",
+  "en": "eyes",
+  "info": "masculine: un œil, des yeux",
+  "rank": 363
+ },
+ "ça": {
+  "lemma": "ça",
+  "en": "that, it",
+  "info": "",
+  "rank": 22
+ },
+ "écris": {
+  "lemma": "écrire",
+  "en": "write (j'écris)",
+  "info": "verb",
+  "rank": 2432
+ },
+ "écriture": {
+  "lemma": "écriture",
+  "en": "handwriting",
+  "info": "feminine: une écriture",
+  "rank": 4346
+ },
+ "écrivez": {
+  "lemma": "écrire",
+  "en": "write (vous)",
+  "info": "verb",
+  "rank": 7182
+ },
+ "joue": {
+  "lemma": "jouer",
+  "en": "plays",
+  "info": "verb",
+  "rank": 690
+ },
+ "table": {
+  "lemma": "table",
+  "en": "table",
+  "info": "feminine: une table",
+  "rank": 824
+ },
+ "fontaine": {
+  "lemma": "fontaine",
+  "en": "fountain",
+  "info": "feminine: une fontaine",
+  "rank": 6715
+ },
+ "désolé": {
+  "lemma": "désolé",
+  "en": "sorry (a man)",
+  "info": "adjective, masculine",
+  "rank": 184
+ },
+ "noire": {
+  "lemma": "noir",
+  "en": "black",
+  "info": "adjective, feminine",
+  "rank": 1705
+ },
+ "chaise": {
+  "lemma": "chaise",
+  "en": "chair",
+  "info": "feminine: une chaise",
+  "rank": 2146
+ },
+ "fermée": {
+  "lemma": "fermé",
+  "en": "closed, locked",
+  "info": "adjective, feminine",
+  "rank": 3515
+ },
+ "tranquille": {
+  "lemma": "tranquille",
+  "en": "quiet, at peace",
+  "info": "adjective",
+  "rank": 952
+ },
+ "comment": {
+  "lemma": "comment",
+  "en": "how, what",
+  "info": "",
+  "rank": 89
+ },
+ "t": {
+  "lemma": "te",
+  "en": "yourself, you (te, before a vowel)",
+  "info": "",
+  "rank": 1169
+ },
+ "appelles": {
+  "lemma": "s'appeler",
+  "en": "are called (tu t'appelles)",
+  "info": "verb",
+  "rank": 1644
  }
 }

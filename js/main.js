@@ -1,245 +1,223 @@
 import * as S from './save.js';
 import * as V from './voice.js';
-import { judge, tokens } from './judge.js';
+import * as Carnet from './carnet.js';
+import * as Soir from './soir.js';
+import { judge } from './judge.js';
+import { init as initFrench, check, feedback } from './french.js';
 import { Room } from './room.js';
+import { $, el, btn, row, D, french, fresh, current, panel, toast, face, overlay, line, option, voiceWarning, ask, seen, nb } from './ui.js';
 
-const $ = s => document.querySelector(s);
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
-const btn = (label, cls, onclick) => el('button', { type: 'button', className: cls, onclick }, label);
-const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
-
-let scene, vocab, people, room, lastTouch = Date.now(), view = 0;
-
-// ---------- words ----------
-function french(text) {
-  const p = el('p', { className: 'fr', lang: 'fr' });
-  for (const [t, key] of tokens(text)) p.append(key && vocab[key] ? el('button', { type: 'button', className: 'w', onclick: () => gloss(t, key) }, t) : t);
-  return p;
-}
-function gloss(t, key) {
-  const v = vocab[key]; S.word(v.lemma, 'looked'); S.persist();
-  $('#gloss-body').replaceChildren(
-    el('strong', { lang: 'fr' }, t.toLowerCase() === v.lemma.toLowerCase() ? v.lemma : `${t}  (${v.lemma})`),
-    el('p', {}, v.en), v.info ? el('p', { className: 'dim' }, v.info) : null,
-    btn('🔊 Hear it', 'soft', () => V.speak(t, { rate: .7 })));
-  $('#gloss').showModal(); V.speak(t, { rate: .7 });
-}
-
-// ---------- screen ----------
-function face(who, expr) {
-  const img = $('#portrait'), p = people[who];
-  if (!p) { img.hidden = true; $('#stage').classList.remove('talk'); return; }
-  img.src = p.portraits + (p.faces.includes(expr) ? expr : 'neutral') + '.' + p.ext; img.alt = `${p.name}, ${expr}`;
-  img.hidden = false; $('#stage').classList.add('talk');
-}
-function panel(...kids) { const p = $('#panel'); p.replaceChildren(...kids.filter(Boolean)); p.scrollTop = 0; }
-function toast(text) { const t = el('div', { className: 'toast' }, text); $('#toasts').append(t); setTimeout(() => t.remove(), 3500); }
-function voiceWarning() {
-  if (V.state !== 'none' || S.save.settings.mute || $('#novoice').dataset.closed) return;
-  $('#novoice').hidden = false;
-}
-
-// ---------- story ----------
+const get = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const START = 'n1', PLACE = { chambre: 'la chambre', jardin: 'le jardin' };
+let room, mode = 'title', lastTouch = Date.now();
 const st = () => S.save.scene;
+
+// ---------- story state ----------
 function begin() {
-  S.save.scene = { id: scene.id, node: scene.start, world: structuredClone(scene.world), tries: {}, notes: [], last: null };
-  S.persist();
+  S.save.scene = { id: 'jour1', node: START, world: { place: 'chambre', time: 'morning', inBed: true, player: [3, 5], margot: null, cup: false }, tries: {}, notes: [], back: null, walk: null }; S.persist();
 }
-function go(next, node) {
-  if (node) for (const w of node.fr ? new Set(tokens(node.fr).map(t => vocab[t[1]]?.lemma).filter(Boolean)) : []) S.word(w, 'seen');
-  st().node = next;
-  const n = scene.nodes[next];
-  if (n.set) Object.assign(st().world, structuredClone(n.set));
-  if (n.end && !S.save.done.includes(scene.id)) { S.save.done.push(scene.id); S.day().encounters++; }
-  if (!S.persist()) storageWarning();
+function cond(c) {
+  if (!c) return true; if (typeof c === 'string') return !!S.save.flags[c];
+  const w = mode === 'soir' ? Soir.world() : st()?.world || {}, op = who => S.save.opinion[who]?.score ?? 0;
+  return (!c.flag || !!S.save.flags[c.flag]) && (!c.noflag || !S.save.flags[c.noflag]) && (!c.clue || !!S.save.clues[c.clue]) && (!c.noclue || !S.save.clues[c.noclue]) && (!c.time || w.time === c.time)
+    && (!c.who || !!w[c.who]) && (!c.noone || !w[c.noone]) && (!c.cold || op('margot') < 0) && (!c.cat || !!S.save.soir.cat) && (!c.op || (c.ge ? op(c.op[0]) >= c.op[1] : op(c.op[0]) <= c.op[1]));
+}
+function effects(o, key) { // each choice or moment only counts once
+  if (S.save.once[key]) return; let used = false;
+  if (o.flag) { S.save.flags[o.flag] = true; if (o.flag === 'chat_met') S.save.soir.cat ||= S.today(); }
+  if (o.clue) Carnet.find(o.clue);
+  for (const [who, n] of Object.entries(o.opinion || {})) if (n) { used = true; const p = S.save.opinion[who] ??= { score: 0, reasons: [] }; p.score += n; p.reasons.push({ n, why: o.why }); toast(`${D.people[who].name} ${n > 0 ? '+' : ''}${n}: ${o.why}`); }
+  if (o.suspicion) { used = true; const why = o.swhy || o.why; S.save.suspicion.score = Math.max(0, S.save.suspicion.score + o.suspicion); S.save.suspicion.reasons.push({ n: o.suspicion, why }); toast(`Suspicion ${o.suspicion > 0 ? '+' : ''}${o.suspicion}: ${why}`); }
+  (o.prod || []).forEach(w => S.word(w, 'prod'));
+  if (used) S.save.once[key] = 1;
+}
+function go(next) {
+  const s = st(), was = D.nodes[s.node]; if (!was.choice && !was.walk) effects(was, s.node);
+  if (was.recap) s.notes = [];
+  s.node = next === '@back' ? s.back : next === '@walk' ? s.walk : next;
+  const n = D.nodes[s.node];
+  if (n.set) Object.assign(s.world, structuredClone(n.set));
+  s.world.noRibbon = !!S.save.flags.took_ruban; s.world.noPaper = !!S.save.flags.took_journal;
+  if (n.walk) s.walk = s.back = s.node; if (n.hub) s.back = s.node;
+  if (n.recap && !S.save.done.includes(s.node)) { S.save.done.push(s.node); S.day().encounters++; }
+  if (!S.persist()) $('#nosave').hidden = false;
   show();
 }
-function apply(o, said) {
-  if (o.flag) S.save.flags[o.flag] = true;
-  for (const [who, n] of Object.entries(o.opinion || {})) {
-    const p = S.save.opinion[who] ??= { score: 0, reasons: [] };
-    p.score += n; p.reasons.push({ n, why: o.why });
-    toast(`${people[who].name} ${n > 0 ? '+' : ''}${n}: ${o.why}`);
-  }
-  if (o.suspicion) { S.save.suspicion.score += o.suspicion; S.save.suspicion.reasons.push({ n: o.suspicion, why: o.why }); toast(`Suspicion +${o.suspicion}: ${o.why}`); }
-  (o.prod || []).forEach(w => S.word(w, 'prod')); (o.missed || []).forEach(w => S.word(w, 'missed'));
-  if (o.note) st().notes.push({ said, note: o.note });
-}
 function show() {
-  const id = st().node, n = scene.nodes[id], me = ++view;
-  V.hush(); room.setWorld(st().world); room.walking = !!n.walk; $('#stage').classList.toggle('walk', !!n.walk);
-  if (n.if) return go(S.save.flags[n.if] ? n.then : n.else);
+  const s = st(), id = s.node, n = D.nodes[id]; fresh();
+  if (n.if) return go(cond(n.if) ? n.then : n.else);
+  room.setWorld(s.world); room.walking = !!n.walk; $('#stage').classList.toggle('walk', !!n.walk); $('#where').textContent = `Jour 1 · ${PLACE[s.world.place || 'chambre']}`;
+  if (n.letter) { overlay(Carnet.paper(n)); return panel(...line(n, null, () => go(n.next))); }
   if (n.narr) return narrate(n);
-  if (n.say) { face(n.say, n.face); return panel(...line(n, n.say, me, () => go(n.next, n))); }
-  if (n.choice) return choose(n);
-  if (n.tiles) return tiles(n);
+  if (n.say) { face(n.say, n.face); return panel(...line(n, n.say, () => go(n.next))); }
+  if (n.choice) return n.hub ? hub(n, id) : choose(n, id);
+  if (n.tiles) return tiles(n, id);
   if (n.type) return typed(n, id);
   if (n.walk) return walk(n);
-  if (n.speak) return speakAloud(n, me);
-  if (n.end) return ending();
+  if (n.speak) return speakAloud(n);
+  if (n.recap) return recap(n);
+  if (n.end) return finished();
 }
 function narrate(n) {
-  if (n.sfx) { V.sfx(n.sfx); const s = $('#stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
+  if (n.sfx) { V.sfx(n.sfx); if (n.sfx === 'crash') { const g = $('#stage'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
   if (n.say) face(n.say, n.face); else face();
-  panel(el('p', { className: 'narr' }, n.narr), el('div', { className: 'row' }, btn('Next', 'main', () => go(n.next))));
+  const p = el('p', { className: 'narr' }); n.narr.split('*').forEach((t, i) => p.append(i % 2 ? el('em', {}, t) : t)); // *word* is emphasis
+  panel(p, row(btn('Next', 'main', () => go(n.next))));
 }
-// Voice first, then the French, then English only on request.
-function line(n, who, me, next, label = 'Next') {
-  const p = people[who], base = S.save.settings.rate * (n.rate || 1);
-  const words = french(n.fr), wait = btn('🔊  … tap to see the words', 'hear', () => reveal()), slot = el('div', { className: 'slot' }, wait);
-  const en = el('p', { className: 'en', hidden: true }, n.en);
-  const enBtn = btn('English', 'soft', () => { reveal(); en.hidden = !en.hidden; });
-  let shown = false;
-  const reveal = () => { if (shown) return; shown = true; slot.replaceChildren(words, n.fast ? el('p', { className: 'dim' }, 'That was meant to be too fast.') : ''); };
-  const play = async rate => { const r = await V.speak(n.fr, { rate, pitch: p.pitch }); if (me !== view) return; if (r !== null) reveal(); if (r === false) voiceWarning(); };
-  if (S.save.settings.mute) reveal(); else play(base);
-  return [el('p', { className: 'who' }, p.name), slot, en, el('div', { className: 'row' },
-    btn('🔊', 'soft', () => play(base)), btn('🐢 Slower', 'soft', () => play(base * .65)), enBtn,
-    btn(label, 'main', () => shown ? next() : reveal()))];
+function take(o, id) {
+  effects(o, id + ':' + o.fr); if (o.note) st().notes.push({ said: o.fr, note: o.note }); if (!o.act) seen(o.fr); go(o.next);
 }
-function choose(n) {
-  panel(el('p', { className: 'ask' }, 'What do you say?'), ...n.choice.map(o => {
-    const en = el('p', { className: 'en', hidden: true }, o.en);
-    return el('div', { className: 'opt' }, el('div', { className: 'optrow' },
-      btn('🔊', 'soft', () => V.speak(o.fr, { rate: S.save.settings.rate })),
-      Object.assign(btn(o.fr, 'pick', () => { apply(o, o.fr); go(o.next, o); }), { lang: 'fr' }),
-      btn('EN', 'soft', () => en.hidden = !en.hidden)), en);
-  }));
+const options = (n, id) => n.choice.filter(o => cond(o.when) && !(o.hide && S.save.flags[o.hide])).map(o => option(o, () => take(o, id)));
+function choose(n, id) { const acts = n.choice.some(o => o.act); panel(el('p', { className: 'ask' }, n.prompt || (acts ? 'What do you do?' : 'What do you say?')), ...options(n, id)); }
+function hub(n, id) {
+  face(n.hub, n.face); const clues = Object.keys(S.save.clues), qs = S.save.questions;
+  const back = () => { fresh(); hub(n, id); };
+  panel(el('p', { className: 'ask' }, n.prompt), ...options(n, id),
+    clues.length || qs.length ? el('div', { className: 'bank' }, clues.length ? btn('📓 Show something', 'soft', () => { fresh();
+      panel(el('p', { className: 'ask' }, 'What do you show?'), el('div', { className: 'clues' }, ...clues.map(c => el('button', { type: 'button', className: 'clue', onclick: () => how(c) }, Carnet.picture(c), el('span', { lang: 'fr' }, D.clues.clues[c].fr)))), row(btn('Back', 'soft', back))); }) : null,
+      qs.length ? btn('❓ Ask a question', 'soft', () => { fresh(); panel(el('p', { className: 'ask' }, 'What do you ask?'), ...qs.map(q => option(D.clues.questions[q], () => { seen(D.clues.questions[q].fr); go(D.clues.ask[n.hub][q]); })), row(btn('Back', 'soft', back))); }) : null) : null);
+  const how = c => { fresh(); panel(el('div', { className: 'held' }, Carnet.picture(c), el('p', { className: 'ask' }, 'You hold it out. What do you say?')), ...D.clues.show.map(o => option(o, () => { seen(o.fr); go(D.clues.react[n.hub][c]?.[o.how] || D.clues.nothing[n.hub]); })), row(btn('Back', 'soft', back))); };
 }
-function tiles(n) {
+
+// ---------- your own French ----------
+// The story follows what you meant (the repaired sentence); the notes at the end follow the whole-sentence checker.
+function said(n, id, text, isTyped) {
+  const r = check(text, { you: n.you || 'f' }), meant = r.status === 'fix' ? r.fixed : text, rule = judge(n.rules, isTyped ? meant : meant.replace(/[.!?]/g, '').replace(/^./, c => c.toLowerCase()), isTyped);
+  const tries = st().tries[id] = (st().tries[id] || 0) + 1;
+  st().notes.push({ said: text, typed: true, you: n.you || 'f', means: rule.means });
+  effects(r.status === 'good' ? rule : { ...rule, prod: [] }, id + ':' + rule.next); seen(meant);
+  go(rule.retry && tries >= 3 ? n.giveup : rule.next);
+}
+function tiles(n, id) {
   const picked = [], out = el('div', { className: 'built', lang: 'fr' }), bank = el('div', { className: 'bank', lang: 'fr' });
-  const help = el('p', { className: 'en', hidden: true }, n.tiles.map((t, i) => `${t}: ${n.en[i]}`).join('  ·  '));
-  const say = btn('Say it', 'main', () => {
-    const text = picked.map(i => n.tiles[i]).join(' '), r = judge(n.rules, text, false);
-    V.speak(text, { rate: S.save.settings.rate }).then(() => {}); apply(r, text); go(r.next);
-  });
+  const help = el('p', { className: 'en', hidden: true }, n.tiles.map((t, i) => `${t}: ${n.en[i]}`).join('  ·  ')); face();
+  const say = btn('Say it', 'main', () => said(n, id, picked.map(i => n.tiles[i]).join(' '), false));
   const draw = () => {
     out.replaceChildren(...(picked.length ? picked.map((i, k) => btn(n.tiles[i], 'tile', () => { picked.splice(k, 1); draw(); })) : [el('span', { className: 'dim', lang: 'en' }, 'Tap words to build a sentence')]));
-    bank.replaceChildren(...n.tiles.map((t, i) => Object.assign(btn(t, 'tile', () => { picked.push(i); draw(); }), { disabled: picked.includes(i) })));
-    say.disabled = !picked.length;
+    bank.replaceChildren(...n.tiles.map((t, i) => Object.assign(btn(t, 'tile', () => { picked.push(i); draw(); }), { disabled: picked.includes(i) }))); say.disabled = !picked.length;
   };
-  draw();
-  panel(el('p', { className: 'ask' }, n.prompt), out, bank, help, el('div', { className: 'row' }, btn('What do these mean?', 'soft', () => help.hidden = !help.hidden), say));
+  draw(); panel(el('p', { className: 'ask' }, n.prompt), out, bank, help, row(btn('What do these mean?', 'soft', () => help.hidden = !help.hidden), say));
 }
 function typed(n, id) {
-  const box = el('input', { type: 'text', lang: 'fr', autocomplete: 'off', autocapitalize: 'sentences', spellcheck: false, maxLength: 120, placeholder: 'Je suis…' });
+  const box = el('input', { type: 'text', lang: 'fr', autocomplete: 'off', autocapitalize: 'sentences', spellcheck: false, maxLength: 120, placeholder: n.placeholder || 'Je suis…' });
   box.setAttribute('aria-label', 'Your reply in French'); box.setAttribute('autocorrect', 'off');
-  const hint = el('p', { className: 'en', hidden: true }, n.hint);
-  const send = () => {
-    const text = box.value.trim(); if (!text) { hint.hidden = false; return; }
-    const r = judge(n.rules, text, true), tries = st().tries[id] = (st().tries[id] || 0) + 1;
-    apply(r, text); go(r.retry && tries >= 3 ? n.giveup : r.next);
-  };
-  const form = el('form', { onsubmit: e => { e.preventDefault(); send(); } }, box, el('div', { className: 'row' }, btn('Hint', 'soft', () => hint.hidden = !hint.hidden), el('button', { type: 'submit', className: 'main' }, 'Say it')));
-  panel(el('p', { className: 'ask' }, n.prompt), hint, form, el('p', { className: 'dim' }, 'Missing accents are fine.'));
+  const hint = el('p', { className: 'en', hidden: true }, n.hint), send = () => { const text = box.value.trim(); if (!text) { hint.hidden = false; return; } said(n, id, text, true); };
+  panel(el('p', { className: 'ask' }, n.prompt), hint, el('form', { onsubmit: e => { e.preventDefault(); send(); } }, box, row(btn('Hint', 'soft', () => hint.hidden = !hint.hidden), el('button', { type: 'submit', className: 'main' }, 'Say it'))), el('p', { className: 'dim' }, 'Missing accents are fine.'));
+}
+function note(x) {
+  if (!x.typed) return el('div', { className: 'note' }, el('p', { className: 'fr', lang: 'fr' }, `« ${x.said} »`), el('p', {}, x.note));
+  const f = feedback(check(x.said, { you: x.you || 'f' }));
+  return el('div', { className: 'note' }, el('p', { className: 'dim' }, 'You said'), el('p', { className: 'fr', lang: 'fr' }, x.said), el('p', { className: 'ask' }, nb(f.title)), ...f.lines.map(l => el('p', {}, nb(l))), x.means ? el('p', { className: 'dim' }, nb(x.means)) : null);
+}
+function recap(n) {
+  face(); const notes = st().notes;
+  panel(el('h2', { lang: 'fr' }, n.last ? 'À suivre…' : n.title), notes.length ? el('h3', {}, 'How your French landed') : el('p', {}, 'Nothing to report.'), ...notes.map(note),
+    row(btn(n.last ? 'End the day' : 'Carry on', 'main', () => go(n.next))));
+}
+function finished() {
+  face(); panel(el('h2', { lang: 'fr' }, 'Fin du jour 1'), el('p', {}, 'The first day is over. The story picks up on day two.'), el('p', { className: 'dim' }, 'Not ready for sleep? Soir mode is quiet, and nothing bad can happen there.'),
+    row(btn('🌙 Soir mode', 'soft', openSoir), btn('Title page', 'main', title)));
+}
+
+// ---------- walking about ----------
+export function look(id, place, back, soir) { // describe a thing: the first description that fits
+  const v = (D.places[place][id] || []).find(v => cond(v.when) && !(soir && v.go)); if (!v) return back();
+  face(); fresh(); panel(...line(v, null, () => v.go && !soir ? go(v.go) : back(), v.go && !soir ? 'Next' : 'Carry on'));
 }
 function walk(n) {
-  face(); let missed = false;
-  const goal = () => panel(el('p', { className: 'ask' }, n.goal), el('p', { className: 'dim' }, 'On a laptop: arrow keys to walk, Enter to look.'));
+  face(); let first = true; const s = st();
+  const goal = () => { fresh(); face(); room.walking = true; panel(el('p', { className: 'ask' }, n.goal), el('p', { className: 'dim' }, 'Tap the floor to walk, or tap a thing to look at it. On a laptop: arrow keys, then Enter.')); };
   goal(); room.onMove = () => S.persist();
   room.onInteract = id => {
-    if (id === n.target) { if (!missed) (n.recog || []).forEach(w => S.word(w, 'recog')); else (n.recog || []).forEach(w => S.word(w, 'missed')); return go(n.next); }
-    if (id === 'porte') missed = true;
-    const o = scene.objects[id], s = n.talk?.[id], me = ++view, back = () => { V.hush(); view++; face(); room.walking = true; goal(); };
-    room.walking = false;
-    if (s) { face('margot', s.face); return panel(...line(s, 'margot', me, back, 'Carry on')); }
-    V.speak(o.fr, { rate: S.save.settings.rate });
-    panel(french(o.fr), el('p', { className: 'narr' }, o.text), el('div', { className: 'row' }, btn('🔊', 'soft', () => V.speak(o.fr, { rate: .6 })), btn('Carry on', 'main', back)));
+    if (id === n.target) { if (first) (n.recog || []).forEach(w => S.word(w, 'recog')); return go(n.next); }
+    first = false; room.walking = false; const t = n.talk?.[id];
+    if (t) { fresh(); face('margot', t.face); return panel(...line(t, 'margot', goal, 'Carry on')); }
+    if (id === 'margot' && n.free) return go('hub_m');
+    look(id, s.world.place || 'chambre', goal);
   };
 }
-function speakAloud(n, me) {
-  face('severine', 'neutral');
-  const status = el('p', { className: 'dim' }, 'The recording stays on this screen and is never saved or sent.');
-  let rec, stream, url, chunks;
+function speakAloud(n) {
+  face('severine', 'neutral'); const me = fresh(), status = el('p', { className: 'dim' }, 'The recording stays on this screen and is never saved or sent.'); let rec, stream, url, chunks;
   const stopMic = () => { stream?.getTracks().forEach(t => t.stop()); stream = null; };
   const mine = btn('▶ Me', 'soft', () => { V.hush(); new Audio(url).play().catch(() => status.textContent = 'Your phone wouldn\'t play that back. You can still carry on.'); }); mine.disabled = true;
   const record = btn('🎙 Record', 'soft', async () => {
-    if (rec?.state === 'recording') return rec.stop();
-    V.hush();
+    if (rec?.state === 'recording') return rec.stop(); V.hush();
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return status.textContent = 'This browser can\'t record. Say it to the room instead.';
     record.disabled = true;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (me !== view) return stopMic();
-      chunks = []; rec = new MediaRecorder(stream);
-      rec.ondataavailable = e => chunks.push(e.data);
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true }); if (!current(me)) return stopMic();
+      chunks = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
       rec.onstop = () => { stopMic(); record.textContent = '🎙 Again'; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); mine.disabled = false; status.textContent = 'Now compare: the game, then you.'; };
-      rec.start(); record.textContent = '⏹ Stop'; status.textContent = 'Listening…';
-      setTimeout(() => rec.state === 'recording' && rec.stop(), 8000);
+      rec.start(); record.textContent = '⏹ Stop'; status.textContent = 'Listening…'; setTimeout(() => rec.state === 'recording' && rec.stop(), 8000);
     } catch { stopMic(); status.textContent = 'No microphone access. That\'s fine: say it to the room, or allow the microphone in Chrome\'s site settings.'; }
     record.disabled = false;
   });
   const play = () => V.speak(n.speak, { rate: S.save.settings.rate, pitch: .95 }).then(r => r === false && voiceWarning());
-  panel(el('p', { className: 'ask' }, n.prompt), french(n.speak), el('div', { className: 'row' }, btn('🔊 Game', 'soft', play), record, mine), status,
-    el('div', { className: 'row' }, btn('Carry on', 'main', () => { if (rec?.state === 'recording') rec.stop(); stopMic(); go(n.next); })));
-  play();
-}
-function ending() {
-  face('margot', 'scared');
-  const notes = st().notes;
-  panel(el('h2', {}, 'À suivre…'), el('p', { className: 'dim' }, 'To be continued. That\'s the end of the test scene.'),
-    notes.length ? el('h3', {}, 'How your French landed') : null,
-    ...notes.map(x => el('div', { className: 'note' }, el('p', { className: 'fr', lang: 'fr' }, `« ${x.said} »`), el('p', {}, x.note))),
-    el('div', { className: 'row' }, btn('Save a backup file', 'soft', S.exportFile), btn('Play the scene again', 'main', replay)),
-    el('p', { className: 'dim' }, 'Replaying is only here for testing. It resets the story but keeps your words and minutes.'));
-}
-async function replay() {
-  if (!await ask('Start this scene again? Your story choices reset. Your words and minutes stay.', 'Start again')) return;
-  const s = S.save; s.flags = {}; s.opinion = {}; s.suspicion = { score: 0, reasons: [] }; s.done = [];
-  begin(); show();
+  panel(el('p', { className: 'ask' }, n.prompt), french(n.speak), row(btn('🔊 Game', 'soft', play), record, mine), status, row(btn('Carry on', 'main', () => { if (rec?.state === 'recording') rec.stop(); stopMic(); go(n.next); }))); play();
 }
 
-// ---------- menu ----------
-function ask(text, yes) {
-  const d = $('#ask'); $('#ask-text').textContent = text; $('#ask-yes').textContent = yes; d.returnValue = ''; d.showModal();
-  return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'yes'), { once: true }));
+// ---------- starting check: Le médecin ----------
+function medecin() {
+  mode = 'medecin'; enter('Le médecin'); room.setWorld({ place: 'chambre', time: 'morning', player: [6, 6] }); room.walking = false; const items = D.medecin.items, res = [];
+  const ask1 = i => {
+    fresh(); face(); if (i === items.length) return done(); const q = items[i], head = el('p', { className: 'dim' }, `${i + 1} of ${items.length}`), next = r => { res.push(r); ask1(i + 1); };
+    if (q.t === 'listen') { const play = () => V.speak(q.fr, { rate: .8 }).then(r => r === false && voiceWarning()); panel(head, el('p', { className: 'ask' }, 'What did you hear?'), row(btn('🔊 Play it again', 'soft', play)), ...q.options.map((o, k) => btn(o, 'pick', () => next(k === q.a ? 1 : 0))), btn('I don\'t know', 'soft', () => next(0))); play(); }
+    else panel(head, el('p', { className: 'ask' }, `Say this out loud in French: « ${q.en} »`), el('p', {}, 'How did it go?'), btn('I said it easily', 'pick', () => next(2)), btn('I got something out', 'pick', () => next(1)), btn('I don\'t know', 'soft', () => next(0)));
+  };
+  const done = () => {
+    const L = items.map((q, i) => [q, res[i]]).filter(x => x[0].t === 'listen'), P = items.map((q, i) => [q, res[i]]).filter(x => x[0].t === 'say');
+    S.save.tests.baseline = { date: S.today(), listening: L.reduce((a, x) => a + x[1], 0), of: L.length, speaking: P.map(x => x[1]) }; S.persist();
+    panel(el('h2', {}, 'All done'), el('p', {}, `Listening: ${S.save.tests.baseline.listening} of ${L.length}. This is only a starting point to compare with later. Some of it was meant to be too hard.`), el('h3', {}, 'What they were'),
+      ...items.map((q, i) => el('div', { className: 'note' }, french(q.fr), el('p', {}, q.t === 'listen' ? q.options[q.a] : q.en), btn('🔊', 'soft', () => V.speak(q.fr, { rate: .7 })))), row(btn('Title page', 'main', title)));
+  };
+  panel(el('p', {}, 'Twelve short questions, about 5 minutes, mostly listening and speaking. There are no hints, « I don\'t know » is always fine, and nothing here affects the story.'), el('p', { className: 'dim' }, 'You need the sound on.'), row(btn('Not now', 'soft', title), btn('Start', 'main', () => ask1(0))));
 }
-function storageWarning() { $('#nosave').hidden = false; }
-function mute(on) { S.save.settings.mute = on; if (on) V.hush(); $('#mute').textContent = on ? '🔇' : '🔊'; $('#mute').setAttribute('aria-label', on ? 'Turn sound on' : 'Mute'); $('#novoice').hidden = true; S.persist(); }
+
+// ---------- screens ----------
+function enter(label) { $('#title').hidden = true; $('#game').hidden = false; $('#where').textContent = label; $('#carnet-btn').hidden = mode !== 'story'; room.path = []; room.want = null; }
+function openStory() { navigator.storage?.persist?.(); mode = 'story'; if (!st()) begin(); enter('Jour 1'); show(); }
+function openSoir() { mode = 'soir'; enter('Soir'); Soir.open(room, { exit: title, look }); }
+function title() {
+  fresh(); V.crackle(false); mode = 'title'; $('#game').hidden = true; $('#title').hidden = false; room.walking = false;
+  const s = st(), over = s && D.nodes[s.node].end; $('#play').textContent = !s ? 'Begin the story' : over ? 'Day one is finished' : 'Continue the story'; $('#med-btn').hidden = !!S.save.tests.baseline;
+}
+function mute(on) { S.save.settings.mute = on; if (on) { V.hush(); V.crackle(false); } $('#mute').textContent = on ? '🔇' : '🔊'; $('#mute').setAttribute('aria-label', on ? 'Turn sound on' : 'Mute'); $('#novoice').hidden = true; S.persist(); }
 function menu() {
-  const s = S.save, days = Object.values(s.days), ws = Object.values(s.words), sum = days.reduce((a, d) => a + d.seconds, 0);
-  const reasons = o => o?.reasons.length ? o.reasons.map(r => `${r.n > 0 ? '+' : ''}${r.n} ${r.why}`).join('; ') : 'No reasons yet';
-  $('#stats').replaceChildren(
-    el('p', {}, `Margot's opinion: ${s.opinion.margot?.score ?? 0}`), el('p', { className: 'dim' }, reasons(s.opinion.margot)),
-    el('p', {}, `Suspicion: ${s.suspicion.score}`), el('p', { className: 'dim' }, reasons(s.suspicion)),
-    el('p', {}, `Active minutes: ${Math.round(sum / 60)}`),
-    el('p', {}, `Words recognised: ${ws.filter(w => w.recog.length).length}. Words produced: ${ws.filter(w => w.prod.length).length}. Known: ${ws.filter(S.known).length}`),
-    el('p', { className: 'dim' }, 'A word is known once you\'ve produced it on 3 different days.'));
+  const s = S.save, days = Object.values(s.days), ws = Object.values(s.words), sum = days.reduce((a, d) => a + d.seconds, 0), t = S.day();
+  const why = o => o?.reasons.length ? el('ul', { className: 'dim' }, ...o.reasons.map(r => el('li', {}, `${r.n > 0 ? '+' : ''}${r.n} ${r.why}`))) : el('p', { className: 'dim' }, 'No reasons yet');
+  $('#stats').replaceChildren(...['margot', 'adrien'].filter(w => w === 'margot' || s.opinion[w]).flatMap(w => [el('p', {}, `${D.people[w].name}'s opinion: ${s.opinion[w]?.score ?? 0}`), why(s.opinion[w])]), el('p', {}, `Suspicion: ${s.suspicion.score}`), why(s.suspicion),
+    el('p', {}, `Active minutes: ${Math.round(sum / 60)} (${Math.round(t.seconds / 60)} today). Today ${S.counts(t) ? 'counts' : 'doesn\'t count yet'}.`),
+    el('p', {}, `Words recognised: ${ws.filter(w => w.recog.length).length}. Words produced: ${ws.filter(w => w.prod.length).length}. Known: ${ws.filter(S.known).length}`), el('p', { className: 'dim' }, 'A word is known once you\'ve produced it on 3 different days.'));
   $('#rate').value = s.settings.rate; $('#io').textContent = ''; $('#menu').showModal();
 }
 async function importFile(e) {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let d; try { d = JSON.parse(await f.text()); } catch { return $('#io').textContent = 'That file couldn\'t be read, so nothing was changed.'; }
-  try { d = S.check(d); if (d.scene && !scene.nodes[d.scene.node]) throw new Error('That backup doesn\'t match this version of the game, so nothing was changed.'); }
-  catch (err) { return $('#io').textContent = err.message; }
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; let d;
+  try { d = JSON.parse(await f.text()); } catch { return $('#io').textContent = 'That file couldn\'t be read, so nothing was changed.'; }
+  try { d = S.check(d); if (d.scene && !D.nodes[d.scene.node]) throw new Error('That backup doesn\'t match this version of the game, so nothing was changed.'); } catch (err) { return $('#io').textContent = err.message; }
   if (!await ask(`Load the backup from ${d.saved ? new Date(d.saved).toLocaleString('en-GB') : 'an unknown date'}? It replaces the progress on this device.`, 'Load it')) return;
-  if (!S.replaceWith(d)) storageWarning();
-  $('#menu').close(); mute(S.save.settings.mute); if (!st()) begin(); start();
+  if (!S.replaceWith(d)) $('#nosave').hidden = false; $('#menu').close(); mute(S.save.settings.mute); title();
 }
-function start() { $('#title').hidden = true; $('#game').hidden = false; room.path = []; show(); }
-
+async function restart() {
+  if (!await ask('Play day one again from the start? Your story choices, clues and opinions reset. Your words, minutes and everything in Soir mode stay.', 'Start again')) return;
+  Object.assign(S.save, { flags: {}, opinion: {}, suspicion: { score: 0, reasons: [] }, done: [], clues: {}, questions: [], once: {} }); begin(); $('#menu').close(); openStory();
+}
 async function boot() {
-  S.load();
-  [scene, vocab, people] = await Promise.all([get('data/scene-chambre.json'), get('data/vocab.json'), get('data/characters.json')]);
-  room = new Room($('#room'));
-  if (st() && !scene.nodes[st().node]) S.save.scene = null; // the scene changed between versions; words and minutes stay
+  S.load(); const [chambre, jardin, nuit, clues, places, soir, med, vocab, people, lexicon] = await Promise.all(['scene-chambre', 'scene-jardin', 'scene-nuit', 'clues', 'places', 'soir', 'medecin', 'vocab', 'characters', 'lexicon'].map(f => get(`data/${f}.json`)));
+  Object.assign(D, { nodes: { ...chambre.nodes, ...jardin.nodes, ...nuit.nodes }, clues, places, soir, medecin: med, vocab, people }); initFrench(lexicon); room = new Room($('#room'));
+  if (st() && !D.nodes[st().node]) S.save.scene = null;
+  if (st()) { st().world.place ||= 'chambre'; st().world.time ||= 'morning'; st().back ||= st().walk ||= D.nodes[st().node].walk ? st().node : null; }
   for (const p of Object.values(people)) for (const f of p.faces) new Image().src = p.portraits + f + '.' + p.ext;
-  const play = $('#play'); play.disabled = false; play.textContent = st() ? 'Carry on' : 'Begin';
-  play.onclick = () => { navigator.storage?.persist?.(); if (!st()) begin(); start(); };
-  $('#mute').onclick = () => mute(!S.save.settings.mute); $('#menu-btn').onclick = menu;
-  $('#export').onclick = () => { S.persist(); S.exportFile(); $('#io').textContent = 'Backup saved to your downloads.'; };
-  $('#import').onchange = importFile;
+  title(); $('#play').disabled = $('#soir-btn').disabled = $('#med-btn').disabled = false;
+  $('#play').onclick = openStory; $('#soir-btn').onclick = openSoir; $('#med-btn').onclick = medecin; $('#home').onclick = title; $('#carnet-btn').onclick = Carnet.open; $('#restart').onclick = restart;
+  $('#mute').onclick = () => mute(!S.save.settings.mute); $('#menu-btn').onclick = $('#menu-title').onclick = menu;
+  $('#export').onclick = () => { S.persist(); S.exportFile(); $('#io').textContent = 'Backup saved to your downloads.'; }; $('#import').onchange = importFile;
   $('#rate').onchange = e => { S.save.settings.rate = +e.target.value; S.persist(); V.speak('Bonjour, Mademoiselle.', { rate: +e.target.value }); };
   $('#novoice-close').onclick = () => { $('#novoice').hidden = true; $('#novoice').dataset.closed = 1; };
-  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-  $('#mute').textContent = S.save.settings.mute ? '🔇' : '🔊';
-  if (S.problem === 'unreadable') $('#title-msg').textContent = 'Your saved progress couldn\'t be read. A copy has been kept. If you have a backup file, begin, then load it from the menu.';
-  if (S.problem === 'storage') storageWarning();
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); })); $('#mute').textContent = S.save.settings.mute ? '🔇' : '🔊';
+  if (S.problem === 'unreadable') $('#title-msg').textContent = 'Your saved progress couldn\'t be read. A copy has been kept. If you have a backup file, load it from the menu.';
+  if (S.problem === 'storage') $('#nosave').hidden = false;
   for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => lastTouch = Date.now(), true);
-  setInterval(() => { // active minutes only: page visible and used within the last minute
-    if ($('#game').hidden || document.hidden || Date.now() - lastTouch > 60000) return;
-    S.day().seconds++; if (S.day().seconds % 5 === 0) S.persist();
-  }, 1000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { V.hush(); if (!$('#game').hidden) S.persist(); } });
+  setInterval(() => { if (mode === 'title' || document.hidden || Date.now() - lastTouch > 60000) return; const d = S.day(); d.seconds++; if (d.seconds % 5 === 0) S.persist(); }, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { V.hush(); V.crackle(false); if (mode !== 'title') S.persist(); } });
 }
-boot().catch(() => { $('#title-msg').textContent = 'The game couldn\'t load. Check your connection and refresh. Your progress is safe.'; });
+boot().catch(e => { console.error(e); $('#title-msg').textContent = 'The game couldn\'t load. Check your connection and refresh. Your progress is safe.'; });

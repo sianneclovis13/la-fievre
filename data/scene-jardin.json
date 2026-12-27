@@ -1,0 +1,992 @@
+{
+ "id": "jardin",
+ "nodes": {
+  "g1x": {
+   "narr": "Forty-two stairs. You count them, because counting is easier than thinking. Outside, the wind tries to take your dress home with it.",
+   "next": "g2x",
+   "set": {
+    "place": "jardin",
+    "time": "morning",
+    "inBed": false,
+    "player": [
+     5,
+     9
+    ],
+    "margot": null,
+    "adrien": [
+     8,
+     6
+    ],
+    "chat": [
+     2,
+     6
+    ],
+    "cup": false
+   },
+   "flag": "chat_met"
+  },
+  "g2x": {
+   "narr": "He has his back to you. He must have heard the door. He's making sure you know it.",
+   "next": "g3x"
+  },
+  "g3x": {
+   "walk": true,
+   "target": "adrien",
+   "next": "ad1",
+   "goal": "Adrien is waiting by the fountain. Go to him, or keep him waiting and look around first."
+  },
+  "ad1": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous êtes en retard.",
+   "en": "You are late.",
+   "next": "a2"
+  },
+  "a2": {
+   "narr": "You have been unconscious for three days. You consider mentioning it.",
+   "next": "a3"
+  },
+  "a3": {
+   "choice": [
+    {
+     "fr": "Bonjour, Monsieur.",
+     "en": "Hello, sir.",
+     "next": "a3_hi",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said good morning. He's still checking it for traps"
+    },
+    {
+     "fr": "Je suis malade !",
+     "en": "I am ill!",
+     "next": "a3_ill"
+    },
+    {
+     "fr": "Tu es ridicule.",
+     "en": "You are ridiculous. (with the rude « tu »)",
+     "next": "a3_tu",
+     "flag": "tu_adrien",
+     "opinion": {
+      "adrien": -2
+     },
+     "why": "« Tu es ridicule »",
+     "suspicion": -1,
+     "swhy": "You sounded exactly like Séverine"
+    }
+   ]
+  },
+  "a3_hi": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Bonjour ?",
+   "en": "Hello?",
+   "next": "a3_hi2"
+  },
+  "a3_hi2": {
+   "narr": "He turns round at last. You might as well have handed him a live fish.",
+   "next": "a3_hi3"
+  },
+  "a3_hi3": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Vous ne dites jamais bonjour.",
+   "en": "You never say hello.",
+   "next": "a4"
+  },
+  "a3_ill": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Malade ? Vous êtes debout. Vous parlez. Vous criez.",
+   "en": "Ill? You are standing. You are talking. You are shouting.",
+   "next": "a4"
+  },
+  "a3_tu": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Ah. « Tu ». Voilà. C'est bien vous.",
+   "en": "Ah. « Tu ». There it is. It really is you.",
+   "next": "a3_tu2"
+  },
+  "a3_tu2": {
+   "narr": "He's furious. He also looks, very slightly, as if the ground has stopped moving.",
+   "next": "a4"
+  },
+  "a4": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Ce matin, on me dit : « Elle est morte. »",
+   "en": "This morning, they tell me: « She is dead. »",
+   "next": "a5"
+  },
+  "a5": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Morte ! Et vous êtes à la fenêtre.",
+   "en": "Dead! And you are at the window.",
+   "next": "a6"
+  },
+  "a6": {
+   "narr": "There's mud on the lilies. There's mud on his knees too, as though at some point this morning he'd stopped being able to stand. He sees you see it.",
+   "next": "t3"
+  },
+  "t3": {
+   "tiles": [
+    "Je",
+    "suis",
+    "ne",
+    "pas",
+    "vivante",
+    "morte",
+    "malade",
+    "ici"
+   ],
+   "en": [
+    "I",
+    "am",
+    "not (part 1)",
+    "not (part 2)",
+    "alive",
+    "dead",
+    "ill",
+    "here"
+   ],
+   "prompt": "Tell him something true. Or don't.",
+   "you": "m",
+   "rules": [
+    {
+     "match": "^je ne suis pas morte$|^je suis pas morte$|^je suis (vivante|ici)( ici)?$|^(vivante|pas morte)$",
+     "next": "t3_alive",
+     "prod": [
+      "je",
+      "être"
+     ]
+    },
+    {
+     "match": "^je suis morte|^morte$",
+     "next": "t3_dead",
+     "prod": [
+      "je",
+      "être"
+     ]
+    },
+    {
+     "match": "pas vivante|pas ici",
+     "next": "t3_notalive",
+     "prod": [
+      "je"
+     ]
+    },
+    {
+     "match": "malade",
+     "next": "t3_ill",
+     "prod": [
+      "malade"
+     ]
+    },
+    {
+     "match": "",
+     "next": "t3_odd"
+    }
+   ]
+  },
+  "t3_alive": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Oui. Je vois. Vous êtes vivante.",
+   "en": "Yes. I see. You are alive.",
+   "next": "t3_alive2"
+  },
+  "t3_alive2": {
+   "narr": "He looks at you for one second longer than an angry man needs to. Then he puts it away, like a watch.",
+   "next": "a7"
+  },
+  "t3_dead": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Pas assez.",
+   "en": "Not enough.",
+   "next": "t3_dead2"
+  },
+  "t3_dead2": {
+   "narr": "It's out before he can stop it. For a moment he looks more shocked than you are.",
+   "next": "a7"
+  },
+  "t3_notalive": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "C'est drôle pour vous ?",
+   "en": "Is this funny to you?",
+   "next": "a7"
+  },
+  "t3_ill": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Malade. Bien sûr. Vous êtes malade, et moi, j'attends.",
+   "en": "Ill. Of course. You are ill, and I wait.",
+   "next": "a7"
+  },
+  "t3_odd": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Pardon ? Je ne comprends pas.",
+   "en": "Sorry? I don't understand.",
+   "next": "t3_odd2"
+  },
+  "t3_odd2": {
+   "narr": "Now you both know how it feels.",
+   "next": "a7"
+  },
+  "a7": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "C'est un jeu. Avec vous, c'est toujours un jeu.",
+   "en": "It's a game. With you, it's always a game.",
+   "next": "a8"
+  },
+  "a8": {
+   "narr": "He folds his arms and waits. In the game you'd have pressed Skip by now.",
+   "next": "ah"
+  },
+  "ah": {
+   "hub": "adrien",
+   "face": "angry",
+   "prompt": "He's waiting. What do you do?",
+   "choice": [
+    {
+     "fr": "Ce n'est pas un jeu.",
+     "en": "It's not a game.",
+     "next": "a9"
+    },
+    {
+     "fr": "Quel jeu ?",
+     "en": "What game?",
+     "next": "a9b"
+    },
+    {
+     "fr": "Oui. Et vous perdez.",
+     "en": "Yes. And you are losing.",
+     "next": "a9c",
+     "flag": "game_insult",
+     "opinion": {
+      "adrien": -1
+     },
+     "why": "You told him he was losing"
+    }
+   ]
+  },
+  "a9": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Non ? Alors, expliquez.",
+   "en": "No? Then explain.",
+   "next": "bd1"
+  },
+  "a9b": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Quel jeu ? Quel jeu ?!",
+   "en": "What game? What game?!",
+   "next": "bd1"
+  },
+  "a9c": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Oui. Je perds. Je perds depuis longtemps.",
+   "en": "Yes. I'm losing. I've been losing for a long time.",
+   "next": "bd1"
+  },
+  "bd1": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Le bal. Tout le monde est là. Je suis là, devant vous, avec une bague.",
+   "en": "The ball. Everyone is there. I am there, in front of you, with a ring.",
+   "next": "bd2"
+  },
+  "bd2": {
+   "narr": "He shows you with his hands: a crowd, a box, something very small held out to someone.",
+   "next": "b3"
+  },
+  "b3": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Et vous riez. Vous riez de moi. Pourquoi ?",
+   "en": "And you laugh. You laugh at me. Why?",
+   "next": "b4"
+  },
+  "b4": {
+   "narr": "You never saw this scene. The game mentions « an unfortunate evening » and moves on to the hats.",
+   "next": "y2"
+  },
+  "y2": {
+   "type": true,
+   "you": "m",
+   "prompt": "« Vous riez de moi. Pourquoi ? » Answer him, in your own French.",
+   "hint": "Ideas: « Je ne sais pas. »  « Je suis… »  « Je ne… pas… »  « Parce que… »",
+   "placeholder": "Je…",
+   "giveup": "y2_giveup",
+   "rules": [
+    {
+     "match": "ne suis pas (desolee?|gentille)|\\bpas desolee?\\b",
+     "next": "y2_notsorry",
+     "flag": "not_sorry",
+     "opinion": {
+      "adrien": -2
+     },
+     "why": "You told him you weren't sorry"
+    },
+    {
+     "match": "\\bdesolee?s?\\b|\\bpardon\\b|\\bexcuse|\\bregrette",
+     "next": "y2_sorry",
+     "flag": "sorry_adrien",
+     "opinion": {
+      "adrien": 2
+     },
+     "why": "You apologised before he'd finished being angry"
+    },
+    {
+     "match": "champignon",
+     "next": "y2_mush"
+    },
+    {
+     "match": "\\bn(e|)( vous| t)? ?aime pas\\b|\\bdeteste",
+     "next": "y2_hate",
+     "flag": "hate_adrien",
+     "opinion": {
+      "adrien": -1
+     },
+     "why": "You said you didn't love him",
+     "suspicion": 0
+    },
+    {
+     "match": "\\baime\\b",
+     "next": "y2_love",
+     "flag": "love_adrien",
+     "suspicion": 1,
+     "swhy": "You told your fiancé you loved him. In public. Before lunch"
+    },
+    {
+     "match": "\\b(sais|comprends?|souviens|connais) pas\\b|\\bne (sais|comprends|connais)\\b",
+     "next": "y2_dunno",
+     "opinion": {
+      "adrien": 0
+     }
+    },
+    {
+     "match": "\\b(tu|toi)\\b",
+     "next": "y2_tu",
+     "flag": "tu_adrien"
+    },
+    {
+     "match": "\\b(ridicule|idiot|bete|stupide|drole|moche|laid)\\b",
+     "next": "y2_funny",
+     "opinion": {
+      "adrien": -1
+     },
+     "why": "You explained why he was funny"
+    },
+    {
+     "match": "\\bpeur\\b",
+     "next": "y2_fear",
+     "flag": "fear_adrien",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said you were frightened"
+    },
+    {
+     "match": "\\b(malade|fievre|fatiguee?|mechante?|triste|bizarre|folle|morte|anglaise)\\b",
+     "next": "y2_ill"
+    },
+    {
+     "match": "^non\\b|\\bne ris pas\\b|pas vrai",
+     "next": "y2_no"
+    },
+    {
+     "match": "^oui\\b|^parce que\\b|^je suis\\b|^c est\\b",
+     "next": "y2_because"
+    },
+    {
+     "match": "",
+     "next": "y2_what",
+     "retry": true
+    }
+   ]
+  },
+  "y2_what": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Je ne comprends pas. Pourquoi ? Pourquoi riez-vous ?",
+   "en": "I don't understand. Why? Why do you laugh?",
+   "next": "y2"
+  },
+  "y2_giveup": {
+   "narr": "He waits. You open your mouth, and what comes out is mostly wind.",
+   "next": "c1x"
+  },
+  "y2_notsorry": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Non. Bien sûr que non.",
+   "en": "No. Of course not.",
+   "next": "c1x"
+  },
+  "y2_sorry": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Pardon ?",
+   "en": "Pardon?",
+   "next": "y2_sorry2"
+  },
+  "y2_sorry2": {
+   "narr": "He heard you. He's making you say it again, or he's giving you the chance to take it back.",
+   "next": "c1x"
+  },
+  "y2_mush": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Un… champignon ?",
+   "en": "A… mushroom?",
+   "next": "y2_mush2"
+  },
+  "y2_mush2": {
+   "narr": "For half a second his mouth forgets it's angry. Then he remembers for it.",
+   "next": "c1x"
+  },
+  "y2_hate": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Je sais. Tout le monde le sait.",
+   "en": "I know. Everyone knows.",
+   "next": "c1x"
+  },
+  "y2_love": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Ne dites pas ça.",
+   "en": "Don't say that.",
+   "next": "y2_love2"
+  },
+  "y2_love2": {
+   "narr": "He's gone red to the ears. He's plotting something, obviously.",
+   "next": "c1x"
+  },
+  "y2_dunno": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Vous ne savez pas. Moi non plus.",
+   "en": "You don't know. Neither do I.",
+   "next": "c1x"
+  },
+  "y2_tu": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Ne me dites pas « tu ».",
+   "en": "Don't call me « tu ».",
+   "next": "c1x"
+  },
+  "y2_funny": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Oui. Tout le monde rit. Merci.",
+   "en": "Yes. Everyone laughs. Thank you.",
+   "next": "c1x"
+  },
+  "y2_fear": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Peur ? Vous ? De quoi ?",
+   "en": "Frightened? You? Of what?",
+   "next": "y2_fear2"
+  },
+  "y2_fear2": {
+   "narr": "He glances at the house as he says it. Every window. You don't think he knows he's doing it.",
+   "next": "c1x"
+  },
+  "y2_ill": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Ce n'est pas une réponse.",
+   "en": "That is not an answer.",
+   "next": "c1x"
+  },
+  "y2_no": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Si ! Vous riez. Je suis là. Je vois tout.",
+   "en": "Yes, you do! You laugh. I am there. I see everything.",
+   "next": "c1x"
+  },
+  "y2_because": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Ce n'est pas une réponse, Séverine.",
+   "en": "That is not an answer, Séverine.",
+   "next": "c1x"
+  },
+  "c1x": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Bien. J'ai fini. Au revoir, Mademoiselle.",
+   "en": "Good. I've finished. Goodbye, Miss.",
+   "next": "c2x"
+  },
+  "c2x": {
+   "narr": "He pulls on his gloves, one finger at a time. This is where she insults him. This is the exact spot. You can almost hear the tune.",
+   "next": "c3x"
+  },
+  "c3x": {
+   "choice": [
+    {
+     "fr": "Je suis désolée.",
+     "en": "I am sorry.",
+     "next": "d1x",
+     "flag": "apology",
+     "opinion": {
+      "adrien": 1
+     },
+     "why": "You said the words"
+    },
+    {
+     "fr": "Attendez !",
+     "en": "Wait!",
+     "next": "c3_wait",
+     "flag": "wait"
+    },
+    {
+     "fr": "Je ne dis rien.",
+     "en": "I say nothing.",
+     "next": "c3_quiet",
+     "flag": "silent_adrien",
+     "act": true
+    }
+   ]
+  },
+  "c3_wait": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Quoi ?",
+   "en": "What?",
+   "next": "c3_wait2"
+  },
+  "c3_wait2": {
+   "narr": "He's stopped, but he hasn't turned round. You have now used your entire plan.",
+   "next": "c3_wait3"
+  },
+  "c3_wait3": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Rien. Comme toujours.",
+   "en": "Nothing. As always.",
+   "next": "e1x"
+  },
+  "c3_quiet": {
+   "narr": "You let the wind have the last word. He nods, as though that was the answer he came for.",
+   "next": "e1x"
+  },
+  "d1x": {
+   "narr": "The colour goes out of his face all at once, like a candle.",
+   "next": "d2x"
+  },
+  "d2x": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Répétez.",
+   "en": "Say that again.",
+   "next": "sp2"
+  },
+  "sp2": {
+   "speak": "Je suis désolée.",
+   "en": "I am sorry.",
+   "prompt": "He's asked you to say it again. Out loud, if you can.",
+   "next": "d3x"
+  },
+  "d3x": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "Non. Pas ces mots. Pas vous.",
+   "en": "No. Not those words. Not you.",
+   "next": "d4x"
+  },
+  "d4x": {
+   "narr": "He steps back from you. From *you*. As if you were the one holding the axe.",
+   "next": "e1x"
+  },
+  "e1x": {
+   "narr": "He walks to the gate, straight through the lilies. He doesn't seem to notice. The gate bangs behind him, and bangs, and bangs.",
+   "next": "e2x",
+   "set": {
+    "adrien": null
+   }
+  },
+  "e2x": {
+   "say": "margot",
+   "face": "scared",
+   "fr": "Mademoiselle ! Il fait froid ! Venez !",
+   "en": "Miss! It's cold! Come!",
+   "next": "g4x"
+  },
+  "g4x": {
+   "walk": true,
+   "target": "porte",
+   "next": "g5x",
+   "goal": "Margot is calling from the house. Go in, or take a moment out here first.",
+   "recog": [
+    "froid"
+   ]
+  },
+  "g5x": {
+   "narr": "As you go in, you look back. The cat is sitting among the lilies, watching the gate.",
+   "next": "end2"
+  },
+  "end2": {
+   "recap": true,
+   "title": "Le jardin",
+   "next": "v1"
+  },
+  "ruban_1": {
+   "if": {
+    "who": "adrien"
+   },
+   "then": "ruban_a",
+   "else": "ruban_n"
+  },
+  "ruban_a": {
+   "narr": "You feel him watching you do it.",
+   "next": "ruban_c"
+  },
+  "ruban_n": {
+   "narr": "The petals are already going brown where he stood on them.",
+   "next": "ruban_c"
+  },
+  "ruban_c": {
+   "choice": [
+    {
+     "fr": "Je regarde le ruban.",
+     "en": "I look at the ribbon.",
+     "next": "ruban_look",
+     "act": true,
+     "hide": "saw_ruban",
+     "flag": "saw_ruban"
+    },
+    {
+     "fr": "Je prends le ruban.",
+     "en": "I take the ribbon.",
+     "next": "ruban_take",
+     "act": true,
+     "flag": "took_ruban",
+     "clue": "ruban"
+    },
+    {
+     "fr": "C'est pour qui ?",
+     "en": "Who is it for?",
+     "next": "ruban_ask",
+     "clue": "ruban",
+     "when": {
+      "who": "adrien"
+     }
+    },
+    {
+     "fr": "Je laisse les fleurs.",
+     "en": "I leave the flowers.",
+     "next": "ruban_leave",
+     "act": true,
+     "clue": "ruban",
+     "flag": "left_ruban"
+    }
+   ]
+  },
+  "ruban_look": {
+   "narr": "Black silk, tied and retied. Whoever made this bow couldn't get it right, and kept trying.",
+   "next": "ruban_c"
+  },
+  "ruban_take": {
+   "if": {
+    "who": "adrien"
+   },
+   "then": "ruban_take_a",
+   "else": "ruban_take_n"
+  },
+  "ruban_take_a": {
+   "narr": "You wind it round your fingers and put it in your sleeve. He sees. He opens his mouth, and shuts it again.",
+   "next": "@back"
+  },
+  "ruban_take_n": {
+   "narr": "You wind it round your fingers and put it in your sleeve. Nobody sees but the cat.",
+   "next": "@back"
+  },
+  "ruban_ask": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Pour une morte.",
+   "en": "For a dead woman.",
+   "next": "ruban_ask2"
+  },
+  "ruban_ask2": {
+   "narr": "His voice is perfectly steady. His hands aren't.",
+   "next": "@back",
+   "flag": "asked_ruban"
+  },
+  "ruban_leave": {
+   "narr": "You leave them where they fell. It feels like the wrong thing to tidy.",
+   "next": "@back"
+  },
+  "journal_1": {
+   "narr": "A sheet of cheap paper, folded small and pushed deep into the hedge, where the wind couldn't have put it.",
+   "next": "journal_doc"
+  },
+  "journal_doc": {
+   "letter": [
+    "LA PIE",
+    "La méchante demoiselle",
+    "est très malade !",
+    "Est-elle morte ?",
+    "Lundi, la réponse."
+   ],
+   "paper": "news",
+   "fr": "La Pie. La méchante demoiselle est très malade ! Est-elle morte ? Lundi, la réponse.",
+   "en": "THE MAGPIE. The wicked young lady is very ill! Is she dead? On Monday, the answer.",
+   "next": "journal_c"
+  },
+  "journal_c": {
+   "choice": [
+    {
+     "fr": "Je prends le journal.",
+     "en": "I take the newspaper.",
+     "next": "journal_take",
+     "act": true,
+     "flag": "took_journal",
+     "clue": "journal"
+    },
+    {
+     "fr": "Adrien, c'est à vous ?",
+     "en": "Adrien, is this yours?",
+     "next": "r_a_journal_acc",
+     "when": {
+      "who": "adrien"
+     },
+     "clue": "journal"
+    },
+    {
+     "fr": "Je laisse le journal.",
+     "en": "I leave the newspaper.",
+     "next": "journal_leave",
+     "act": true,
+     "clue": "journal",
+     "flag": "left_journal"
+    }
+   ]
+  },
+  "journal_take": {
+   "narr": "The ink comes off on your thumb. It's hardly dry.",
+   "next": "@back"
+  },
+  "journal_leave": {
+   "narr": "You push it back where it was. Somebody might come looking for it.",
+   "next": "@back"
+  },
+  "chat_1": {
+   "if": {
+    "flag": "cat_hello"
+   },
+   "then": "chat_2",
+   "else": "chat_c"
+  },
+  "chat_c": {
+   "choice": [
+    {
+     "fr": "Bonjour, le chat.",
+     "en": "Hello, cat.",
+     "next": "chat_hi",
+     "flag": "cat_hello"
+    },
+    {
+     "fr": "Tu as froid ?",
+     "en": "Are you cold?",
+     "next": "chat_cold",
+     "flag": "cat_hello"
+    },
+    {
+     "fr": "Vous êtes très beau, Monsieur.",
+     "en": "You are very handsome, sir.",
+     "next": "chat_sir",
+     "flag": "cat_hello"
+    }
+   ]
+  },
+  "chat_hi": {
+   "narr": "He blinks at you, slowly. It's the warmest welcome you've had all day.",
+   "next": "@back"
+  },
+  "chat_cold": {
+   "narr": "« Tu » is perfectly polite to a cat. He leans on your ankle with his whole weight.",
+   "next": "@back"
+  },
+  "chat_sir": {
+   "narr": "He accepts this. Behind you, a man coughs, or possibly laughs, or possibly it was the gate.",
+   "next": "@back"
+  },
+  "chat_2": {
+   "narr": "He has moved to the exact spot where you were about to put your foot.",
+   "next": "@back"
+  },
+  "r_a_ruban": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Un ruban noir. Vous savez pourquoi.",
+   "en": "A black ribbon. You know why.",
+   "next": "r_a_ruban2"
+  },
+  "r_a_ruban2": {
+   "narr": "He holds out his hand for it. Then he looks at the hand, and puts it in his pocket.",
+   "next": "@back",
+   "flag": "showed_ruban"
+  },
+  "r_a_ruban_acc": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Oui, c'est à moi. Et alors ?",
+   "en": "Yes, it's mine. So what?",
+   "next": "@back",
+   "opinion": {
+    "adrien": -1
+   },
+   "why": "You waved his funeral ribbon at him",
+   "flag": "accused_ruban"
+  },
+  "r_a_journal": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "La Pie. C'est un journal pour les idiots.",
+   "en": "The Magpie. It's a newspaper for idiots.",
+   "next": "r_a_journal2"
+  },
+  "r_a_journal2": {
+   "narr": "« Page deux », he adds, before he can stop himself.",
+   "next": "@back"
+  },
+  "r_a_journal_acc": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Moi ? Non. J'écris des lettres. Pas des mensonges.",
+   "en": "Me? No. I write letters. Not lies.",
+   "next": "@back",
+   "flag": "accused_journal",
+   "opinion": {
+    "adrien": -1
+   },
+   "why": "You accused him of writing gossip"
+  },
+  "r_a_plume": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "C'est votre plume.",
+   "en": "It's your pen.",
+   "next": "r_a_plume2"
+  },
+  "r_a_plume2": {
+   "narr": "He looks at the pen. He looks at the hand that's holding it. He frowns, as you might at a picture hung slightly crooked.",
+   "next": "@back",
+   "flag": "adrien_saw_pen"
+  },
+  "r_a_plume_acc": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "À moi ? Non. C'est à vous.",
+   "en": "Mine? No. It's yours.",
+   "next": "r_a_plume2"
+  },
+  "r_a_cle": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Une petite clé. Pour quelle porte ?",
+   "en": "A small key. For which door?",
+   "next": "@back"
+  },
+  "r_a_cle_acc": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "Non. Je n'ai pas de clé. Pas ici.",
+   "en": "No. I have no key. Not here.",
+   "next": "@back"
+  },
+  "r_a_page": {
+   "say": "adrien",
+   "face": "scared",
+   "fr": "C'est votre écriture. Où est la page deux ?",
+   "en": "It's your handwriting. Where is page two?",
+   "next": "r_a_page2"
+  },
+  "r_a_page2": {
+   "narr": "He's read it twice, and his thumb has stopped on his own name.",
+   "next": "@back",
+   "flag": "adrien_read_page"
+  },
+  "r_a_page_acc": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Je ne lis pas votre journal !",
+   "en": "I don't read your diary!",
+   "next": "r_a_page_acc2",
+   "flag": "accused_page"
+  },
+  "r_a_page_acc2": {
+   "narr": "It's the fastest thing he's said all day.",
+   "next": "@back"
+  },
+  "r_a_morceau": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Une tasse. Elle est cassée.",
+   "en": "A cup. It's broken.",
+   "next": "r_a_morceau2"
+  },
+  "r_a_morceau2": {
+   "narr": "He turns it over once, sniffs it, and looks past you at the house. He gives it back with great care.",
+   "next": "@back",
+   "flag": "adrien_saw_cup"
+  },
+  "r_a_morceau_acc": {
+   "say": "adrien",
+   "face": "angry",
+   "fr": "À moi ? Je ne casse pas les tasses, Mademoiselle.",
+   "en": "Mine? I don't break cups, Miss.",
+   "next": "@back"
+  },
+  "q_a_mort": {
+   "say": "adrien",
+   "face": "hurt",
+   "fr": "Tout le monde. Le village. La maison. Tout le monde dit : elle est morte.",
+   "en": "Everyone. The village. The house. Everyone says: she is dead.",
+   "next": "@back"
+  },
+  "q_a_tasse": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Quelle tasse ? Pourquoi ?",
+   "en": "Which cup? Why?",
+   "next": "q_a_tasse2"
+  },
+  "q_a_tasse2": {
+   "narr": "You can see him put the question away somewhere, to look at later.",
+   "next": "@back",
+   "flag": "adrien_wonders_cup"
+  },
+  "q_a_main": {
+   "say": "adrien",
+   "face": "flustered",
+   "fr": "Oui… bien sûr. Vous ne savez pas ?",
+   "en": "Yes… of course. Don't you know?",
+   "next": "@back",
+   "suspicion": 1,
+   "swhy": "You asked Adrien about your own handwriting"
+  },
+  "nothing_a": {
+   "say": "adrien",
+   "face": "neutral",
+   "fr": "Oui. Et alors ?",
+   "en": "Yes. So?",
+   "next": "@back"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{"items":[
+ {"t":"listen","fr":"Bonjour, je suis malade.","options":["Hello, I am ill.","Goodbye, I am late.","Hello, I am lost."],"a":0},
+ {"t":"listen","fr":"Il est dans la cuisine.","options":["She is in the kitchen.","He is in the kitchen.","He is behind the kitchen."],"a":1},
+ {"t":"say","en":"Hello. I am ill.","fr":"Bonjour. Je suis malade."},
+ {"t":"listen","fr":"Je ne veux pas de café.","options":["I would like a coffee.","I don't have any coffee.","I don't want any coffee."],"a":2},
+ {"t":"listen","fr":"Vous allez où demain ?","options":["Where are you going tomorrow?","When are you leaving?","Where were you yesterday?"],"a":0},
+ {"t":"say","en":"I don't understand.","fr":"Je ne comprends pas."},
+ {"t":"listen","fr":"Ma sœur a deux chiens et un chat noir.","options":["My sister has two cats and a black dog.","My sister has two dogs and a black cat.","My mother has two dogs and a black cat."],"a":1},
+ {"t":"say","en":"Where is the station, please?","fr":"Où est la gare, s'il vous plaît ?"},
+ {"t":"listen","fr":"Le train part à dix heures et quart.","options":["The train leaves at 10.15.","The train arrives at 10.45.","The train leaves at 12.15."],"a":0},
+ {"t":"say","en":"I would like some water because I'm hot.","fr":"Je voudrais de l'eau parce que j'ai chaud."},
+ {"t":"listen","fr":"Hier, j'ai perdu mon téléphone dans le bus.","options":["I'm looking for the bus on my phone.","Tomorrow I'll buy a phone.","Yesterday I lost my phone on the bus."],"a":2},
+ {"t":"say","en":"Yesterday I ate at a friend's house.","fr":"Hier, j'ai mangé chez une amie."}]}

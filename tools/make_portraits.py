@@ -55,6 +55,12 @@ severine = dict(skin="#fbeae2", shade="#e6c4bd", hair="#26202f", hair2="#16121e"
  front='''<path d="M80 170Q64 76 150 72Q236 76 220 170Q216 132 190 110Q170 100 158 88Q140 116 108 126Q92 138 80 170z" fill="#26202f"/>
 <path d="M80 150Q66 230 84 322Q98 300 94 250Q90 200 92 150zM220 150Q234 230 216 322Q202 300 206 250Q210 200 208 150z" fill="#26202f"/>
 <path d="M104 100q22 -16 50 -14M176 92q18 6 26 20" fill="none" stroke="#5d5278" stroke-width="5" stroke-linecap="round"/>''')
-for name, p, faces in (("margot", margot, FACES), ("severine", severine, ["neutral"])):
+adrien = dict(skin="#f3d6c0", shade="#d9a98c", hair="#4a3328", hair2="#2e1e18", iris="#4d6f94", dark="#221a1e",
+ back='<path d="M80 130Q80 66 150 62Q222 66 220 130Q222 170 212 190L88 190Q78 170 80 130z" fill="#2e1e18"/>',
+ body='''<path d="M20 360Q22 288 118 262L150 292L182 262Q278 288 280 360z" fill="#23314a"/><path d="M118 262l32 30l32 -30l6 98h-76z" fill="#f4efe6"/>
+<path d="M118 258L92 276L122 330L136 296zM182 258L208 276L178 330L164 296z" fill="#1a2538"/><path d="M134 272q16 16 32 0l4 22q-20 14 -40 0z" fill="#e2dccf"/><circle cx="96" cy="322" r="5" fill="#d6ad5c"/><circle cx="204" cy="322" r="5" fill="#d6ad5c"/>''',
+ front='''<path d="M82 156Q66 74 148 68Q236 66 218 156Q214 130 204 112Q176 120 158 100Q160 118 150 128Q136 104 118 108Q98 118 94 136Q90 146 82 156z" fill="#4a3328"/>
+<path d="M148 70q-18 -22 -34 -12q22 0 24 16zM160 70q14 -20 34 -8q-20 0 -22 14z" fill="#4a3328"/><path d="M112 92q30 -16 62 -6" fill="none" stroke="#7a5742" stroke-width="5" stroke-linecap="round"/>''')
+for name, p, faces in (("adrien", adrien, FACES), ("margot", margot, FACES), ("severine", severine, ["neutral"])):
     (ROOT / name).mkdir(parents=True, exist_ok=True)
     for f in faces: (ROOT / name / f"{f}.svg").write_text(bust(f, p), encoding="utf-8")

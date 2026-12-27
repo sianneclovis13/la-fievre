@@ -7,18 +7,24 @@
 <title>La fièvre</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="art/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
+<script type="importmap">{"imports":{"./js/save.js":"./js/save.js?v=3","./js/voice.js":"./js/voice.js?v=3","./js/carnet.js":"./js/carnet.js?v=3","./js/soir.js":"./js/soir.js?v=3","./js/judge.js":"./js/judge.js?v=3","./js/french.js":"./js/french.js?v=3","./js/room.js":"./js/room.js?v=3","./js/ui.js":"./js/ui.js?v=3"}}</script>
 </head>
 <body>
 <main id="title">
   <h1 lang="fr">La fièvre</h1>
   <p>You are about to wake up as the villainess.</p>
-  <button id="play" class="main" type="button" disabled>Loading…</button>
+  <div class="doors">
+    <button id="play" class="main" type="button" disabled>Loading…</button>
+    <button id="soir-btn" class="pick" type="button" disabled>🌙 Soir mode<small>Ten quiet minutes. The story waits.</small></button>
+    <button id="med-btn" class="pick" type="button" disabled>🩺 Le médecin<small>A 5-minute starting check, once</small></button>
+    <button id="menu-title" class="soft" type="button">Menu and backup</button>
+  </div>
   <p id="title-msg" role="status"></p>
 </main>
 <main id="game" hidden>
-  <header><span lang="fr">Jour 1</span><button id="mute" class="soft" type="button" aria-label="Mute">🔊</button><button id="menu-btn" class="soft" type="button">Menu</button></header>
-  <div id="stage"><canvas id="room" aria-label="The bedroom"></canvas><img id="portrait" alt="" hidden></div>
+  <header><button id="home" class="soft" type="button" aria-label="Title page">🏠</button><span id="where" lang="fr">Jour 1</span><button id="carnet-btn" class="soft" type="button" aria-label="Clue notebook">📓</button><button id="mute" class="soft" type="button" aria-label="Mute">🔊</button><button id="menu-btn" class="soft" type="button">Menu</button></header>
+  <div id="stage"><canvas id="room" aria-label="The place you are in"></canvas><img id="portrait" alt="" hidden><div id="overlay" hidden></div></div>
   <section>
     <div id="novoice" class="warn" hidden><p><b>No French voice found.</b> You can still play by reading. On Android: Settings, search for “text-to-speech”, choose Speech Recognition &amp; Synthesis from Google, install voice data, French (France). Then reopen this page in Chrome.</p><button id="novoice-close" class="soft" type="button">OK</button></div>
     <div id="nosave" class="warn" hidden><p><b>This browser isn't saving your progress.</b> Leave private browsing or free some space, and save a backup file from the menu before you close the page.</p></div>
@@ -27,6 +33,7 @@
 </main>
 <div id="toasts" role="status"></div>
 <dialog id="gloss"><div id="gloss-body"></div><form method="dialog"><button class="main">Close</button></form></dialog>
+<dialog id="carnet"><h2 lang="fr">Le carnet</h2><div id="carnet-body"></div><form method="dialog"><button class="soft">Close</button></form></dialog>
 <dialog id="ask"><p id="ask-text"></p><form method="dialog" class="row"><button class="soft" value="no">Cancel</button><button class="main" id="ask-yes" value="yes">Yes</button></form></dialog>
 <dialog id="menu">
   <h2>Menu</h2><div id="stats"></div>
@@ -34,8 +41,9 @@
   <p>The game saves by itself on this device. Clearing Chrome's data erases it, so keep a backup file too.</p>
   <div class="row"><button id="export" class="soft" type="button">Save a backup file</button><label class="soft file">Load a backup<input id="import" type="file" accept=".json,application/json"></label></div>
   <p id="io" role="status"></p>
+  <button id="restart" class="soft" type="button">Play day one again (for testing)</button>
   <form method="dialog"><button class="main">Back to the game</button></form>
 </dialog>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+{
+ "clues": {
+  "morceau": {
+   "fr": "un morceau de tasse",
+   "en": "a piece of cup"
+  },
+  "ruban": {
+   "fr": "un ruban noir",
+   "en": "a black ribbon"
+  },
+  "journal": {
+   "fr": "un journal",
+   "en": "a newspaper",
+   "doc": "journal_doc"
+  },
+  "plume": {
+   "fr": "une plume",
+   "en": "a pen (a quill)"
+  },
+  "cle": {
+   "fr": "une petite clé",
+   "en": "a small key"
+  },
+  "page": {
+   "fr": "une vieille page",
+   "en": "an old page",
+   "doc": "page_doc"
+  },
+  "lettre": {
+   "fr": "une lettre",
+   "en": "a letter",
+   "doc": "z9"
+  }
+ },
+ "questions": {
+  "q_mort": {
+   "fr": "Qui dit que je suis morte ?",
+   "en": "Who says that I'm dead?"
+  },
+  "q_tasse": {
+   "fr": "Il y a quoi dans la tasse ?",
+   "en": "What's in the cup?"
+  },
+  "q_main": {
+   "fr": "C'est mon écriture ?",
+   "en": "Is this my handwriting?"
+  }
+ },
+ "links": {
+  "journal+ruban": "q_mort",
+  "morceau+page": "q_tasse",
+  "page+plume": "q_main"
+ },
+ "show": [
+  {
+   "fr": "C'est quoi ?",
+   "en": "What is this?",
+   "how": "ask"
+  },
+  {
+   "fr": "C'est à vous ?",
+   "en": "Is this yours?",
+   "how": "accuse"
+  }
+ ],
+ "react": {
+  "adrien": {
+   "morceau": {
+    "ask": "r_a_morceau",
+    "accuse": "r_a_morceau_acc"
+   },
+   "ruban": {
+    "ask": "r_a_ruban",
+    "accuse": "r_a_ruban_acc"
+   },
+   "journal": {
+    "ask": "r_a_journal",
+    "accuse": "r_a_journal_acc"
+   },
+   "plume": {
+    "ask": "r_a_plume",
+    "accuse": "r_a_plume_acc"
+   },
+   "cle": {
+    "ask": "r_a_cle",
+    "accuse": "r_a_cle_acc"
+   },
+   "page": {
+    "ask": "r_a_page",
+    "accuse": "r_a_page_acc"
+   }
+  },
+  "margot": {
+   "morceau": {
+    "ask": "r_m_morceau",
+    "accuse": "r_m_morceau_acc"
+   },
+   "ruban": {
+    "ask": "r_m_ruban",
+    "accuse": "r_m_ruban_acc"
+   },
+   "journal": {
+    "ask": "r_m_journal",
+    "accuse": "r_m_journal_acc"
+   },
+   "plume": {
+    "ask": "r_m_plume",
+    "accuse": "r_m_plume_acc"
+   },
+   "cle": {
+    "ask": "r_m_cle",
+    "accuse": "r_m_cle_acc"
+   },
+   "page": {
+    "ask": "r_m_page",
+    "accuse": "r_m_page_acc"
+   }
+  }
+ },
+ "ask": {
+  "adrien": {
+   "q_mort": "q_a_mort",
+   "q_tasse": "q_a_tasse",
+   "q_main": "q_a_main"
+  },
+  "margot": {
+   "q_mort": "q_m_mort",
+   "q_tasse": "q_m_tasse",
+   "q_main": "q_m_main"
+  }
+ },
+ "nothing": {
+  "adrien": "nothing_a",
+  "margot": "nothing_m"
+ }
+}

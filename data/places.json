@@ -1,0 +1,294 @@
+{
+ "chambre": {
+  "lit": [
+   {
+    "when": {
+     "time": "dusk",
+     "noclue": "morceau"
+    },
+    "fr": "Il y a quelque chose sous le lit.",
+    "en": "There's something under the bed.",
+    "go": "morceau_1"
+   },
+   {
+    "when": {
+     "time": "soir",
+     "cat": true
+    },
+    "fr": "Le lit est chaud. Le chat est dans le lit.",
+    "en": "The bed is warm. The cat is in the bed."
+   },
+   {
+    "fr": "Le lit est grand. Je suis petite.",
+    "en": "The bed is big. I am small."
+   }
+  ],
+  "miroir": [
+   {
+    "when": {
+     "time": "dusk"
+    },
+    "fr": "Bonjour, Séverine. Tu es fatiguée ?",
+    "en": "Hello, Séverine. Are you tired?"
+   },
+   {
+    "fr": "C'est moi. Non, c'est elle.",
+    "en": "It's me. No, it's her."
+   }
+  ],
+  "fenetre": [
+   {
+    "when": {
+     "time": "dusk"
+    },
+    "fr": "Il fait noir. Le jardin dort.",
+    "en": "It's dark. The garden is asleep."
+   },
+   {
+    "fr": "Le jardin est là, sous la neige.",
+    "en": "The garden is there, under the snow."
+   }
+  ],
+  "feu": [
+   {
+    "when": {
+     "time": "dusk",
+     "cold": true
+    },
+    "fr": "Le feu est petit. J'ai froid.",
+    "en": "The fire is small. I'm cold."
+   },
+   {
+    "fr": "Le feu est chaud. Le feu est content.",
+    "en": "The fire is warm. The fire is happy."
+   }
+  ],
+  "porte": [
+   {
+    "when": {
+     "time": "dusk"
+    },
+    "fr": "Il y a quelqu'un derrière la porte. Non. C'est le vent.",
+    "en": "There's someone behind the door. No. It's the wind."
+   },
+   {
+    "fr": "La porte. Pas maintenant.",
+    "en": "The door. Not now."
+   }
+  ],
+  "armoire": [
+   {
+    "when": {
+     "noflag": "took_cle"
+    },
+    "fr": "Onze robes noires. Une robe rouge.",
+    "en": "Eleven black dresses. One red dress.",
+    "go": "cle_1"
+   },
+   {
+    "fr": "La robe rouge est jolie. Elle est triste aussi.",
+    "en": "The red dress is pretty. It's sad too."
+   }
+  ],
+  "bureau": [
+   {
+    "when": {
+     "noclue": "plume"
+    },
+    "fr": "Une plume. Elle est à gauche.",
+    "en": "A pen. It's on the left.",
+    "go": "plume_1"
+   },
+   {
+    "when": {
+     "flag": "took_cle",
+     "noclue": "page"
+    },
+    "fr": "Le tiroir est fermé. J'ai une petite clé…",
+    "en": "The drawer is locked. I have a small key…",
+    "go": "page_1"
+   },
+   {
+    "when": {
+     "clue": "page"
+    },
+    "fr": "Le tiroir est ouvert. Il y a un papillon mort.",
+    "en": "The drawer is open. There's a dead moth."
+   },
+   {
+    "fr": "Le tiroir est fermé. Où est la clé ?",
+    "en": "The drawer is locked. Where is the key?"
+   }
+  ],
+  "bougie": [
+   {
+    "fr": "La bougie est petite et jaune.",
+    "en": "The candle is small and yellow."
+   }
+  ],
+  "tableau": [
+   {
+    "when": {
+     "time": "dusk"
+    },
+    "fr": "C'est une vieille dame. Elle regarde le feu.",
+    "en": "It's an old lady. She's looking at the fire."
+   },
+   {
+    "fr": "C'est une vieille dame. Elle me regarde. Elle n'est pas contente.",
+    "en": "It's an old lady. She's looking at me. She isn't pleased."
+   }
+  ],
+  "livre": [
+   {
+    "when": {
+     "time": "dusk"
+    },
+    "fr": "Le livre est ouvert. Page dix. Toujours page dix.",
+    "en": "The book is open. Page ten. Still page ten."
+   },
+   {
+    "fr": "Un livre d'amour. Séverine lit des livres d'amour !",
+    "en": "A romance. Séverine reads romances!"
+   }
+  ],
+  "panier": [
+   {
+    "when": {
+     "time": "dusk",
+     "flag": "cat_hello"
+    },
+    "fr": "Le chat est dans le panier. Le panier est à lui maintenant.",
+    "en": "The cat is in the basket. The basket is his now."
+   },
+   {
+    "fr": "De la laine. Beaucoup de laine.",
+    "en": "Wool. A lot of wool."
+   }
+  ],
+  "chat": [
+   {
+    "fr": "Le chat dort. Il est très occupé.",
+    "en": "The cat is asleep. He's very busy."
+   }
+  ],
+  "tasse": [
+   {
+    "fr": "La tasse est cassée.",
+    "en": "The cup is broken."
+   }
+  ],
+  "margot": [
+   {
+    "fr": "Margot.",
+    "en": "Margot."
+   }
+  ],
+  "adrien": [
+   {
+    "fr": "Adrien.",
+    "en": "Adrien."
+   }
+  ]
+ },
+ "jardin": {
+  "fontaine": [
+   {
+    "fr": "L'eau est froide. Il y a une grenouille. Elle me juge.",
+    "en": "The water is cold. There's a frog. She's judging me."
+   }
+  ],
+  "lys": [
+   {
+    "when": {
+     "noclue": "ruban"
+    },
+    "fr": "Des fleurs blanches. Un ruban noir.",
+    "en": "White flowers. A black ribbon.",
+    "go": "ruban_1"
+   },
+   {
+    "when": {
+     "flag": "took_ruban"
+    },
+    "fr": "Les fleurs sont mortes. Le ruban n'est plus là.",
+    "en": "The flowers are dead. The ribbon isn't there any more."
+   },
+   {
+    "fr": "Les fleurs sont dans la boue.",
+    "en": "The flowers are in the mud."
+   }
+  ],
+  "haie": [
+   {
+    "when": {
+     "noclue": "journal"
+    },
+    "fr": "Il y a un papier dans la haie.",
+    "en": "There's a paper in the hedge.",
+    "go": "journal_1"
+   },
+   {
+    "fr": "La haie est haute. Je ne vois rien.",
+    "en": "The hedge is tall. I can't see anything."
+   }
+  ],
+  "banc": [
+   {
+    "fr": "Le banc est froid. Mes fesses aussi.",
+    "en": "The bench is cold. So is my bottom."
+   }
+  ],
+  "rosier": [
+   {
+    "fr": "Le rosier dort. C'est l'hiver.",
+    "en": "The rose bush is asleep. It's winter."
+   }
+  ],
+  "statue": [
+   {
+    "when": {
+     "who": "adrien"
+    },
+    "fr": "La statue n'a pas de nez. Elle est triste.",
+    "en": "The statue has no nose. She's sad."
+   },
+   {
+    "fr": "La statue n'a pas de nez. Moi, j'ai un nez froid.",
+    "en": "The statue has no nose. I have a cold nose."
+   }
+  ],
+  "portail": [
+   {
+    "when": {
+     "noone": "adrien"
+    },
+    "fr": "Le portail est ouvert. Il est parti par là.",
+    "en": "The gate is open. He went that way."
+   },
+   {
+    "fr": "Le portail. Et après, le vent, le vent, le vent.",
+    "en": "The gate. And beyond it, wind, wind, wind."
+   }
+  ],
+  "chat": [
+   {
+    "fr": "Un chat gris. Il me regarde.",
+    "en": "A grey cat. He's looking at me.",
+    "go": "chat_1"
+   }
+  ],
+  "porte": [
+   {
+    "fr": "La maison est chaude. Mais Adrien m'attend.",
+    "en": "The house is warm. But Adrien is waiting for me."
+   }
+  ],
+  "adrien": [
+   {
+    "fr": "Adrien.",
+    "en": "Adrien."
+   }
+  ]
+ }
+}

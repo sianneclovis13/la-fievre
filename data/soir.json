@@ -1,0 +1,450 @@
+{
+ "colours": [
+  [
+   "rouge",
+   "red",
+   "#b3384b"
+  ],
+  [
+   "bleu",
+   "blue",
+   "#4a78b8"
+  ],
+  [
+   "vert",
+   "green",
+   "#5c8f58"
+  ],
+  [
+   "jaune",
+   "yellow",
+   "#e6bf4f"
+  ],
+  [
+   "rose",
+   "pink",
+   "#e59bb0"
+  ],
+  [
+   "violet",
+   "purple",
+   "#7d5a9e"
+  ],
+  [
+   "orange",
+   "orange",
+   "#df8542"
+  ],
+  [
+   "blanc",
+   "white",
+   "#f3ece0"
+  ],
+  [
+   "gris",
+   "grey",
+   "#9a97a3"
+  ],
+  [
+   "noir",
+   "black",
+   "#2d2836"
+  ],
+  [
+   "marron",
+   "brown",
+   "#80573c"
+  ]
+ ],
+ "row": {
+  "fr": "Une ligne. C'est joli.",
+  "en": "One row. It's pretty."
+ },
+ "rowDone": {
+  "fr": "La laine dort. À demain !",
+  "en": "The wool is asleep. See you tomorrow!"
+ },
+ "diary": [
+  "Aujourd'hui, je suis…",
+  "J'ai…",
+  "Je voudrais…",
+  "Le chat est…",
+  "Je ne comprends pas…",
+  "Dans le jardin, il y a…"
+ ],
+ "stroke": [
+  {
+   "fr": "Le chat est content.",
+   "en": "The cat is happy."
+  },
+  {
+   "fr": "Il est chaud. Il est doux.",
+   "en": "He is warm. He is soft."
+  },
+  {
+   "fr": "Encore ! Encore !",
+   "en": "Again! Again!"
+  },
+  {
+   "fr": "Le chat ferme les yeux.",
+   "en": "The cat closes his eyes."
+  }
+ ],
+ "food": [
+  {
+   "fr": "du poisson",
+   "en": "some fish",
+   "r": {
+    "fr": "Il mange vite. Merci !",
+    "en": "He eats fast. Thank you!"
+   }
+  },
+  {
+   "fr": "du poulet",
+   "en": "some chicken",
+   "r": {
+    "fr": "Il est très, très content.",
+    "en": "He is very, very happy."
+   }
+  },
+  {
+   "fr": "un champignon",
+   "en": "a mushroom",
+   "r": {
+    "fr": "Non. Non, merci.",
+    "en": "No. No, thank you."
+   }
+  },
+  {
+   "fr": "de la soupe",
+   "en": "some soup",
+   "r": {
+    "fr": "Il met une patte dans la soupe.",
+    "en": "He puts a paw in the soup."
+   }
+  }
+ ],
+ "talk": [
+  {
+   "who": "cat",
+   "fr": "Ça va ?",
+   "en": "Are you all right?",
+   "start": [
+    "Oui, ça va.",
+    "Non, je suis…"
+   ],
+   "after": {
+    "fr": "Miaou. Moi aussi.",
+    "en": "Miaow. Me too."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu es fatiguée ?",
+   "en": "Are you tired?",
+   "start": [
+    "Oui, je suis fatiguée.",
+    "Non, je ne suis pas fatiguée."
+   ],
+   "after": {
+    "fr": "Moi, je suis toujours fatigué.",
+    "en": "I am always tired."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu as froid ?",
+   "en": "Are you cold?",
+   "start": [
+    "Oui, j'ai froid.",
+    "Non, j'ai chaud."
+   ],
+   "after": {
+    "fr": "Le chat monte sur vos pieds.",
+    "en": "The cat climbs onto your feet."
+   }
+  },
+  {
+   "who": "you",
+   "fr": "Tu as faim ?",
+   "en": "Are you hungry?",
+   "start": [
+    "Tu as faim ?",
+    "Tu voudrais du poisson ?"
+   ],
+   "after": {
+    "fr": "Oui. Toujours oui.",
+    "en": "Yes. Always yes."
+   }
+  },
+  {
+   "who": "you",
+   "fr": "Tu es très beau.",
+   "en": "You are very handsome.",
+   "start": [
+    "Tu es très beau.",
+    "Tu es très petit."
+   ],
+   "after": {
+    "fr": "Je sais.",
+    "en": "I know."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu es où ?",
+   "en": "Where are you?",
+   "start": [
+    "Je suis dans ma chambre.",
+    "Je suis dans mon lit."
+   ],
+   "after": {
+    "fr": "Moi, je suis sur le livre.",
+    "en": "I am on the book."
+   }
+  },
+  {
+   "who": "cat",
+   "fr": "Tu es contente ?",
+   "en": "Are you happy?",
+   "start": [
+    "Oui, je suis contente.",
+    "Un peu.",
+    "Non, pas ce soir."
+   ],
+   "after": {
+    "fr": "D'accord. Je suis là.",
+    "en": "All right. I'm here."
+   }
+  },
+  {
+   "who": "you",
+   "fr": "Bonne nuit, le chat.",
+   "en": "Goodnight, cat.",
+   "start": [
+    "Bonne nuit, le chat.",
+    "Je suis désolée, je dors."
+   ],
+   "after": {
+    "fr": "Bonne nuit. Ne prends pas tout le lit.",
+    "en": "Goodnight. Don't take the whole bed."
+   }
+  }
+ ],
+ "fire": [
+  {
+   "fr": "Le feu est chaud.",
+   "en": "The fire is warm."
+  },
+  {
+   "fr": "J'ai chaud. Je suis bien.",
+   "en": "I'm warm. I'm comfortable."
+  },
+  {
+   "fr": "Il fait froid dehors. Il fait chaud ici.",
+   "en": "It's cold outside. It's warm here."
+  },
+  {
+   "fr": "Je ne fais rien. C'est très bien.",
+   "en": "I'm doing nothing. It's very good."
+  },
+  {
+   "fr": "Le feu parle. Je ne comprends pas. Ce n'est pas grave.",
+   "en": "The fire is talking. I don't understand. It doesn't matter."
+  }
+ ],
+ "window": [
+  {
+   "fr": "Il fait nuit. Le jardin dort.",
+   "en": "It's night. The garden is asleep."
+  },
+  {
+   "fr": "La lune est grande et blanche.",
+   "en": "The moon is big and white."
+  },
+  {
+   "fr": "Un oiseau dort dans le rosier.",
+   "en": "A bird is asleep in the rose bush."
+  },
+  {
+   "fr": "Il y a de la neige sur la statue. Elle a un chapeau !",
+   "en": "There's snow on the statue. She has a hat!"
+  },
+  {
+   "fr": "Bonne nuit, le jardin.",
+   "en": "Goodnight, garden."
+  }
+ ],
+ "tidy": [
+  {
+   "id": "chausson",
+   "at": [
+    70,
+    140
+   ],
+   "fr": "Un chausson. Sous le lit !",
+   "en": "A slipper. Under the bed!"
+  },
+  {
+   "id": "laine",
+   "at": [
+    108,
+    136
+   ],
+   "fr": "La laine. Dans le panier !",
+   "en": "The wool. In the basket!"
+  },
+  {
+   "id": "livre2",
+   "at": [
+    120,
+    72
+   ],
+   "fr": "Un livre. Sur le bureau !",
+   "en": "A book. On the desk!"
+  },
+  {
+   "id": "robe",
+   "at": [
+    60,
+    64
+   ],
+   "fr": "Une robe. Dans l'armoire !",
+   "en": "A dress. In the wardrobe!"
+  }
+ ],
+ "tidied": {
+  "fr": "Voilà. La chambre est belle.",
+  "en": "There. The room is beautiful."
+ },
+ "story": {
+  "title": "Le petit champignon",
+  "titleEn": "The little mushroom",
+  "pages": [
+   {
+    "scene": "garden",
+    "who": "m",
+    "fr": "Voici un petit champignon. Il est dans le jardin.",
+    "en": "Here is a little mushroom. He is in the garden."
+   },
+   {
+    "scene": "snow",
+    "who": "m",
+    "mood": "cold",
+    "fr": "Il fait froid. « J'ai froid », dit le petit champignon.",
+    "en": "It's cold. « I'm cold », says the little mushroom."
+   },
+   {
+    "scene": "snow",
+    "who": "mfrog",
+    "fr": "Il voit une grenouille. « Bonjour ! Vous avez un lit ? »",
+    "en": "He sees a frog. « Hello! Do you have a bed? »"
+   },
+   {
+    "scene": "water",
+    "who": "mfrog",
+    "mood": "cold",
+    "fr": "« Oui. Dans l'eau. » L'eau est froide ! « Pardon. Non, merci. »",
+    "en": "« Yes. In the water. » The water is cold! « Sorry. No, thank you. »"
+   },
+   {
+    "scene": "snow",
+    "who": "mbird",
+    "fr": "Il voit un oiseau. « Bonjour ! Vous avez un lit ? »",
+    "en": "He sees a bird. « Hello! Do you have a bed? »"
+   },
+   {
+    "scene": "tree",
+    "who": "mbird",
+    "mood": "scared",
+    "fr": "« Oui. Dans l'arbre. » L'arbre est grand ! « Pardon. Non, merci. »",
+    "en": "« Yes. In the tree. » The tree is tall! « Sorry. No, thank you. »"
+   },
+   {
+    "scene": "snow",
+    "who": "m",
+    "mood": "sad",
+    "fr": "Le petit champignon est fatigué. Il est triste. Il a froid.",
+    "en": "The little mushroom is tired. He is sad. He is cold."
+   },
+   {
+    "scene": "snow",
+    "who": "mcat",
+    "fr": "Il voit un chat. « Bonjour… Vous avez un lit ? »",
+    "en": "He sees a cat. « Hello… Do you have a bed? »"
+   },
+   {
+    "scene": "bed",
+    "who": "mcat",
+    "mood": "happy",
+    "fr": "« Oui. Dans la maison. » Le lit est grand. Le lit est chaud !",
+    "en": "« Yes. In the house. » The bed is big. The bed is warm!"
+   },
+   {
+    "scene": "bed",
+    "who": "mcat",
+    "mood": "sleep",
+    "fr": "« Merci », dit le petit champignon. « Bonne nuit », dit le chat. Bonne nuit.",
+    "en": "« Thank you », says the little mushroom. « Goodnight », says the cat. Goodnight."
+   }
+  ]
+ },
+ "echo": {
+  "ruban": {
+   "fr": "Le chat joue avec un ruban.",
+   "en": "The cat is playing with a ribbon."
+  },
+  "bougie": {
+   "fr": "La bougie est petite. La nuit est grande.",
+   "en": "The candle is small. The night is big."
+  },
+  "fleur": {
+   "fr": "Il y a des fleurs blanches sur la table.",
+   "en": "There are white flowers on the table."
+  },
+  "vent": {
+   "fr": "Le vent est dehors. Moi, je suis ici.",
+   "en": "The wind is outside. I am here."
+  },
+  "furieux": {
+   "fr": "Le vent est furieux ce soir.",
+   "en": "The wind is furious tonight."
+  },
+  "soupe": {
+   "fr": "La soupe est chaude. Merci, la soupe.",
+   "en": "The soup is hot. Thank you, soup."
+  },
+  "fontaine": {
+   "fr": "L'eau dort dans la fontaine.",
+   "en": "The water is asleep in the fountain."
+  },
+  "désolé": {
+   "fr": "Le chat n'est jamais désolé.",
+   "en": "The cat is never sorry."
+  },
+  "robe": {
+   "fr": "La robe noire est sur la chaise. Bonne nuit, la robe.",
+   "en": "The black dress is on the chair. Goodnight, dress."
+  },
+  "clé": {
+   "fr": "La porte est fermée. Je suis tranquille.",
+   "en": "The door is closed. I am at peace."
+  },
+  "lettre": {
+   "fr": "Demain, j'écris une lettre au chat.",
+   "en": "Tomorrow I'll write a letter to the cat."
+  },
+  "statue": {
+   "fr": "La statue a un petit chapeau de neige.",
+   "en": "The statue has a little hat of snow."
+  },
+  "champignon": {
+   "fr": "Je mange de la soupe de champignon. Pardon, champignon.",
+   "en": "I'm eating mushroom soup. Sorry, mushroom."
+  },
+  "dormir": {
+   "fr": "La maison dort. Le chat dort. Je dors un peu.",
+   "en": "The house is asleep. The cat is asleep. I sleep a little."
+  }
+ }
+}

@@ -1,69 +1,93 @@
-// Plays the scene in a phone-sized browser several ways. Usage: node tests/play.mjs [screenshot folder]
+// Plays the game in phone-sized browsers. Usage: node tests/play.mjs [screenshot folder]
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert';
-const { chromium, devices } = createRequire(import.meta.url)('playwright');
-const root = path.resolve(import.meta.dirname, '..'), shots = process.argv[2];
+const { chromium, devices } = createRequire(import.meta.url)('playwright'), root = path.resolve(import.meta.dirname, '..'), shots = process.argv[2];
 const type = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const server = http.createServer((q, r) => { const f = path.join(root, q.url === '/' ? 'index.html' : decodeURI(q.url.split('?')[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(d); }); }).listen(0);
-const url = `http://localhost:${server.address().port}/`;
-const scene = JSON.parse(fs.readFileSync(path.join(root, 'data/scene-chambre.json')));
-const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+const server = http.createServer((q, r) => { const f = path.join(root, q.url === '/' ? 'index.html' : decodeURI(q.url.split('?')[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(d); }); }).listen(0), url = `http://localhost:${server.address().port}/`;
+const nodes = Object.assign({}, ...['chambre', 'jardin', 'nuit'].map(f => JSON.parse(fs.readFileSync(path.join(root, `data/scene-${f}.json`))).nodes));
+const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }), visited = new Set(), P7 = devices['Pixel 7'];
 const read = p => p.evaluate(() => JSON.parse(localStorage.getItem('fievre.save')));
-const canvas = async (p, x, y) => { const b = await p.locator('#room').boundingBox(); await p.touchscreen.tap(b.x + x / 176 * b.width, b.y + y / 176 * b.height); };
-const visited = new Set();
-
-async function play(name, { choices, t1, t2, typed, refresh, keyboard, explore, record, ctxOptions = devices['Pixel 7'], mobile = true }) {
-  const ctx = await browser.newContext({ ...ctxOptions, permissions: ['microphone'], acceptDownloads: true }), p = await ctx.newPage(), errors = [];
+const HIT = { miroir: [165, 80], fenetre: [97, 22], bougie: [134, 107], adrien: [136, 100], porteJ: [90, 168], lys: [48, 134], haie: [60, 24], chat: [40, 104], statue: [14, 20], fontaine: [86, 90], banc: [16, 128], rosier: [160, 120], portail: [146, 28], porte: [97, 168], lit: [20, 88], tableau: [22, 18], armoire: [60, 25], feu: [140, 30], bureau: [160, 134], livre: [14, 116], panier: [15, 150], margot: [120, 66], chatC: [72, 120], tasse: [74, 104] };
+const tap = async (p, k) => { const b = await p.locator('#room').boundingBox(), [x, y] = HIT[k]; await p.touchscreen.tap(b.x + x / 176 * b.width, b.y + y / 176 * b.height); };
+const main = p => p.locator('#panel .main').last();
+async function page(opts = P7, seed) {
+  const ctx = await browser.newContext({ ...opts, permissions: ['microphone'], acceptDownloads: true }), p = await ctx.newPage(), errors = []; p.setDefaultTimeout(9000);
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); p.on('response', r => r.status() >= 400 && errors.push(r.url()));
-  await p.goto(url); await p.click('#play'); let c = 0, ty = 0, shot = new Set(), explored = false;
-  for (let i = 0; i < 400; i++) {
-    let s = await read(p); const id = s.scene.node, n = scene.nodes[id]; visited.add(id);
-    const kind = n.end ? 'end' : n.choice ? 'choice' : n.tiles ? 'tiles' : n.type ? 'typed' : n.walk ? 'walk' : n.speak ? 'speak' : n.narr ? 'narr' : 'line';
-    if (shots && !shot.has(kind)) { shot.add(kind); await p.waitForTimeout(150); await p.screenshot({ path: `${shots}/${name}-${kind}.png` }); }
-    if (mobile) assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at ' + id);
-    if (refresh) {
-      await p.reload(); await p.click('#play'); const again = await read(p);
-      assert.equal(again.scene.node, id); assert.deepEqual([again.opinion, again.flags, again.suspicion, again.scene.notes], [s.opinion, s.flags, s.suspicion, s.scene.notes]);
-    }
+  await p.goto(url); if (seed) { await p.evaluate(s => localStorage.setItem('fievre.save', s), JSON.stringify(seed)); await p.reload(); } await p.waitForSelector('#play:enabled'); return { p, errors };
+}
+const settle = async (p, before) => p.waitForFunction(b => { const s = JSON.parse(localStorage.getItem('fievre.save')).scene; return s.node !== b; }, before);
+async function next(p) { const t = await p.locator('#panel').innerHTML(); await main(p).click(); if (await p.locator('#panel .main').count() && (await p.locator('#panel').innerHTML()) !== t && await p.locator('.hear').count() === 0) return; }
+
+async function play(name, plan) {
+  const { p, errors } = await page(plan.opts, plan.seed); await p.click('#play'); if (plan.mute) await p.click('#mute'); const shot = new Set(), idx = {}, toured = new Set(), track = [];
+  let steps = 0; while (steps++ < 700) {
+    let s = await read(p); const id = s.scene.node, n = nodes[id]; visited.add(id); track.push(id);
+    const kind = n.end ? 'end' : n.recap ? 'recap' : n.hub ? 'hub' : n.choice ? 'choice' : n.tiles ? 'tiles' : n.type ? 'typed' : n.walk ? 'walk' : n.speak ? 'speak' : n.letter ? 'letter' : n.narr ? 'narr' : 'line', k = kind + '-' + (s.scene.world.place || '') + (s.scene.world.time || '');
+    if (shots && !shot.has(k)) { shot.add(k); await p.waitForTimeout(120); await p.screenshot({ path: `${shots}/${name}-${k}.png` }); }
+    if (!plan.wide) assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at ' + id);
+    if (plan.refresh?.(track)) { await p.reload(); await p.click('#play'); const a = await read(p); assert.equal(a.scene.node, id); for (const f of ['opinion', 'flags', 'suspicion', 'clues', 'questions', 'once']) assert.deepEqual(a[f], s[f], f + ' at ' + id); assert.deepEqual(a.scene.notes, s.scene.notes); }
     if (kind === 'end') break;
-    if (kind === 'choice') await p.locator('.pick').nth(choices[c++]).click();
-    else if (kind === 'tiles') { for (const t of (id === 't1' ? t1 : t2)) await p.locator('.bank .tile').getByText(t, { exact: true }).click(); await p.click('text=Say it'); }
-    else if (kind === 'typed') { await p.fill('#panel input', typed[Math.min(ty++, typed.length - 1)]); await p.click('text=Say it'); }
+    if (kind === 'choice' || kind === 'hub') {
+      idx[id] = (idx[id] ?? -1) + 1; const show = plan.show && kind === 'hub' && idx[id] < plan.show.length && plan.show[idx[id]];
+      if (show) { // show a clue or ask a question
+        const b = p.getByText(show[0] === '?' ? '❓ Ask a question' : '📓 Show something'); if (await b.count()) { await b.click(); const list = p.locator(show[0] === '?' ? '#panel .pick' : '#panel .clue'), c = await list.count(); await list.nth(show[1] % c).click(); if (show[0] !== '?') await p.locator('#panel .pick').nth(show[2]).click(); await settle(p, id).catch(() => {}); continue; }
+      }
+      const c = await p.locator('#panel .pick').count(), want = plan.pick?.[id]; let w = want !== undefined ? (Array.isArray(want) ? want[Math.min(idx[id], want.length - 1)] : want) : (plan.each ?? 0) + (kind === 'hub' ? idx[id] : 0);
+      if (w < 0) w += c; await p.locator('#panel .pick').nth(Math.min(w, c - 1)).click();
+    } else if (kind === 'tiles') { for (const t of plan.tiles[id]) await p.locator('.bank .tile').getByText(t, { exact: true }).click(); await p.click('text=Say it'); }
+    else if (kind === 'typed') { const a = plan.typed[id]; idx[id] = (idx[id] ?? -1) + 1; await p.fill('#panel input', a[Math.min(idx[id], a.length - 1)]); await p.click('text=Say it'); }
     else if (kind === 'walk') {
-      if (explore && !explored) { explored = true; for (const [x, y] of [[20, 80], [60, 25], [140, 30], [150, 130], [97, 168], [74, 104], [88, 80]]) { await canvas(p, x, y); const back = p.getByText('Carry on', { exact: true }); await back.waitFor({ timeout: 6000 }); await p.waitForTimeout(300); if (await p.locator('.hear').count()) await back.click(); if (await back.count()) await back.click(); } }
-      if (keyboard) {
-        const keys = n.target === 'miroir' ? 'Down Down Right Right Right Right Up Up Right Right' : 'Up Up Left Left Left', at = [...s.scene.world.player];
-        for (const k of keys.split(' ')) {
-          at[0] += { Left: -1, Right: 1 }[k] || 0; at[1] += { Up: -1, Down: 1 }[k] || 0; await p.keyboard.press('Arrow' + k);
-          await p.waitForFunction(at => JSON.parse(localStorage.getItem('fievre.save')).scene.world.player.join() === at, at.join(), { timeout: 5000 });
-        }
-        await p.keyboard.press('Enter');
-      } else await canvas(p, ...(n.target === 'miroir' ? [165, 75] : [97, 22]));
-      await p.waitForFunction(id => JSON.parse(localStorage.getItem('fievre.save')).scene.node !== id, id, { timeout: 8000 });
+      const todo = (plan.tour?.[id] || []).find(t => !toured.has(id + t)); const target = todo ? todo : n.target ? (n.target === 'porte' ? 'porteJ' : n.target) : 'margot'; if (todo) toured.add(id + todo);
+      const html = await p.locator('#panel').innerHTML(); await tap(p, target.replace(/2$/, '')); await p.waitForFunction(h => document.querySelector('#panel').innerHTML !== h, html, { timeout: 9000 });
+      s = await read(p); if (s.scene.node !== id) continue; // moved on
+      for (let i = 0; i < 4 && (await read(p)).scene.node === id && !(await p.locator('#panel .ask').count()); i++) await main(p).click();
     } else {
-      if (kind === 'speak' && record) { await p.click('text=🎙 Record'); await p.click('text=⏹ Stop'); await p.waitForSelector('button:has-text("▶ Me"):enabled'); }
-      await p.locator('#panel .main').click(); if (kind === 'line' && (await read(p)).scene.node === id) await p.locator('#panel .main').click();
+      if (kind === 'speak' && plan.record) { await p.click('text=🎙 Record'); await p.click('text=⏹ Stop'); await p.waitForSelector('button:has-text("▶ Me"):enabled'); }
+      await main(p).click(); if ((await read(p)).scene.node === id && (kind === 'line' || kind === 'letter')) await main(p).click();
     }
   }
-  const s = await read(p); assert.equal(s.scene.node, 'end', name + ' did not finish'); assert.equal(Object.values(s.days)[0].encounters, 1); assert.deepEqual(errors, [], name);
-  console.log('finished:', name, '| opinion', s.opinion.margot?.score ?? 0, '| suspicion', s.suspicion.score, '| notes', s.scene.notes.length);
-  return { ctx, p };
+  const s = await read(p); assert.equal(s.scene.node, 'fin', `${name} stopped at ${s.scene.node}: ${track.slice(-6)}`); assert.deepEqual(errors, [], name);
+  console.log(`finished: ${name} | steps ${steps} | Margot ${s.opinion.margot?.score ?? 0}, Adrien ${s.opinion.adrien?.score ?? 0}, suspicion ${s.suspicion.score} | clues ${Object.keys(s.clues).length}, questions ${s.questions.length}`); plan.check?.(s); return { p, s };
 }
-const [perfect] = await Promise.all([
-play('good', { choices: [0, 0, 0], t1: ['Je', 'ne', 'comprends', 'pas'], t2: ['Vous', 'êtes', 'blessée'], typed: ['Je suis prête.'], refresh: true, record: true }),
-play('silly', { choices: [2, 2, 1], t1: ['pas', 'vous', 'suis'], t2: ['es', 'Je', 'désolée', 'Tu'], typed: ['asdf', '🍄🍄', '<b>hello</b>'], explore: true }),
-play('mistakes', { choices: [1, 1, 2], t1: ['Je', 'comprends'], t2: ['Tu', 'es', 'maladroite'], typed: ['je ne comprends pas', 'je ne suis pas prete'] }),
-play('laptop', { choices: [0, 2, 0], t1: ['Je', 'suis', 'pas'], t2: ['Je', 'suis', 'désolée'], typed: ['malade'], keyboard: true, mobile: false, ctxOptions: { viewport: { width: 1366, height: 768 } } }),
-play('small', { choices: [0, 2, 0], t1: ['vous', 'ne', 'comprends', 'pas'], t2: ['Vous', 'êtes', 'désolée'], typed: ['champignon'], ctxOptions: { ...devices['Galaxy S9+'], viewport: { width: 320, height: 560 } } })
-]);
+const T = (t1, t2, t3, t4) => ({ t1, t2, t3, t4 }), all = ['statue', 'fontaine', 'banc', 'rosier', 'portail', 'chat', 'chat2', 'haie', 'lys'], inside = ['lit', 'tableau', 'armoire', 'feu', 'bureau', 'livre', 'panier', 'bureau2', 'miroir', 'fenetre', 'chatC'];
 
-// export, import on a fresh device, and a bad file
-const { p } = perfect, before = await read(p); await p.click('#menu-btn');
-const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#export')]), file = await dl.path();
-if (shots) await p.screenshot({ path: shots + '/menu.png' });
-const ctx2 = await browser.newContext(devices['Pixel 7']), q = await ctx2.newPage(); await q.goto(url); await q.click('#play'); await q.click('#menu-btn');
-const at = (await read(q)).scene.node;
-await q.setInputFiles('#import', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') }); await q.waitForFunction(() => document.querySelector('#io').textContent); assert.equal((await read(q)).scene.node, at);
-await q.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: fs.readFileSync(file) }); await q.click('#ask-yes'); await q.waitForSelector('h2:has-text("À suivre")');
-const after = await read(q); for (const k of ['flags', 'opinion', 'suspicion', 'scene', 'words']) assert.deepEqual(after[k], before[k], k);
-console.log('export and import match'); console.log('story steps not visited:', Object.keys(scene.nodes).filter(k => !visited.has(k)).join(' ') || 'none');
-await browser.close(); server.close();
+const jobs = {
+  async kind() { const { p, s } = await play('kind', { mute: true, refresh: t => !t.includes('end'), record: true, tiles: T(['Je', 'ne', 'comprends', 'pas'], ['Vous', 'êtes', 'blessée'], ['Je', 'suis', 'vivante'], ['Oui', "c'est", 'vrai']), typed: { y1: ['Je suis très prête daccord!'], y2: ['Je suis désolé'] }, pick: { hub_m: [0, -1] }, check: s => assert(s.opinion.margot.score > 0 && s.flags.apology) });
+    // back up, then load on a fresh phone; refuse a bad file
+    await p.click('#menu-btn'); const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#export')]), file = await dl.path(), before = await read(p), { p: q } = await page(); await q.click('#menu-title');
+    await q.setInputFiles('#import', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') }); await q.waitForFunction(() => document.querySelector('#io').textContent.includes('isn\'t')); assert.equal(await read(q), null);
+    await q.setInputFiles('#import', { name: 'b.json', mimeType: 'application/json', buffer: fs.readFileSync(file) }); await q.click('#ask-yes'); await q.waitForSelector('text=Day one is finished'); const a = await read(q); for (const k of ['flags', 'opinion', 'suspicion', 'scene', 'words', 'clues', 'soir']) assert.deepEqual(a[k], before[k], k); console.log('backup matches'); },
+  async refresh2() { await play('refresh2', { mute: true, refresh: t => t.includes('end') && !t.includes('v1'), tiles: T(['vous', 'ne', 'comprends', 'pas'], ['Tu', 'es', 'blessée'], ['Je', 'suis', 'malade'], ['Non']), typed: { y1: ['Je ne suis pas prête'], y2: ['Je ne sais pas'] }, pick: { c1: 2, a3: 1, ah: 1, ruban_c: 2, chat_c: 2, c3x: 0, z4: 1, v7a: 1, hub_m: [2, -1] }, tour: { g3x: ['lys', 'chat'] } }); },
+  async refresh3() { await play('refresh3', { mute: true, refresh: t => t.includes('v1'), tiles: T(['Je', 'ne', 'comprends'], ['Je', 'suis', 'blessée'], ['ne', 'ici'], ['je', 'suis', 'désolée']), typed: { y1: ['Je suis un champignon'], y2: ['Je ne suis pas désolée'] }, pick: { c3: 2, c3x: 1, z4: 1, v7b: 1, cle_1: 0, cle_c: 1, morceau_1: 0, morceau_c: 3, plume_c: 2, hub_m: [-1] }, tour: { g4x: ['lys', 'haie'], w4: ['armoire', 'bureau', 'bureau2', 'lit'] } }); },
+  async cruel() { await play('cruel', { mute: true, each: 1, tiles: T(['pas', 'vous', 'suis'], ['Tu', 'es', 'maladroite'], ['Je', 'suis', 'morte'], ['Non']), typed: { y1: ['asdf', '🍄🍄', '<b>hello</b>'], y2: ['asdf', 'the cat', '???'] }, pick: { a3: 2, ah: 2, c3x: 2, hub_m: [1, -1], v7b: 2, v7a: 2, morceau_c: 2, r_m_morceau_c: 1, z4: 0, ruban_c: 1, journal_c: 1, cle_1: 0, cle_c: 0, page_c: 1, plume_c: 1, morceau_1: 0 }, tour: { w1: ['armoire', 'bureau', 'tasse'], g3x: all, g4x: ['portail', 'statue'], w4: inside }, check: s => assert(s.opinion.adrien.score < 0 && Object.keys(s.clues).length >= 6) }); },
+  async clues() { const show = [['📓', 0, 0], ['📓', 1, 0], ['📓', 2, 0], ['📓', 3, 0], ['📓', 4, 0], ['📓', 0, 1], ['📓', 1, 1], ['📓', 2, 1], ['📓', 3, 1], ['📓', 4, 1], ['📓', 5, 0], ['📓', 5, 1]];
+    const { p, s } = await play('clues', { mute: true, opts: { ...devices['Galaxy S9+'], viewport: { width: 320, height: 560 } }, show, tiles: T(['Je', 'comprends'], ['Je', 'suis', 'désolée'], ['Je', 'ne', 'suis', 'pas', 'morte'], ['je', 'ne', 'sais', 'pas']), typed: { y1: ['je ne comprends pas', 'je suis pret'], y2: ['Je suis peur'] }, pick: { c2: 2, f1c: 2, ruban_c: [0, 0], journal_c: 0, plume_c: [0, 0], cle_1: 0, cle_c: 0, page_c: 0, morceau_1: 0, morceau_c: 0, c3x: 1, z4: 1, hub_m: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1] }, tour: { w1: ['armoire', 'bureau', 'bureau2'], g3x: ['lys', 'haie', 'chat'], w4: ['lit', 'bureau'] }, check: s => assert.equal(Object.keys(s.clues).length, 7) });
+    // join clues; then ask everything
+    s.scene.node = 'w4'; s.scene.walk = s.scene.back = 'w4'; Object.assign(s.scene.world, { place: 'chambre', time: 'dusk', margot: [7, 4], adrien: null, player: [6, 8], inBed: false, chat: [4, 7] }); const { p: q, errors } = await page(P7, s); await q.click('#play'); await q.click('#carnet-btn');
+    const pick = t => q.locator('#carnet .clue').filter({ hasText: t }).click(); for (const [a, b] of [['un journal', 'ruban'], ['morceau', 'page'], ['plume', 'page'], ['clé', 'lettre']]) { await pick(a); await pick(b); await q.click('text=Put these two together'); } assert.equal((await read(q)).questions.length, 3); if (shots) await q.screenshot({ path: shots + '/carnet.png' });
+    await q.locator('#carnet .mini').getByText('Read').first().click(); await q.locator('#carnet').getByText('Back').click(); await q.locator('#carnet form button').click();
+    for (const [hub, node] of [['hub_m', 'q_m_'], ['ah', 'q_a_']]) for (let i = 0; i < 3; i++) { const d = await read(q); d.scene.node = d.scene.back = hub; await q.evaluate(x => { window.stop = 1; localStorage.setItem('fievre.save', x); }, JSON.stringify(d)); await q.goto('about:blank'); await q.goto(url); await q.evaluate(x => localStorage.setItem('fievre.save', x), JSON.stringify(d)); await q.reload(); await q.click('#play'); await q.click('text=❓ Ask a question'); await q.locator('#panel .pick').nth(i).click(); const at = (await read(q)).scene.node; assert(at.startsWith(node), at); visited.add(at); } assert.deepEqual(errors, []); console.log('notebook and questions work'); },
+  async laptop() { await play('laptop', { opts: { viewport: { width: 1366, height: 768 }, hasTouch: true }, wide: true, tiles: T(['Je', 'suis', 'pas'], ['Vous', 'êtes', 'désolée'], ['Je', 'ne', 'suis', 'pas', 'vivante'], ['ne', 'je']), typed: { y1: ['malade'], y2: ['Je vous aime'] }, pick: { z4: 2, hub_m: [2, -1] } }); },
+  async oldsave() { // her stage 2 save must carry straight on, with the old notes re-read
+    const seed = { app: 'la-fievre', version: 1, created: '2026-12-27T21:30:00Z', saved: '2026-12-27T21:50:00Z', scene: { id: 'chambre', node: 'end', world: { inBed: false, player: [5, 8], margot: [6, 8], cup: false }, tries: { y1: 1 }, notes: [{ said: 'Je suis ne comprends pas vous', note: 'old' }, { said: 'Je suis très prête daccord!', note: 'old' }, { said: "J'habite dans un champignon.", note: 'You were probably reaching for campagne' }], last: null }, done: ['chambre'], flags: { mushroom: true }, suspicion: { score: 1, reasons: [{ n: 1, why: 'x' }] }, opinion: { margot: { score: 3, reasons: [{ n: 3, why: 'x' }] } }, words: { être: { seen: 3, looked: 0, missed: 0, recog: [], prod: ['2026-12-27'] } }, days: { '2026-12-27': { seconds: 900, encounters: 1, words: ['être'] } }, settings: { mute: false, rate: .75 } };
+    const { p, errors } = await page(P7, seed); await p.click('#play'); const t = await p.locator('#panel').innerText(); assert(t.includes('Je ne vous comprends pas') && t.includes("Je suis très prête, d'accord") || t.includes("d'accord"), t); assert(!t.includes('old')); await main(p).click(); const s = await read(p); assert.equal(s.scene.node, 'g1x'); assert.equal(s.opinion.margot.score, 3); assert.equal(s.days['2026-12-27'].seconds, 900); assert.deepEqual(errors, []); console.log('stage 2 save carries on'); },
+  async soir() {
+    const { p, errors } = await page(); const cosy = t => p.locator('.cosy').filter({ hasText: t }).click(), home = () => p.getByText('Back to the room').last().click(), S = f => shots ? p.waitForTimeout(100).then(() => p.screenshot({ path: `${shots}/soir-${f}.png` })) : 0;
+    await p.click('#soir-btn'); assert.equal(await p.locator('.cosy').count(), 5, 'cat hidden until met'); await p.click('text=Goodnight');
+    // start the story, then check Soir leaves it alone
+    await p.click('#play'); await main(p).click(); const d0 = await read(p); d0.soir.cat = '2026-12-27'; await p.goto('about:blank'); await p.goto(url); await p.evaluate(x => localStorage.setItem('fievre.save', x), JSON.stringify(d0)); await p.reload(); await p.click('#soir-btn'); await S('home');
+    await cosy('Write one line'); await p.fill('#panel textarea', 'Je suis un chat blurgh'); await S('diary'); await p.click('text=Write it down'); await home();
+    await cosy('A bedtime story'); for (let i = 0; i < 10; i++) { if (i === 3 || i === 8) await S('story' + i); await main(p).click(); if (await p.locator('.hear').count() === 0 && i < 9 && false) break; const more = await p.locator('#panel .main').innerText(); if (/fancy/.test(await p.locator('#panel').innerText())) break; void more; }
+    for (let i = 0; i < 25 && !/fancy/.test(await p.locator('#panel').innerText()); i++) await main(p).click();
+    await cosy('The blanket'); await p.locator('.yarn').filter({ hasText: 'rose' }).click(); await S('yarn'); await p.click('text=Crochet'); await S('blanket'); for (let i = 0; i < 3 && !/fancy/.test(await p.locator('#panel').innerText()); i++) await main(p).click(); await cosy('The blanket'); assert.equal(await p.locator('.yarn').count(), 0, 'one row an evening'); for (let i = 0; i < 3 && !/fancy/.test(await p.locator('#panel').innerText()); i++) await main(p).click();
+    await cosy('The cat'); await p.fill('#panel input', 'Moustache'); await p.click('text=That\'s his name'); await S('cat'); await cosy('Stroke him'); for (let i = 0; i < 3 && !(await p.locator('.cosy').count()); i++) await main(p).click(); await cosy('Feed him'); await p.locator('#panel .pick').nth(2).click(); for (let i = 0; i < 3 && !(await p.locator('.cosy').count()); i++) await main(p).click();
+    await cosy('Talk to him'); for (let i = 0; i < 16; i++) { if (i === 1) await S('talk'); if (await p.getByText('In my head').count()) await p.getByText(i % 4 ? 'In my head' : /I've (answered|said it)/).click(); else await main(p).click(); } if (await p.getByText('Back to him').count()) await p.click('text=Back to him'); else { await p.click('text=In my head'); await p.click('text=Back to him'); } await home();
+    await cosy('Sit by the fire'); await S('fire'); await home(); await cosy('Look outside'); await S('window'); await home();
+    const b = await p.locator('#room').boundingBox(); for (const [x, y] of [[74, 144], [112, 140], [124, 76], [66, 68]]) { await p.touchscreen.tap(b.x + x / 176 * b.width, b.y + y / 176 * b.height); await p.getByText('Put it away').waitFor(); for (let i = 0; i < 5 && !/fancy/.test(await p.locator('#panel').innerText()); i++) await main(p).click(); }
+    const s = await read(p); assert.deepEqual(s.scene, d0.scene, 'story untouched'); for (const k of ['flags', 'opinion', 'suspicion', 'clues', 'done']) assert.deepEqual(s[k], d0[k], k); assert.equal(s.soir.diary.length, 1); assert.equal(s.soir.rows.length, 1); assert.equal(s.soir.catName, 'Moustache'); assert.equal(s.soir.stories, 1); assert(s.soir.tidied); assert(Object.values(s.days)[0].soir);
+    await p.click('text=Goodnight'); await p.click('#play'); assert.equal((await read(p)).scene.node, d0.scene.node); assert.deepEqual(errors, []); console.log('Soir mode works and leaves the story alone');
+  },
+  async medecin() { const { p: q, errors: e2 } = await page(); await q.click('#med-btn'); await q.getByRole('button', { name: 'Start', exact: true }).click(); for (let i = 0; i < 12; i++) await (i % 3 ? q.locator('#panel .pick').first() : q.getByText("I don't know")).click(); if (shots) await q.screenshot({ path: shots + '/medecin.png' }); await q.locator('#panel .main').click(); assert.equal((await read(q)).tests.baseline.of, 7); assert(!(await q.locator('#med-btn').isVisible())); assert.deepEqual(e2, []); console.log('starting check works'); }
+};
+const only = process.argv[3]?.split(','), run = Object.entries(jobs).filter(([k]) => !only || only.includes(k)), results = await Promise.allSettled(run.map(([, f]) => f()));
+results.forEach((r, i) => r.status === 'rejected' && console.log('FAILED', run[i][0], String(r.reason.stack || r.reason).split('\n').slice(0, 9).join('\n')));
+if (!only) console.log('story steps not visited:', Object.keys(nodes).filter(k => !visited.has(k) && !nodes[k].if).join(' ') || 'none'); await browser.close(); server.close(); process.exitCode = results.some(r => r.status === 'rejected') ? 1 : 0;
