@@ -1,0 +1,1048 @@
+{
+ "app": "la-fievre",
+ "version": 2,
+ "created": "2026-12-27T22:46:29.076Z",
+ "saved": "2026-12-27T22:47:16.415Z",
+ "scene": {
+  "id": "jour1",
+  "node": "fin",
+  "world": {
+   "place": "chambre",
+   "time": "night",
+   "inBed": false,
+   "player": [
+    8,
+    9
+   ],
+   "margot": null,
+   "cup": false,
+   "noRibbon": false,
+   "noPaper": false,
+   "adrien": [
+    9,
+    9
+   ],
+   "chat": [
+    7,
+    9
+   ]
+  },
+  "tries": {
+   "t1": 1,
+   "t2": 1,
+   "y1": 1,
+   "t3": 1,
+   "y2": 1,
+   "t4": 1
+  },
+  "notes": [],
+  "back": "hub_m",
+  "walk": "w4"
+ },
+ "done": [
+  "end",
+  "end2",
+  "end3"
+ ],
+ "flags": {
+  "said_yes": true,
+  "cup_ask": true,
+  "chat_met": true,
+  "sorry_adrien": true,
+  "apology": true,
+  "m_tired": true,
+  "confirmed": true,
+  "right_hand": true
+ },
+ "suspicion": {
+  "score": 2,
+  "reasons": [
+   {
+    "n": 2,
+    "why": "You picked up the pen with your right hand"
+   }
+  ]
+ },
+ "opinion": {
+  "margot": {
+   "score": 3,
+   "reasons": [
+    {
+     "n": 2,
+     "why": "You asked if she was hurt"
+    },
+    {
+     "n": 1,
+     "why": "You asked if she was tired"
+    }
+   ]
+  },
+  "adrien": {
+   "score": 5,
+   "reasons": [
+    {
+     "n": 1,
+     "why": "You said good morning. He's still checking it for traps"
+    },
+    {
+     "n": 2,
+     "why": "You apologised before he'd finished being angry"
+    },
+    {
+     "n": 1,
+     "why": "You said the words"
+    },
+    {
+     "n": 1,
+     "why": "You said it was true"
+    }
+   ]
+  }
+ },
+ "words": {
+  "bonjour": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pardon": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mademoiselle": {
+   "seen": 21,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vous": {
+   "seen": 38,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "être": {
+   "seen": 52,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "vivant": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "ce": {
+   "seen": 19,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bien": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "très": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "avoir": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dormir": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "trois": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jour": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tout": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "le / la": {
+   "seen": 12,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "monde": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "peur": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "médecin": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "venir": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "et": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "monsieur": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Adrien": {
+   "seen": 8,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "arriver": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "matin": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "je": {
+   "seen": 16,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "ne… pas": {
+   "seen": 9,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "comprendre": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "ah": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lentement": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Margot": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "malade": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fièvre": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "Séverine": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "miroir": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "oui": {
+   "seen": 7,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "quoi": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dans": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "votre": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "poche": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mon": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rien": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "aïe": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "blessé": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": [
+    "2026-12-27"
+   ]
+  },
+  "moi": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "non": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "grave": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "là": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "il": {
+   "seen": 13,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jardin": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "oh": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "furieux": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "prêt": {
+   "seen": 5,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "de": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "d'accord": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "désolé": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pourquoi": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "parce que": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "que": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "en": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "retard": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "dire": {
+   "seen": 4,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jamais": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "on": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "me": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "elle": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mort": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "à": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fenêtre": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "voir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "un / une": {
+   "seen": 6,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "jeu": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "avec": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "toujours": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "alors": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "expliquer": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bal": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "devant": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bague": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "rire": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "finir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "au revoir": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "répéter": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "mot": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "faire": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "froid": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "bon": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "feu": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "pour": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bougie": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "se / si": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "plaire": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "sur": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "bureau": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [
+    "2026-12-27"
+   ],
+   "prod": []
+  },
+  "partir": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fatigué": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "peu": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "nuit": {
+   "seen": 2,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "tard": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "vrai": {
+   "seen": 3,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "écrire": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "nom": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "main": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "droit": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "personne": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "connaître": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "lettre": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "fois": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "seul": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  },
+  "qui": {
+   "seen": 1,
+   "looked": 0,
+   "missed": 0,
+   "recog": [],
+   "prod": []
+  }
+ },
+ "days": {
+  "2026-12-27": {
+   "seconds": 19,
+   "encounters": 3,
+   "words": [
+    "je",
+    "ne… pas",
+    "comprendre",
+    "miroir",
+    "vous",
+    "être",
+    "blessé",
+    "jardin",
+    "froid",
+    "bougie",
+    "bureau"
+   ],
+   "seen": [
+    "bonjour",
+    "pardon",
+    "mademoiselle",
+    "vous",
+    "être",
+    "vivant",
+    "ce",
+    "bien",
+    "très",
+    "avoir",
+    "dormir",
+    "trois",
+    "jour",
+    "tout",
+    "le / la",
+    "monde",
+    "peur",
+    "médecin",
+    "venir",
+    "et",
+    "monsieur",
+    "Adrien",
+    "arriver",
+    "matin",
+    "je",
+    "ne… pas",
+    "comprendre",
+    "ah",
+    "lentement",
+    "Margot",
+    "malade",
+    "fièvre",
+    "Séverine",
+    "miroir",
+    "oui",
+    "quoi",
+    "dans",
+    "votre",
+    "poche",
+    "mon",
+    "rien",
+    "aïe",
+    "blessé",
+    "moi",
+    "non",
+    "grave",
+    "là",
+    "il",
+    "jardin",
+    "oh",
+    "furieux",
+    "prêt",
+    "de",
+    "d'accord",
+    "désolé",
+    "pourquoi",
+    "parce que",
+    "que",
+    "en",
+    "retard",
+    "dire",
+    "jamais",
+    "on",
+    "me",
+    "elle",
+    "mort",
+    "à",
+    "fenêtre",
+    "voir",
+    "un / une",
+    "jeu",
+    "avec",
+    "toujours",
+    "alors",
+    "expliquer",
+    "bal",
+    "devant",
+    "bague",
+    "rire",
+    "finir",
+    "au revoir",
+    "répéter",
+    "mot",
+    "faire",
+    "froid",
+    "bon",
+    "feu",
+    "pour",
+    "bougie",
+    "se / si",
+    "plaire",
+    "sur",
+    "bureau",
+    "partir",
+    "fatigué",
+    "peu",
+    "nuit",
+    "tard",
+    "vrai",
+    "écrire",
+    "nom",
+    "main",
+    "droit",
+    "personne",
+    "connaître",
+    "lettre",
+    "fois",
+    "seul",
+    "qui"
+   ]
+  }
+ },
+ "clues": {
+  "lettre": {
+   "found": "2026-12-27"
+  }
+ },
+ "questions": [],
+ "once": {
+  "t2:t2_kind": 1,
+  "a3:Bonjour, Monsieur.": 1,
+  "y2:y2_sorry": 1,
+  "c3x:Je suis désolée.": 1,
+  "hub_m:Vous êtes fatiguée ?": 1,
+  "t4:t4_yes": 1,
+  "z4:J'écris avec la main droite.": 1
+ },
+ "tests": {},
+ "soir": {
+  "cat": "2026-12-27",
+  "catName": "",
+  "diary": [],
+  "rows": [],
+  "tidied": "",
+  "stories": 0,
+  "card": 0
+ },
+ "settings": {
+  "mute": true,
+  "rate": 0.75
+ }
+}

@@ -1,6 +1,6 @@
 # La fièvre
 
-A small browser game for learning French. **Spoilers:** the story is in `data/`, so don't read that folder if you plan to play.
+A small browser game for learning French. **Spoilers:** the story is in `data/`, so don't read that folder, or any file named `SPOILERS`, if you plan to play.
 
 Run it locally with `python3 -m http.server` and open http://localhost:8000.
 

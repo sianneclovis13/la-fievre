@@ -46,7 +46,7 @@ async function play(name, plan) {
     }
   }
   const s = await read(p); assert.equal(s.scene.node, 'fin', `${name} stopped at ${s.scene.node}: ${track.slice(-6)}`); assert.deepEqual(errors, [], name);
-  console.log(`finished: ${name} | steps ${steps} | Margot ${s.opinion.margot?.score ?? 0}, Adrien ${s.opinion.adrien?.score ?? 0}, suspicion ${s.suspicion.score} | clues ${Object.keys(s.clues).length}, questions ${s.questions.length}`); plan.check?.(s); return { p, s };
+  console.log(`finished: ${name} | steps ${steps} | Margot ${s.opinion.margot?.score ?? 0}, Adrien ${s.opinion.adrien?.score ?? 0}, suspicion ${s.suspicion.score} | clues ${Object.keys(s.clues).length}, questions ${s.questions.length}`); if (process.env.SAVE_DIR) fs.writeFileSync(`${process.env.SAVE_DIR}/${name}.json`, JSON.stringify(s, null, 1)); plan.check?.(s); return { p, s };
 }
 const T = (t1, t2, t3, t4) => ({ t1, t2, t3, t4 }), all = ['statue', 'fontaine', 'banc', 'rosier', 'portail', 'chat', 'chat2', 'haie', 'lys'], inside = ['lit', 'tableau', 'armoire', 'feu', 'bureau', 'livre', 'panier', 'bureau2', 'miroir', 'fenetre', 'chatC'];
 
